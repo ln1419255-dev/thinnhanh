@@ -86,8 +86,8 @@
     addStyles();
 
     function update() {
-      const content = (question.textContent || "").replace(/\\s+/g, " ").trim();
-      const isTarget = /trước\\s+bên\\s+phải/i.test(content) && /sau\\s+bên\\s+phải/i.test(content);
+      const content = (question.textContent || "").replace(/\s+/g, " ").trim();
+      const isTarget = /trước\s+bên\s+phải/i.test(content) && /sau\s+bên\s+phải/i.test(content);
       const current = document.querySelector("." + FIGURE_CLASS);
 
       if (!isTarget) {
