@@ -101,6 +101,20 @@
   if(!window.CH2_RANDOM_BANK.short.some(q=>q.qid===addedOxygenMassQuestion.qid)){
    window.CH2_RANDOM_BANK.short.push(addedOxygenMassQuestion);
   }
+  // Câu bổ sung từ Chủ đề 8: tính thể tích CO2 ở điều kiện tiêu chuẩn.
+  const addedCO2VolumeQuestion={
+   qid:'t-user-co2-volume-stp-20261130',
+   type:'short',
+   q:'Ở điều kiện tiêu chuẩn, 44 gam carbon dioxide (CO₂) có thể tích là bao nhiêu dm³? Cho biết khối lượng mol của CO₂ là 44 g/mol và thể tích mol của khí ở điều kiện tiêu chuẩn là 22,4 dm³/mol.',
+   answer:22.4,
+   tol:0.05,
+   unit:'dm³',
+   why:'Số mol CO₂: n=m/M=44/44=1 mol. Thể tích khí ở điều kiện tiêu chuẩn: V=n×22,4=1×22,4=22,4 dm³.',
+   origin:'source-derived-user-added'
+  };
+  if(!window.CH2_RANDOM_BANK.short.some(q=>q.qid===addedCO2VolumeQuestion.qid)){
+   window.CH2_RANDOM_BANK.short.push(addedCO2VolumeQuestion);
+  }
   window.CH2_CORRECTIONS_READY=true;
   window.CH2_CORRECTION_MISSES=window.CH2_CORRECTION_MISSES||[];
  }).catch(function(error){console.error('Chapter 2 correction failed:',error);});
