@@ -116,17 +116,28 @@
    window.CH2_RANDOM_BANK.short.push(addedCO2VolumeQuestion);
   }
   // Khôi phục phần dẫn chung bị tách khỏi câu hỏi 28 trong nguồn Chủ đề 10.
+  // Quét cả danh sách đề gốc và ngân hàng ngẫu nhiên để bảo đảm câu được sửa ở mọi tham chiếu.
   const charlesSharedStem='Một lượng khí xác định có thể tích 15 lít ở nhiệt độ 27°C. Ta tiến hành đun nóng đẳng áp khối khí này. ';
+  const charlesCandidates=[];
+  exams.forEach(function(exam){(exam.questions||[]).forEach(function(q){charlesCandidates.push(q);});});
+  (window.CH2_RANDOM_BANK.mc||[]).forEach(function(q){charlesCandidates.push(q);});
+  const charlesSeen=new Set();
   let charlesQuestionFixed=false;
-  exams.forEach(function(exam){
-   (exam.questions||[]).forEach(function(q){
-    if(q&&q.type==='mc'&&typeof q.q==='string'&&q.q.includes('Nếu ta muốn thể tích của lượng khí này tăng lên đến 20 lít')){
-     if(!q.q.includes('15 lít ở nhiệt độ 27°C'))q.q=charlesSharedStem+q.q;
-     charlesQuestionFixed=true;
-    }
-   });
+  let charlesQuestionMatches=0;
+  charlesCandidates.forEach(function(q){
+   if(!q||typeof q.q!=='string'||charlesSeen.has(q))return;
+   charlesSeen.add(q);
+   const questionText=q.q;
+   const isTarget=questionText.includes('Nếu ta muốn thể tích của lượng khí này tăng lên đến 20 lít')||
+    (questionText.includes('20 lít')&&questionText.includes('nhiệt độ lúc sau')&&questionText.includes('thể tích'));
+   if(isTarget){
+    charlesQuestionMatches++;
+    if(!q.q.includes('15 lít ở nhiệt độ 27°C'))q.q=charlesSharedStem+q.q;
+    charlesQuestionFixed=true;
+   }
   });
   window.CH2_CHARLES_SHARED_STEM_FIXED=charlesQuestionFixed;
+  window.CH2_CHARLES_SHARED_STEM_MATCHES=charlesQuestionMatches;
   window.CH2_CORRECTIONS_READY=true;
   window.CH2_CORRECTION_MISSES=window.CH2_CORRECTION_MISSES||[];
  }).catch(function(error){console.error('Chapter 2 correction failed:',error);});
