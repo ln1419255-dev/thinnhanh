@@ -87,6 +87,20 @@
    tf:exams.flatMap(e=>e.questions.filter(q=>q.type==='tf')),
    short:exams.flatMap(e=>e.questions.filter(q=>q.type==='short'))
   };
+  // Câu bổ sung do người dùng cung cấp: đổi số phân tử oxygen sang khối lượng.
+  const addedOxygenMassQuestion={
+   qid:'t-user-oxygen-molecule-mass-20261130',
+   type:'short',
+   q:'1,204 × 10²⁴ phân tử oxygen (O₂) tương ứng với bao nhiêu gam oxygen (O₂)? Cho biết số Avogadro Nₐ = 6,02 × 10²³ mol⁻¹ và khối lượng mol của O₂ là 32 g/mol.',
+   answer:64,
+   tol:0.05,
+   unit:'g',
+   why:'Số mol oxygen: n=N/Nₐ=(1,204×10²⁴)/(6,02×10²³)=2 mol. Khối lượng oxygen: m=nM=2×32=64 g.',
+   origin:'user-added'
+  };
+  if(!window.CH2_RANDOM_BANK.short.some(q=>q.qid===addedOxygenMassQuestion.qid)){
+   window.CH2_RANDOM_BANK.short.push(addedOxygenMassQuestion);
+  }
   window.CH2_CORRECTIONS_READY=true;
   window.CH2_CORRECTION_MISSES=window.CH2_CORRECTION_MISSES||[];
  }).catch(function(error){console.error('Chapter 2 correction failed:',error);});
