@@ -2412,7 +2412,16 @@ function formatRich(value){const source=cleanSymbolText(value);function parse(s)
 if(slash<0&&isMathAtom(s[i])&&(i===0||!isMathAtom(s[i-1]))){let j=i;while(j<s.length&&isMathAtom(s[j]))j++;let k=j;while(k<s.length&&/\s/.test(s[k]))k++;if(s[k]==='/'){numStart=i;numEnd=j;slash=k;denStart=slash+1;while(denStart<s.length&&/\s/.test(s[denStart]))denStart++;if(s[denStart]==='('){const dc=matchingParen(s,denStart);if(dc>denStart){denEnd=dc;groupedDen=true}}else{denEnd=denStart;while(denEnd<s.length&&isMathAtom(s[denEnd]))denEnd++}}}
 if(slash>=0&&numEnd>numStart&&denEnd>denStart){const numerator=s.slice(numStart,numEnd),denominator=s.slice(groupedDen?denStart+1:denStart,groupedDen?denEnd:denEnd);out+='<span class="math-frac"><span>'+parse(numerator)+'</span><span>'+parse(denominator)+'</span></span>';i=groupedDen?denEnd+1:denEnd;continue}out+=richMathChar(s[i]);i++}return out}return parse(source)}
 
-function renderTake(){let q=activeExam.questions[activeQ],info=sectionInfo(activeQ,activeExam.questions.length);$('sectionLabel').textContent=info.label;$('questionTitle').textContent=`Câu ${info.no} · ${info.sub}`;$('questionText').innerHTML=formatRich(q.q);
+function renderTake(){
+ let q=activeExam.questions[activeQ];
+ // Bảo đảm dữ kiện dẫn chung của câu định luật Charles luôn xuất hiện khi hiển thị.
+ if(q&&q.type==='mc'&&typeof q.q==='string'&&
+    /thể tích[^.]{0,100}20\s*lít/i.test(q.q)&&
+    /nhiệt độ lúc sau/i.test(q.q)&&
+    !q.q.includes('15 lít ở nhiệt độ 27°C')){
+  q.q='Một lượng khí xác định có thể tích 15 lít ở nhiệt độ 27°C. Ta tiến hành đun nóng đẳng áp khối khí này. '+q.q;
+ }
+ let info=sectionInfo(activeQ,activeExam.questions.length);$('sectionLabel').textContent=info.label;$('questionTitle').textContent=`Câu ${info.no} · ${info.sub}`;$('questionText').innerHTML=formatRich(q.q);
  let area='';
  if(q.type==='mc'){area='<div class="answerlist">'+q.options.map((o,j)=>`<button class="takeanswer ${answers[activeQ]===j?'selected':''}" data-choice="${j}"><span class="letter">${String.fromCharCode(65+j)}</span><span>${formatRich(o)}</span></button>`).join('')+'</div>'}
  else if(q.type==='tf'){area='<div>'+q.statements.map((s,j)=>`<div class="tfrow"><div class="tfstatement"><p><b>${'abcd'[j]})</b> ${formatRich(s.text)}</p><div class="tfchoices"><button class="tfchoice ${answers[activeQ][j]===true?'on-true':''}" data-tf="${j}" data-val="true">Đúng</button><button class="tfchoice ${answers[activeQ][j]===false?'on-false':''}" data-tf="${j}" data-val="false">Sai</button></div></div></div>`).join('')+'</div>'}
