@@ -2130,11 +2130,16 @@ html[data-theme="dark"] .exam-pack-empty small{color:#98abc1}
 
 <style id="tn-bundle2-visual-style">.source-visual-note{margin-top:12px;padding:10px 12px;border-left:3px solid #d39a35;border-radius:8px;background:#fff7e8;color:#72511b;font-size:12px;line-height:1.55}html[data-theme="dark"] .source-visual-note{background:#382d1a;color:#f2d49b}</style>
 <style id="tn-bundle2-source-figure-style">
-.bundle2-source-figure{box-sizing:border-box;display:block;width:min(100%,420px);margin:12px auto 15px;padding:6px;background:#fff;border:1px solid var(--line,#dce5ec);border-radius:11px;box-shadow:0 3px 10px rgba(24,50,74,.05)}
-.bundle2-source-sprite{display:block;width:100%;min-height:0;aspect-ratio:4/3;background-color:#fff;background-repeat:no-repeat;border-radius:6px}
-.bundle2-source-figure figcaption{margin:6px 3px 0;text-align:center;color:#61758a;font-size:10px;line-height:1.4}
+/* Hình gọn để phần đáp án nằm gần ngay dưới câu hỏi. */
+#view-take .questiontext{margin-bottom:10px}
+.bundle2-source-figure{box-sizing:border-box;display:block;width:min(100%,300px);margin:6px auto 8px;padding:3px;background:#fff;border:1px solid var(--line,#dce5ec);border-radius:8px;box-shadow:0 2px 7px rgba(24,50,74,.04)}
+.bundle2-source-sprite{display:block;width:100%;min-height:0;aspect-ratio:4/3;background-color:#fff;background-repeat:no-repeat;border-radius:5px}
+.bundle2-source-figure figcaption{margin:2px 2px 0;text-align:center;color:#718096;font-size:9px;line-height:1.25}
 html[data-theme="dark"] .bundle2-source-figure{background:#fff;border-color:#66788a}
-@media(max-width:600px){.bundle2-source-figure{width:min(100%,360px);margin:9px auto 12px;padding:5px}.bundle2-source-figure figcaption{font-size:10px}}
+@media(max-width:600px){
+ .bundle2-source-figure{width:min(100%,250px);margin:5px auto 7px;padding:3px}
+ .bundle2-source-figure figcaption{font-size:9px}
+}
 </style>
 </head>
 <body>
