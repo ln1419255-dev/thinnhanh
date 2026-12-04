@@ -2607,12 +2607,18 @@ function renderBundle2SourceFigure(q){
 function getPhysicsApproachHint(q){
  const prompt=String(q&&q.q||'');
  const statements=Array.isArray(q&&q.statements)?q.statements.map(x=>String(x&&x.text||'')).join(' '):'';
+ // Chỉ đọc nội dung câu hỏi và các mệnh đề; tuyệt đối không đọc đáp án, đáp án đúng hay lời giải.
  const t=(prompt+' '+statements).toLocaleLowerCase('vi');
  const has=(...terms)=>terms.some(term=>t.includes(term));
- let title='Cách tiếp cận';
- let steps=[];
- let formula='';
- if(has('định luật boyle','boyle','đẳng nhiệt','nhiệt độ không đổi')){
+ let title='Cách tiếp cận',steps=[],formula='';
+ if(has('brown','hạt khói','quỹ đạo ziczac','ziczac','phân bố mật độ')){
+  title='Phân tích mô hình chuyển động';
+  steps=[
+   'Phân biệt hạt đang quan sát với các phân tử khí không nhìn thấy trực tiếp.',
+   'Dựa vào chuyển động hỗn loạn và các va chạm ngẫu nhiên để giải thích hiện tượng.',
+   'Nếu là hình phân bố, quan sát toàn bộ thể tích bình và xét tính đồng đều theo thống kê.'
+  ];
+ }else if(has('định luật boyle','boyle','đẳng nhiệt','nhiệt độ không đổi')){
   title='Nhận diện quá trình đẳng nhiệt';
   steps=[
    'Kiểm tra xem lượng khí có cố định và nhiệt độ có được giữ không đổi hay không.',
@@ -2636,61 +2642,62 @@ function getPhysicsApproachHint(q){
    'Tìm đại lượng chưa biết bằng cách biến đổi hệ thức trước khi thay số.'
   ];
   formula='p_1/T_1 = p_2/T_2';
- }else if(has('phương trình trạng thái','khí lí tưởng','khí lý tưởng','pv = nrt','trạng thái 1','trạng thái 2')){
-  title='Dùng phương trình trạng thái';
-  steps=[
-   'Liệt kê các đại lượng p, V, T và lượng khí n ở trạng thái đang xét.',
-   'Xác định lượng khí có giữ nguyên giữa hai trạng thái hay không.',
-   'Đổi nhiệt độ sang kelvin và đổi đơn vị áp suất, thể tích cho phù hợp trước khi rút đại lượng cần tìm.'
-  ];
-  formula='pV = nRT';
  }else if(has('đồ thị','hệ tọa độ','trục p','trục v','trục t')){
   title='Đọc đồ thị trước khi tính';
   steps=[
    'Đọc tên và đơn vị của hai trục; xác định điểm biểu diễn từng trạng thái.',
-   'Nhìn đại lượng nào không đổi để nhận ra quá trình đẳng nhiệt, đẳng áp hay đẳng tích.',
+   'Nhận ra đại lượng không đổi để phân biệt đẳng nhiệt, đẳng áp và đẳng tích.',
    'Chọn hệ thức tương ứng rồi dùng tọa độ các điểm để lập quan hệ.'
   ];
- }else if(has('avogadro','số mol','mol','phân tử','nguyên tử','khối lượng mol','khối lượng phân tử')){
-  title='Quy đổi qua lượng chất';
+ }else if(has('phương trình trạng thái','p v = n r t','pv=nrt','trạng thái 1','trạng thái 2')){
+  title='Dùng phương trình trạng thái';
   steps=[
-   'Xác định dữ kiện đang cho là khối lượng m, khối lượng mol M hay số hạt N.',
-   'Chọn quan hệ quy đổi phù hợp để đưa dữ kiện về số mol; kiểm tra chất là phân tử hay nguyên tử.',
-   'Sau khi có số mol, dùng đúng quan hệ cần thiết để tìm đại lượng đề hỏi; chưa cần tính số cuối cùng ở bước này.'
+   'Liệt kê áp suất, thể tích, nhiệt độ và lượng khí ở trạng thái đang xét.',
+   'Xác định lượng khí có giữ nguyên giữa các trạng thái hay không.',
+   'Đổi nhiệt độ sang kelvin, thống nhất đơn vị rồi rút đại lượng cần tìm.'
   ];
-  formula='n = m/M  hoặc  n = N/N_A';
- }else if(has('động năng trung bình','nhiệt độ tuyệt đối','boltzmann','mật độ phân tử','áp suất khí tác dụng','bình phương tốc độ','mô hình động học')){
+  formula='pV = nRT';
+ }else if(has('động năng trung bình','nhiệt độ tuyệt đối','boltzmann','mật độ phân tử','áp suất khí tác dụng','bình phương tốc độ','tốc độ trung bình của phân tử','mô hình động học')){
   title='Dựa vào mô hình động học phân tử';
   steps=[
-   'Xác định câu hỏi đang xét áp suất, mật độ phân tử, tốc độ phân tử hay động năng trung bình.',
-   'Chọn đại lượng vi mô phù hợp; chú ý phân biệt tốc độ trung bình với trung bình bình phương tốc độ.',
-   'Dùng mối liên hệ của mô hình động học và nhiệt độ tuyệt đối; kiểm tra đơn vị của từng đại lượng.'
+   'Xác định câu hỏi đang xét áp suất, mật độ phân tử, tốc độ hay động năng trung bình.',
+   'Chọn đúng đại lượng vi mô; không nhầm tốc độ trung bình với trung bình bình phương tốc độ.',
+   'Dùng mối liên hệ trong mô hình động học và nhiệt độ tuyệt đối; kiểm tra đơn vị.'
   ];
-  if(has('động năng trung bình','boltzmann','nhiệt độ tuyệt đối'))formula='\u0304E_k = 3kT/2';
- }else if(has('brown','hạt khói','quỹ đạo ziczac','ziczac','phân bố mật độ')){
-  title='Phân tích mô hình chuyển động';
-  steps=[
-   'Phân biệt hạt quan sát được với các phân tử khí không nhìn thấy trực tiếp.',
-   'Dựa vào chuyển động hỗn loạn và va chạm ngẫu nhiên để giải thích hiện tượng.',
-   'Với hình phân bố, quan sát toàn bộ thể tích bình và tính đồng đều theo thống kê, không chỉ nhìn một vùng nhỏ.'
-  ];
+  if(has('động năng trung bình','boltzmann'))formula='E_k = 3kT/2';
  }else if(has('nhiệt lượng','nhiệt dung','độ tăng nhiệt độ','nóng chảy','hóa hơi')){
   title='Lập cân bằng năng lượng';
   steps=[
    'Xác định vật/hệ nhận nhiệt và tỏa nhiệt; ghi rõ trạng thái đầu và cuối.',
-   'Chọn công thức nhiệt lượng đúng với quá trình đang diễn ra.',
-   'Nếu hệ trao đổi nhiệt, viết phương trình cân bằng nhiệt trước khi thay số.'
+   'Chọn công thức nhiệt lượng phù hợp với quá trình đang diễn ra.',
+   'Nếu các vật trao đổi nhiệt, viết phương trình cân bằng nhiệt trước khi thay số.'
+  ];
+ }else if(has('avogadro','số mol','mol','khối lượng mol','khối lượng phân tử','số phân tử','số nguyên tử','bao nhiêu phân tử','bao nhiêu nguyên tử')||
+          (/chứa.{0,60}(?:phân tử|nguyên tử)/.test(t)&&/\d/.test(t))){
+  title='Quy đổi qua lượng chất';
+  steps=[
+   'Xác định dữ kiện là khối lượng m, khối lượng mol M hay số hạt N.',
+   'Chọn quan hệ quy đổi phù hợp để đưa dữ kiện về số mol; phân biệt số phân tử với số nguyên tử.',
+   'Từ số mol, lập tiếp quan hệ cần thiết cho đại lượng đề hỏi; chưa cần tính kết quả cuối.'
+  ];
+  formula='n = m/M  hoặc  n = N/N_A';
+ }else if(has('khí lí tưởng','khí lý tưởng','mô hình chất khí','chất khí','bành trướng','dễ nén','chuyển động hỗn loạn')){
+  title='Đối chiếu với mô hình chất khí';
+  steps=[
+   'Nhận diện tính chất đang được hỏi: cấu tạo phân tử, chuyển động, tương tác hay áp suất.',
+   'Đối chiếu với mô hình: phân tử rất nhỏ so với khoảng cách giữa chúng, chuyển động hỗn loạn và va chạm.',
+   'Với câu chọn phát biểu, kiểm tra từng ý theo đúng điều kiện của mô hình.'
   ];
  }else{
   title='Tách dữ kiện và chọn nguyên lý';
   steps=[
-   'Gạch chân điều kiện quan trọng và đại lượng đề đang yêu cầu; phân biệt dữ kiện đã cho với điều cần tìm.',
-   'Nhận dạng khái niệm hoặc quá trình vật lí được nhắc đến, rồi chọn định nghĩa/hệ thức tương ứng.',
-   'Nếu là câu tính toán, đổi đơn vị trước, biến đổi công thức theo ẩn số rồi mới thay dữ kiện.'
+   'Gạch chân điều kiện quan trọng và đại lượng đề yêu cầu; phân biệt dữ kiện với ẩn số.',
+   'Nhận dạng khái niệm hoặc quá trình vật lí, rồi chọn định nghĩa hay hệ thức tương ứng.',
+   'Nếu là bài tính, đổi đơn vị trước, biến đổi công thức theo ẩn số rồi mới thay dữ kiện.'
   ];
  }
  if(has('không đúng','không phải','phát biểu sai','chọn câu sai','tìm câu sai')){
-  steps.unshift('Đề yêu cầu tìm phát biểu sai/không đúng: kiểm tra từng lựa chọn theo điều kiện và định nghĩa, không chọn theo cảm giác.');
+  steps.unshift('Đề yêu cầu tìm phát biểu sai/không đúng: kiểm tra từng lựa chọn theo điều kiện và định nghĩa.');
  }
  return {title:title,steps:steps,formula:formula};
 }
