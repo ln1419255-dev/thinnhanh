@@ -2490,9 +2490,9 @@ function richMathChar(ch){const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':
 function formatRich(value){
  let source=cleanSymbolText(value);
  // Hằng số Avogadro thường được nhập trong tài liệu văn bản dưới dạng NA.
- source=source.replace(/\\bN\\s*A(?=\\s*=)/g,'N_A');
+ source=source.replace(/\bN\s*A(?=\s*=)/g,'N_A');
  // Chèn khoảng trắng chuẩn giữa trị số và các đơn vị SI thường gặp.
- source=source.replace(/(\\d+(?:[,.]\\d+)?)\\s*(kg|mg|g|kPa|MPa|Pa|mol|mL|cm|mm|km|m|L|K)\\b/g,'$1 $2');
+ source=source.replace(/(\d+(?:[,.]\d+)?)\s*(kg|mg|g|kPa|MPa|Pa|mol|mL|cm|mm|km|m|L|K)\b/g,'$1 $2');
  // Chuẩn hóa chỉ số trong công thức hóa học viết kiểu văn bản thuần: CH3, C2H2, CO2...
  const diatomic=new Set(['H2','N2','O2','F2','Cl2','Br2','I2']);
  source=source.replace(/\b(?:[A-Z][a-z]?\d*){2,8}\b/g,function(token){
