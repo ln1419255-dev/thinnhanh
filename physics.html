@@ -2096,6 +2096,30 @@ html[data-theme="dark"] .tn-continue-card:before{
  background:linear-gradient(105deg,transparent,rgba(111,158,183,.12),rgba(73,176,170,.07),transparent)!important;
 }
 </style>
+
+<style id="tn-exam-pack-style">
+.exam-pack{grid-column:1/-1;min-width:0;background:#fff;border:1px solid var(--line,#e3eaf1);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px rgba(25,48,72,.055)}
+.exam-pack>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 21px;cursor:pointer;min-height:86px}
+.exam-pack>summary::-webkit-details-marker{display:none}
+.exam-pack>summary:hover{background:#f7fbfc}
+.exam-pack-title{display:flex;flex-direction:column;gap:5px}
+.exam-pack-title strong{font-size:17px;letter-spacing:.3px;color:#18324a}
+.exam-pack-title small{font-size:12px;color:#718399}
+.exam-pack-hint{display:inline-flex;align-items:center;gap:12px;color:#078b8e;background:#e9f9f7;border:1px solid #cdeee9;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.exam-pack-hint b{font-size:17px;line-height:1;transition:transform .18s ease}
+.exam-pack[open]>summary{border-bottom:1px solid var(--line,#e3eaf1)}
+.exam-pack[open] .exam-pack-hint b{transform:rotate(180deg)}
+.exam-pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px}
+html[data-theme="dark"] .exam-pack{background:#121e2f;border-color:#2a3c53;box-shadow:none}
+html[data-theme="dark"] .exam-pack>summary:hover{background:#172538}
+html[data-theme="dark"] .exam-pack-title strong{color:#e4edf8}
+html[data-theme="dark"] .exam-pack-title small{color:#a8bacf}
+html[data-theme="dark"] .exam-pack-hint{background:#173939;border-color:#2d5c5a;color:#a0f0e4}
+html[data-theme="dark"] .exam-pack[open]>summary{border-color:#2a3c53}
+@media(max-width:1000px){.exam-pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.exam-pack>summary{padding:15px;align-items:flex-start;flex-direction:column}.exam-pack-grid{grid-template-columns:1fr;padding:12px}.exam-pack-hint{width:100%;justify-content:space-between}}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -2341,7 +2365,11 @@ function renderBrowse(){
  if(chapterId==='ideal-gas')updateCh2RandomStatus();
  filterCards();
 }
-function filterCards(){let query=$('searchInput').value.toLowerCase(),level=$('difficultyFilter').value,sort=$('sortFilter').value,chapter=$('chapterFilter')?$('chapterFilter').value:'';if(!chapter){$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1">📚<b>Chọn một chương trước nhé</b>Chọn chương ở trang Chương học để mở đề.</div>';return}let arr=BANK.filter(e=>(!level||e.difficulty===level)&&(!chapter||getChapterGroup(e.id).id===chapter)&&(!query||(e.title+' '+e.desc+' '+e.difficulty).toLowerCase().includes(query)));if(sort==='az')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));else if(sort==='questions')arr.sort((a,b)=>{let rank={'Siêu khó':4,'Khó':3,'Khá':2,'Dễ':1};return rank[b.difficulty]-rank[a.difficulty]});$('all-cards').innerHTML=arr.map(card).join('')||'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>'}
+function filterCards(){let query=$('searchInput').value.toLowerCase(),level=$('difficultyFilter').value,sort=$('sortFilter').value,chapter=$('chapterFilter')?$('chapterFilter').value:'';if(!chapter){$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1">📚<b>Chọn một chương trước nhé</b>Chọn chương ở trang Chương học để mở đề.</div>';return}let arr=BANK.filter(e=>(!level||e.difficulty===level)&&(!chapter||getChapterGroup(e.id).id===chapter)&&(!query||(e.title+' '+e.desc+' '+e.difficulty).toLowerCase().includes(query)));if(sort==='az')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));else if(sort==='questions')arr.sort((a,b)=>{let rank={'Siêu khó':4,'Khó':3,'Khá':2,'Dễ':1};return rank[b.difficulty]-rank[a.difficulty]});if(chapter==='ideal-gas'&&arr.length){
+ $('all-cards').innerHTML='<details class="exam-pack"><summary><span class="exam-pack-title"><strong>📚 BỘ ĐỀ 1</strong><small>'+arr.length+' đề trong nhóm · 50 phút mỗi đề</small></span><span class="exam-pack-hint">Mở để chọn đề <b>⌄</b></span></summary><div class="exam-pack-grid">'+arr.map(card).join('')+'</div></details>';
+ }else{
+ $('all-cards').innerHTML=arr.map(card).join('')||'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>';
+ }
 ['searchInput'].forEach(id=>$(id).addEventListener('input',filterCards));['difficultyFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',filterCards));$('chapterFilter').addEventListener('change',renderBrowse);
 function sectionInfo(i,totalQuestions=28){if(totalQuestions===22){if(i<12)return {label:'PHẦN I · TRẮC NGHIỆM NHIỀU LỰA CHỌN',no:i+1,sub:'Chọn một đáp án đúng · 0,25 điểm/câu'};if(i<16)return {label:'PHẦN II · TRẮC NGHIỆM ĐÚNG/SAI',no:i-11,sub:'Đánh giá đúng/sai cho cả 4 ý · tối đa 1 điểm/câu'};return {label:'PHẦN III · TRẢ LỜI NGẮN',no:i-15,sub:'Nhập kết quả số · 0,5 điểm/câu'}}if(i<18)return {label:'PHẦN I · TRẮC NGHIỆM NHIỀU LỰA CHỌN',no:i+1,sub:'Chọn một đáp án đúng · 0,25 điểm/câu'};if(i<22)return {label:'PHẦN II · TRẮC NGHIỆM ĐÚNG/SAI',no:i-17,sub:'Đánh giá đúng/sai cho cả 4 ý · tối đa 1 điểm/câu'};return {label:'PHẦN III · TRẢ LỜI NGẮN',no:i-21,sub:'Nhập kết quả số · 0,25 điểm/câu'}}
 function emptyAnswer(q){if(q.type==='tf')return [null,null,null,null];return null}
