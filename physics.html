@@ -2584,7 +2584,7 @@ function renderBundle2SourceFigure(q){
  const x=cols===1?0:(col/(cols-1))*100,y=rows===1?0:(row/(rows-1))*100;
  const width=Number(manifest.tileWidth)||240,height=Number(manifest.tileHeight)||180;
  return '<figure class="bundle2-source-figure" aria-label="Hình minh họa gốc của câu hỏi">'+
-  '<div class="bundle2-source-sprite" role="img" aria-label="Hình hoặc đồ thị trích từ tài liệu gốc" style="aspect-ratio:'+width+'/'+height+';background-image:url(\\''+imageUrl+'\\');background-size:'+cols*100+'% '+rows*100+'%;background-position:'+x+'% '+y+'%"></div>'+
+  '<div class="bundle2-source-sprite" role="img" aria-label="Hình hoặc đồ thị trích từ tài liệu gốc" style="aspect-ratio:'+width+'/'+height+';background-image:url('+imageUrl+');background-size:'+cols*100+'% '+rows*100+'%;background-position:'+x+'% '+y+'%"></div>'+
   '<figcaption>Hình/đồ thị trích từ tài liệu gốc</figcaption></figure>';
 }
 function renderBundle2QuestionContent(q){
