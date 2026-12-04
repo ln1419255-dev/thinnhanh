@@ -2489,6 +2489,10 @@ function isMathAtom(ch){return !!ch&&/[A-Za-zÀ-ỹΔΛΜΩαβγλμνπρΩω0
 function richMathChar(ch){const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','⁼':'=','⁽':'(','⁾':')'};const sub={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};if(Object.prototype.hasOwnProperty.call(sup,ch))return '<sup class="math-sup">'+sup[ch]+'</sup>';if(Object.prototype.hasOwnProperty.call(sub,ch))return '<sub class="math-sub">'+sub[ch]+'</sub>';return htmlEscape(ch)}
 function formatRich(value){
  let source=cleanSymbolText(value);
+ // Hằng số Avogadro thường được nhập trong tài liệu văn bản dưới dạng NA.
+ source=source.replace(/\\bN\\s*A(?=\\s*=)/g,'N_A');
+ // Chèn khoảng trắng chuẩn giữa trị số và các đơn vị SI thường gặp.
+ source=source.replace(/(\\d+(?:[,.]\\d+)?)\\s*(kg|mg|g|kPa|MPa|Pa|mol|mL|cm|mm|km|m|L|K)\\b/g,'$1 $2');
  // Chuẩn hóa chỉ số trong công thức hóa học viết kiểu văn bản thuần: CH3, C2H2, CO2...
  const diatomic=new Set(['H2','N2','O2','F2','Cl2','Br2','I2']);
  source=source.replace(/\b(?:[A-Z][a-z]?\d*){2,8}\b/g,function(token){
