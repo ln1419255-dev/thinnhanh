@@ -2478,10 +2478,10 @@ $("flagSubmitBtn").addEventListener("click",function(){
 
 function cleanSymbolText(value){
  return String(value??'')
-  .replace(/(\\d+(?:[,.]\\d+)?)\\s*\\.\\s*(?=10\\s*\\^(?:\\s*\\{)?)/g,'$1 × ')
-  .replace(/\\s*×\\s*/g,' × ')
-  .replace(/\\s*·\\s*/g,' · ')
-  .replace(/\\s*\\*\\s*/g,' × ');
+  .replace(/(\d+(?:[,.]\d+)?)\s*\.\s*(?=10\s*\^(?:\s*\{)?)/g,'$1 × ')
+  .replace(/\s*×\s*/g,' × ')
+  .replace(/\s*·\s*/g,' · ')
+  .replace(/\s*\*\s*/g,' × ');
 }
 function htmlEscape(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function matchingParen(s,start){let depth=0;for(let i=start;i<s.length;i++){if(s[i]==='(')depth++;else if(s[i]===')'){depth--;if(depth===0)return i}}return -1}
@@ -2491,11 +2491,11 @@ function formatRich(value){
  let source=cleanSymbolText(value);
  // Chuẩn hóa chỉ số trong công thức hóa học viết kiểu văn bản thuần: CH3, C2H2, CO2...
  const diatomic=new Set(['H2','N2','O2','F2','Cl2','Br2','I2']);
- source=source.replace(/\\b(?:[A-Z][a-z]?\\d*){2,8}\\b/g,function(token){
-  if(!/\\d/.test(token))return token;
-  return token.replace(/([A-Z][a-z]?)(\\d*)/g,function(_,element,index){return element+(index?'_{'+index+'}':'')});
+ source=source.replace(/\b(?:[A-Z][a-z]?\d*){2,8}\b/g,function(token){
+  if(!/\d/.test(token))return token;
+  return token.replace(/([A-Z][a-z]?)(\d*)/g,function(_,element,index){return element+(index?'_{'+index+'}':'')});
  });
- source=source.replace(/\\b(H2|N2|O2|F2|Cl2|Br2|I2)\\b/g,function(token){return token.replace(/([A-Z][a-z]?)(\\d+)/,'$1_{'+'$2'+'}')});
+ source=source.replace(/\b(H2|N2|O2|F2|Cl2|Br2|I2)\b/g,function(token){return token.replace(/([A-Z][a-z]?)(\d+)/,'$1_{'+'$2'+'}')});
  function parse(s){
   let out='',i=0;
   while(i<s.length){
@@ -2522,9 +2522,9 @@ function formatRich(value){
    if(s[i]==='('){
     const close=matchingParen(s,i);
     if(close>i){
-     let k=close+1;while(k<s.length&&/\\s/.test(s[k]))k++;
+     let k=close+1;while(k<s.length&&/\s/.test(s[k]))k++;
      if(s[k]==='/'){
-      numStart=i+1;numEnd=close;slash=k;denStart=slash+1;while(denStart<s.length&&/\\s/.test(s[denStart]))denStart++;
+      numStart=i+1;numEnd=close;slash=k;denStart=slash+1;while(denStart<s.length&&/\s/.test(s[denStart]))denStart++;
       if(s[denStart]==='('){const dc=matchingParen(s,denStart);if(dc>denStart){denEnd=dc;groupedDen=true}}
       else{denEnd=denStart;while(denEnd<s.length&&isMathAtom(s[denEnd]))denEnd++}
      }
@@ -2532,9 +2532,9 @@ function formatRich(value){
    }
    if(slash<0&&isMathAtom(s[i])&&(i===0||!isMathAtom(s[i-1]))){
     let j=i;while(j<s.length&&isMathAtom(s[j]))j++;
-    let k=j;while(k<s.length&&/\\s/.test(s[k]))k++;
+    let k=j;while(k<s.length&&/\s/.test(s[k]))k++;
     if(s[k]==='/'){
-     numStart=i;numEnd=j;slash=k;denStart=slash+1;while(denStart<s.length&&/\\s/.test(s[denStart]));
+     numStart=i;numEnd=j;slash=k;denStart=slash+1;while(denStart<s.length&&/\s/.test(s[denStart]))denStart++;
      if(s[denStart]==='('){const dc=matchingParen(s,denStart);if(dc>denStart){denEnd=dc;groupedDen=true}}
      else{denEnd=denStart;while(denEnd<s.length&&isMathAtom(s[denEnd]))denEnd++}
     }
