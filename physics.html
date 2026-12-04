@@ -2960,8 +2960,14 @@ window.CH2_READY.then(function(){
  function restore(){
   try{
    var raw=localStorage.getItem(KEY),st=raw?JSON.parse(raw):null;
-   if(!st)return;
    var chapter=document.getElementById("chapterFilter");
+   if(!st){
+    if(!isIndex&&activeView()==="view-browse"&&chapter){
+     chapter.value="ideal-gas";
+     if(typeof renderBrowse==="function")renderBrowse();
+    }
+    return;
+   }
    var search=document.getElementById("searchInput");
    var difficulty=document.getElementById("difficultyFilter");
    var sort=document.getElementById("sortFilter");
@@ -2979,8 +2985,9 @@ window.CH2_READY.then(function(){
      });
     }
    }
-   if(!isIndex&&st.viewId==="view-browse"&&chapter&&chapter.value&&typeof renderBrowse==="function"){
-    renderBrowse();
+   if(!isIndex&&st.viewId==="view-browse"&&chapter){
+    if(!chapter.value)chapter.value="ideal-gas";
+    if(typeof renderBrowse==="function")renderBrowse();
    }
    var y=Math.max(0,Number(st.scrollY)||0);
    requestAnimationFrame(function(){window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y);},180);});
