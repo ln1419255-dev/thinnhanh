@@ -26,6 +26,18 @@ window.CH2_BUNDLE2_READY=(async function(){
     });
     return {id:"e"+String(21+ix).padStart(2,"0"),title:"BỘ ĐỀ 2 · Đề "+String(ix+1).padStart(2,"0"),difficulty:"Khó",desc:sourceTopic,subject:"Vật lí",chapterId:"ideal-gas",minutes:50,bundle:2,sourceTopic:sourceTopic,questions:questions};
   });
+  const figureManifest=window.CH2_BUNDLE2_FIGURE_MANIFEST;
+  if(figureManifest){
+    let tileIndex=0;
+    window.CH2_BUNDLE2.forEach(function(exam,ordinal){
+      (exam.questions||[]).forEach(function(q,qidx){
+        if(q.figureMissing){
+          if(ordinal+1===14&&qidx===18){q.figureMissing=false;return;}
+          if(tileIndex<figureManifest.tileCount){q.figureTile=tileIndex;q.figureMissing=false;tileIndex++;}
+        }
+      });
+    });
+  }
   return window.CH2_BUNDLE2;
 })();
 })();
