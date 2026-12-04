@@ -2118,6 +2118,14 @@ html[data-theme="dark"] .exam-pack-hint{background:#173939;border-color:#2d5c5a;
 html[data-theme="dark"] .exam-pack[open]>summary{border-color:#2a3c53}
 @media(max-width:1000px){.exam-pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.exam-pack>summary{padding:15px;align-items:flex-start;flex-direction:column}.exam-pack-grid{grid-template-columns:1fr;padding:12px}.exam-pack-hint{width:100%;justify-content:space-between}}
+
+.exam-pack-empty{display:flex;flex-direction:column;gap:7px;padding:20px 21px;min-height:105px;justify-content:center}
+.exam-pack-empty strong{font-size:17px;letter-spacing:.3px;color:#18324a}
+.exam-pack-empty span{font-size:13px;color:#526b82}
+.exam-pack-empty small{font-size:12px;color:#718399;line-height:1.5}
+html[data-theme="dark"] .exam-pack-empty strong{color:#e4edf8}
+html[data-theme="dark"] .exam-pack-empty span{color:#b8c9dc}
+html[data-theme="dark"] .exam-pack-empty small{color:#98abc1}
 </style>
 
 </head>
@@ -2365,8 +2373,12 @@ function renderBrowse(){
  if(chapterId==='ideal-gas')updateCh2RandomStatus();
  filterCards();
 }
-function filterCards(){let query=$('searchInput').value.toLowerCase(),level=$('difficultyFilter').value,sort=$('sortFilter').value,chapter=$('chapterFilter')?$('chapterFilter').value:'';if(!chapter){$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1">📚<b>Chọn một chương trước nhé</b>Chọn chương ở trang Chương học để mở đề.</div>';return}let arr=BANK.filter(e=>(!level||e.difficulty===level)&&(!chapter||getChapterGroup(e.id).id===chapter)&&(!query||(e.title+' '+e.desc+' '+e.difficulty).toLowerCase().includes(query)));if(sort==='az')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));else if(sort==='questions')arr.sort((a,b)=>{let rank={'Siêu khó':4,'Khó':3,'Khá':2,'Dễ':1};return rank[b.difficulty]-rank[a.difficulty]});if(chapter==='ideal-gas'&&arr.length){
- $('all-cards').innerHTML='<details class="exam-pack"><summary><span class="exam-pack-title"><strong>📚 BỘ ĐỀ 1</strong><small>'+arr.length+' đề trong nhóm · 50 phút mỗi đề</small></span><span class="exam-pack-hint">Mở để chọn đề <b>⌄</b></span></summary><div class="exam-pack-grid">'+arr.map(card).join('')+'</div></details>';
+function filterCards(){let query=$('searchInput').value.toLowerCase(),level=$('difficultyFilter').value,sort=$('sortFilter').value,chapter=$('chapterFilter')?$('chapterFilter').value:'';if(!chapter){$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1">📚<b>Chọn một chương trước nhé</b>Chọn chương ở trang Chương học để mở đề.</div>';return}let arr=BANK.filter(e=>(!level||e.difficulty===level)&&(!chapter||getChapterGroup(e.id).id===chapter)&&(!query||(e.title+' '+e.desc+' '+e.difficulty).toLowerCase().includes(query)));if(sort==='az')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));else if(sort==='questions')arr.sort((a,b)=>{let rank={'Siêu khó':4,'Khó':3,'Khá':2,'Dễ':1};return rank[b.difficulty]-rank[a.difficulty]});if(chapter==='ideal-gas'){
+ const pack1=arr.length
+  ? '<details class="exam-pack"><summary><span class="exam-pack-title"><strong>📚 BỘ ĐỀ 1</strong><small>'+arr.length+' đề trong nhóm · 50 phút mỗi đề</small></span><span class="exam-pack-hint">Mở để chọn đề <b>⌄</b></span></summary><div class="exam-pack-grid">'+arr.map(card).join('')+'</div></details>'
+  : '<section class="exam-pack"><div class="exam-pack-empty"><strong>📚 BỘ ĐỀ 1</strong><span>Không có đề phù hợp với bộ lọc hiện tại.</span></div></section>';
+ const pack2='<section class="exam-pack exam-pack-pending"><div class="exam-pack-empty"><strong>📚 BỘ ĐỀ 2</strong><span>Mục đã tạo · Chưa có đề được nhập vào mục này.</span><small>Các đề sẽ chỉ xuất hiện sau khi được đưa từ tài liệu nguồn vào, không tự tạo câu hỏi thay thế.</small></div></section>';
+ $('all-cards').innerHTML=pack1+pack2;
  }else{
  $('all-cards').innerHTML=arr.map(card).join('')||'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>';
  }
@@ -2930,6 +2942,14 @@ window.CH2_READY.then(function(){
    var state={viewId:view,scrollY:window.scrollY||window.pageYOffset||0,hash:location.hash||"",savedAt:Date.now()};
    var nav=document.querySelector(".navbtn.active[data-view]");
    if(nav)state.navView=nav.getAttribute("data-view");
+   var chapter=document.getElementById("chapterFilter");
+   var search=document.getElementById("searchInput");
+   var difficulty=document.getElementById("difficultyFilter");
+   var sort=document.getElementById("sortFilter");
+   if(chapter)state.chapterId=chapter.value||"";
+   if(search)state.searchText=search.value||"";
+   if(difficulty)state.difficulty=difficulty.value||"";
+   if(sort)state.sort=sort.value||"";
    if(isIndex){
     var activeLink=document.querySelector(".tn-side-nav a.active");
     if(activeLink)state.activeSection=activeLink.getAttribute("href");
@@ -2941,6 +2961,14 @@ window.CH2_READY.then(function(){
   try{
    var raw=localStorage.getItem(KEY),st=raw?JSON.parse(raw):null;
    if(!st)return;
+   var chapter=document.getElementById("chapterFilter");
+   var search=document.getElementById("searchInput");
+   var difficulty=document.getElementById("difficultyFilter");
+   var sort=document.getElementById("sortFilter");
+   if(chapter&&typeof st.chapterId==="string")chapter.value=st.chapterId;
+   if(search&&typeof st.searchText==="string")search.value=st.searchText;
+   if(difficulty&&typeof st.difficulty==="string")difficulty.value=st.difficulty;
+   if(sort&&typeof st.sort==="string")sort.value=st.sort;
    if(!isIndex&&st.viewId&&st.viewId!=="view-take"&&st.viewId!=="view-result"){
     var target=document.getElementById(st.viewId);
     if(target&&target.classList.contains("view")){
@@ -2950,6 +2978,9 @@ window.CH2_READY.then(function(){
       b.classList.toggle("active",b.getAttribute("data-view")===st.navView||b.getAttribute("data-view")===st.viewId.replace(/^view-/,""));
      });
     }
+   }
+   if(!isIndex&&st.viewId==="view-browse"&&chapter&&chapter.value&&typeof renderBrowse==="function"){
+    renderBrowse();
    }
    var y=Math.max(0,Number(st.scrollY)||0);
    requestAnimationFrame(function(){window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y);},180);});
