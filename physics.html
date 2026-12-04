@@ -2130,11 +2130,11 @@ html[data-theme="dark"] .exam-pack-empty small{color:#98abc1}
 
 <style id="tn-bundle2-visual-style">.source-visual-note{margin-top:12px;padding:10px 12px;border-left:3px solid #d39a35;border-radius:8px;background:#fff7e8;color:#72511b;font-size:12px;line-height:1.55}html[data-theme="dark"] .source-visual-note{background:#382d1a;color:#f2d49b}</style>
 <style id="tn-bundle2-source-figure-style">
-.bundle2-source-figure{display:block;width:min(100%,720px);margin:14px auto 18px;padding:8px;background:#fff;border:1px solid var(--line,#dce5ec);border-radius:12px;box-shadow:0 4px 15px rgba(24,50,74,.06)}
-.bundle2-source-sprite{display:block;width:100%;background-color:#fff;background-repeat:no-repeat;border-radius:6px;min-height:120px}
-.bundle2-source-figure figcaption{margin:7px 3px 0;text-align:center;color:#61758a;font-size:11px;line-height:1.45}
+.bundle2-source-figure{box-sizing:border-box;display:block;width:min(100%,420px);margin:12px auto 15px;padding:6px;background:#fff;border:1px solid var(--line,#dce5ec);border-radius:11px;box-shadow:0 3px 10px rgba(24,50,74,.05)}
+.bundle2-source-sprite{display:block;width:100%;min-height:0;aspect-ratio:4/3;background-color:#fff;background-repeat:no-repeat;border-radius:6px}
+.bundle2-source-figure figcaption{margin:6px 3px 0;text-align:center;color:#61758a;font-size:10px;line-height:1.4}
 html[data-theme="dark"] .bundle2-source-figure{background:#fff;border-color:#66788a}
-@media(max-width:600px){.bundle2-source-figure{margin:10px auto 14px;padding:6px}.bundle2-source-figure figcaption{font-size:10px}}
+@media(max-width:600px){.bundle2-source-figure{width:min(100%,360px);margin:9px auto 12px;padding:5px}.bundle2-source-figure figcaption{font-size:10px}}
 </style>
 </head>
 <body>
@@ -2476,14 +2476,80 @@ $("flagSubmitBtn").addEventListener("click",function(){
  $("flagSubmitModal").hidden=true;finishExam(false);
 });
 
-function cleanSymbolText(value){return String(value??'').replace(/\s*×\s*/g,' × ').replace(/\s*·\s*/g,' · ').replace(/\s*\*\s*/g,' × ')}
+function cleanSymbolText(value){
+ return String(value??'')
+  .replace(/(\\d+(?:[,.]\\d+)?)\\s*\\.\\s*(?=10\\s*\\^(?:\\s*\\{)?)/g,'$1 × ')
+  .replace(/\\s*×\\s*/g,' × ')
+  .replace(/\\s*·\\s*/g,' · ')
+  .replace(/\\s*\\*\\s*/g,' × ');
+}
 function htmlEscape(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function matchingParen(s,start){let depth=0;for(let i=start;i<s.length;i++){if(s[i]==='(')depth++;else if(s[i]===')'){depth--;if(depth===0)return i}}return -1}
 function isMathAtom(ch){return !!ch&&/[A-Za-zÀ-ỹΔΛΜΩαβγλμνπρΩω0-9₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼.,°·×_′]/u.test(ch)}
 function richMathChar(ch){const sup={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','⁼':'=','⁽':'(','⁾':')'};const sub={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};if(Object.prototype.hasOwnProperty.call(sup,ch))return '<sup class="math-sup">'+sup[ch]+'</sup>';if(Object.prototype.hasOwnProperty.call(sub,ch))return '<sub class="math-sub">'+sub[ch]+'</sub>';return htmlEscape(ch)}
-function formatRich(value){const source=cleanSymbolText(value);function parse(s){let out='',i=0;while(i<s.length){let numStart=-1,numEnd=-1,denStart=-1,denEnd=-1,slash=-1,groupedDen=false;if(s[i]==='('){const close=matchingParen(s,i);if(close>i){let k=close+1;while(k<s.length&&/\s/.test(s[k]))k++;if(s[k]==='/'){numStart=i+1;numEnd=close;slash=k;denStart=slash+1;while(denStart<s.length&&/\s/.test(s[denStart]))denStart++;if(s[denStart]==='('){const dc=matchingParen(s,denStart);if(dc>denStart){denEnd=dc;groupedDen=true}}else{denEnd=denStart;while(denEnd<s.length&&isMathAtom(s[denEnd]))denEnd++}}}}
-if(slash<0&&isMathAtom(s[i])&&(i===0||!isMathAtom(s[i-1]))){let j=i;while(j<s.length&&isMathAtom(s[j]))j++;let k=j;while(k<s.length&&/\s/.test(s[k]))k++;if(s[k]==='/'){numStart=i;numEnd=j;slash=k;denStart=slash+1;while(denStart<s.length&&/\s/.test(s[denStart]))denStart++;if(s[denStart]==='('){const dc=matchingParen(s,denStart);if(dc>denStart){denEnd=dc;groupedDen=true}}else{denEnd=denStart;while(denEnd<s.length&&isMathAtom(s[denEnd]))denEnd++}}}
-if(slash>=0&&numEnd>numStart&&denEnd>denStart){const numerator=s.slice(numStart,numEnd),denominator=s.slice(groupedDen?denStart+1:denStart,groupedDen?denEnd:denEnd);out+='<span class="math-frac"><span>'+parse(numerator)+'</span><span>'+parse(denominator)+'</span></span>';i=groupedDen?denEnd+1:denEnd;continue}out+=richMathChar(s[i]);i++}return out}return parse(source)}
+function formatRich(value){
+ let source=cleanSymbolText(value);
+ // Chuẩn hóa chỉ số trong công thức hóa học viết kiểu văn bản thuần: CH3, C2H2, CO2...
+ const diatomic=new Set(['H2','N2','O2','F2','Cl2','Br2','I2']);
+ source=source.replace(/\\b(?:[A-Z][a-z]?\\d*){2,8}\\b/g,function(token){
+  if(!/\\d/.test(token))return token;
+  return token.replace(/([A-Z][a-z]?)(\\d*)/g,function(_,element,index){return element+(index?'_{'+index+'}':'')});
+ });
+ source=source.replace(/\\b(H2|N2|O2|F2|Cl2|Br2|I2)\\b/g,function(token){return token.replace(/([A-Z][a-z]?)(\\d+)/,'$1_{'+'$2'+'}')});
+ function parse(s){
+  let out='',i=0;
+  while(i<s.length){
+   // Chỉ số trên/dưới dạng H_2, H_(2), 10^23, 10^{23}, N_A...
+   if(s[i]==='_'||s[i]==='^'){
+    const marker=s[i],start=i+1;
+    let content='',next=start;
+    if(s[start]==='('){
+     const close=matchingParen(s,start);
+     if(close>start){content=s.slice(start+1,close);next=close+1}
+    }else if(s[start]==='{'){
+     const close=s.indexOf('}',start+1);
+     if(close>start){content=s.slice(start+1,close);next=close+1}
+    }else{
+     const match=s.slice(start).match(/^[A-Za-z0-9+−-]+/);
+     if(match){content=match[0];next=start+content.length}
+    }
+    if(content){
+     out+='<'+(marker==='_'?'sub':'sup')+' class="math-'+(marker==='_'?'sub':'sup')+'">'+parse(content)+'</'+(marker==='_'?'sub':'sup')+'>';
+     i=next;continue;
+    }
+   }
+   let numStart=-1,numEnd=-1,denStart=-1,denEnd=-1,slash=-1,groupedDen=false;
+   if(s[i]==='('){
+    const close=matchingParen(s,i);
+    if(close>i){
+     let k=close+1;while(k<s.length&&/\\s/.test(s[k]))k++;
+     if(s[k]==='/'){
+      numStart=i+1;numEnd=close;slash=k;denStart=slash+1;while(denStart<s.length&&/\\s/.test(s[denStart]))denStart++;
+      if(s[denStart]==='('){const dc=matchingParen(s,denStart);if(dc>denStart){denEnd=dc;groupedDen=true}}
+      else{denEnd=denStart;while(denEnd<s.length&&isMathAtom(s[denEnd]))denEnd++}
+     }
+    }
+   }
+   if(slash<0&&isMathAtom(s[i])&&(i===0||!isMathAtom(s[i-1]))){
+    let j=i;while(j<s.length&&isMathAtom(s[j]))j++;
+    let k=j;while(k<s.length&&/\\s/.test(s[k]))k++;
+    if(s[k]==='/'){
+     numStart=i;numEnd=j;slash=k;denStart=slash+1;while(denStart<s.length&&/\\s/.test(s[denStart]));
+     if(s[denStart]==='('){const dc=matchingParen(s,denStart);if(dc>denStart){denEnd=dc;groupedDen=true}}
+     else{denEnd=denStart;while(denEnd<s.length&&isMathAtom(s[denEnd]))denEnd++}
+    }
+   }
+   if(slash>=0&&numEnd>numStart&&denEnd>denStart){
+    const numerator=s.slice(numStart,numEnd),denominator=s.slice(groupedDen?denStart+1:denStart,groupedDen?denEnd:denEnd);
+    out+='<span class="math-frac"><span>'+parse(numerator)+'</span><span>'+parse(denominator)+'</span></span>';
+    i=groupedDen?denEnd+1:denEnd;continue;
+   }
+   out+=richMathChar(s[i]);i++;
+  }
+  return out;
+ }
+ return parse(source);
+}
 
 function renderBundle2SourceFigure(q){
  const manifest=window.CH2_BUNDLE2_FIGURE_MANIFEST;
