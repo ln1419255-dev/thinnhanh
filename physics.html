@@ -2150,6 +2150,23 @@ html[data-theme="dark"] .bundle2-question-visual .bundle2-source-figure{backgrou
 }
 .reviewrow .bundle2-source-figure{width:min(100%,260px);margin:5px auto;padding:2px;border:0;box-shadow:none}
 .reviewrow .bundle2-source-figure figcaption{display:none}
+<style id="tn-physics-approach-hint-style">
+.approach-hint-wrap{display:flex;justify-content:flex-start;margin:5px 0 6px}
+.approach-hint-button{border:1px solid #c9e8e6;background:#f1fbfa;color:#087f83;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:800;line-height:1.3;cursor:pointer}
+.approach-hint-button:hover{background:#e2f6f4;border-color:#83cfca}
+.approach-hint-panel{margin:5px 0 12px;padding:10px 12px;border:1px solid #d5e9e7;border-left:3px solid #17a39d;border-radius:9px;background:#f7fcfb;color:#31485b;font-size:12px;line-height:1.55}
+.approach-hint-panel[hidden]{display:none!important}
+.approach-hint-panel ol{margin:6px 0 5px;padding-left:19px}
+.approach-hint-panel li{margin:3px 0}
+.approach-hint-panel small{display:block;color:#788a9b;font-size:10px;margin-top:5px}
+.approach-formula{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 9px;margin-top:7px;border-radius:7px;background:#edf7f7}
+.approach-formula span{color:#5b7385;font-size:10px}
+.approach-formula b{font-size:13px;color:#0a7778}
+html[data-theme="dark"] .approach-hint-button{background:#173b3b;border-color:#326d6d;color:#c8fbf2}
+html[data-theme="dark"] .approach-hint-panel{background:#172c31;border-color:#34545a;color:#e1edf2}
+html[data-theme="dark"] .approach-formula{background:#203c40}
+html[data-theme="dark"] .approach-formula b{color:#9de6de}
+</style>
 </style>
 </head>
 <body>
@@ -2587,11 +2604,110 @@ function renderBundle2SourceFigure(q){
   '<div class="bundle2-source-sprite" role="img" aria-label="Hình hoặc đồ thị trích từ tài liệu gốc" style="aspect-ratio:'+width+'/'+height+';background-image:url('+imageUrl+');background-size:'+cols*100+'% '+rows*100+'%;background-position:'+x+'% '+y+'%"></div>'+
   '<figcaption>Hình/đồ thị trích từ tài liệu gốc</figcaption></figure>';
 }
+function getPhysicsApproachHint(q){
+ const prompt=String(q&&q.q||'');
+ const statements=Array.isArray(q&&q.statements)?q.statements.map(x=>String(x&&x.text||'')).join(' '):'';
+ const t=(prompt+' '+statements).toLocaleLowerCase('vi');
+ const has=(...terms)=>terms.some(term=>t.includes(term));
+ let title='Cách tiếp cận';
+ let steps=[];
+ let formula='';
+ if(has('định luật boyle','boyle','đẳng nhiệt','nhiệt độ không đổi')){
+  title='Nhận diện quá trình đẳng nhiệt';
+  steps=[
+   'Kiểm tra xem lượng khí có cố định và nhiệt độ có được giữ không đổi hay không.',
+   'Ghi riêng áp suất và thể tích ở trạng thái đầu, trạng thái sau; đổi đơn vị cho thống nhất.',
+   'Biến đổi hệ thức theo đại lượng đề bài yêu cầu, rồi mới thay số.'
+  ];
+  formula='p_1 V_1 = p_2 V_2';
+ }else if(has('định luật charles','charles','đẳng áp','áp suất không đổi')){
+  title='Nhận diện quá trình đẳng áp';
+  steps=[
+   'Xác định áp suất có được giữ không đổi trong suốt quá trình không.',
+   'Đổi mọi nhiệt độ sang kelvin trước khi lập tỉ số.',
+   'Đặt thể tích và nhiệt độ tuyệt đối tương ứng của hai trạng thái vào cùng một hệ thức.'
+  ];
+  formula='V_1/T_1 = V_2/T_2';
+ }else if(has('đẳng tích','thể tích không đổi')){
+  title='Nhận diện quá trình đẳng tích';
+  steps=[
+   'Xác định thể tích có không đổi và lượng khí có được giữ nguyên không.',
+   'Đổi nhiệt độ sang kelvin; ghép áp suất với nhiệt độ ở đúng từng trạng thái.',
+   'Tìm đại lượng chưa biết bằng cách biến đổi hệ thức trước khi thay số.'
+  ];
+  formula='p_1/T_1 = p_2/T_2';
+ }else if(has('phương trình trạng thái','khí lí tưởng','khí lý tưởng','pv = nrt','trạng thái 1','trạng thái 2')){
+  title='Dùng phương trình trạng thái';
+  steps=[
+   'Liệt kê các đại lượng p, V, T và lượng khí n ở trạng thái đang xét.',
+   'Xác định lượng khí có giữ nguyên giữa hai trạng thái hay không.',
+   'Đổi nhiệt độ sang kelvin và đổi đơn vị áp suất, thể tích cho phù hợp trước khi rút đại lượng cần tìm.'
+  ];
+  formula='pV = nRT';
+ }else if(has('đồ thị','hệ tọa độ','trục p','trục v','trục t')){
+  title='Đọc đồ thị trước khi tính';
+  steps=[
+   'Đọc tên và đơn vị của hai trục; xác định điểm biểu diễn từng trạng thái.',
+   'Nhìn đại lượng nào không đổi để nhận ra quá trình đẳng nhiệt, đẳng áp hay đẳng tích.',
+   'Chọn hệ thức tương ứng rồi dùng tọa độ các điểm để lập quan hệ.'
+  ];
+ }else if(has('avogadro','số mol','mol','phân tử','nguyên tử','khối lượng mol','khối lượng phân tử')){
+  title='Quy đổi qua lượng chất';
+  steps=[
+   'Xác định dữ kiện đang cho là khối lượng m, khối lượng mol M hay số hạt N.',
+   'Chọn quan hệ quy đổi phù hợp để đưa dữ kiện về số mol; kiểm tra chất là phân tử hay nguyên tử.',
+   'Sau khi có số mol, dùng đúng quan hệ cần thiết để tìm đại lượng đề hỏi; chưa cần tính số cuối cùng ở bước này.'
+  ];
+  formula='n = m/M  hoặc  n = N/N_A';
+ }else if(has('động năng trung bình','nhiệt độ tuyệt đối','boltzmann','mật độ phân tử','áp suất khí tác dụng','bình phương tốc độ','mô hình động học')){
+  title='Dựa vào mô hình động học phân tử';
+  steps=[
+   'Xác định câu hỏi đang xét áp suất, mật độ phân tử, tốc độ phân tử hay động năng trung bình.',
+   'Chọn đại lượng vi mô phù hợp; chú ý phân biệt tốc độ trung bình với trung bình bình phương tốc độ.',
+   'Dùng mối liên hệ của mô hình động học và nhiệt độ tuyệt đối; kiểm tra đơn vị của từng đại lượng.'
+  ];
+  if(has('động năng trung bình','boltzmann','nhiệt độ tuyệt đối'))formula='\u0304E_k = 3kT/2';
+ }else if(has('brown','hạt khói','quỹ đạo ziczac','ziczac','phân bố mật độ')){
+  title='Phân tích mô hình chuyển động';
+  steps=[
+   'Phân biệt hạt quan sát được với các phân tử khí không nhìn thấy trực tiếp.',
+   'Dựa vào chuyển động hỗn loạn và va chạm ngẫu nhiên để giải thích hiện tượng.',
+   'Với hình phân bố, quan sát toàn bộ thể tích bình và tính đồng đều theo thống kê, không chỉ nhìn một vùng nhỏ.'
+  ];
+ }else if(has('nhiệt lượng','nhiệt dung','độ tăng nhiệt độ','nóng chảy','hóa hơi')){
+  title='Lập cân bằng năng lượng';
+  steps=[
+   'Xác định vật/hệ nhận nhiệt và tỏa nhiệt; ghi rõ trạng thái đầu và cuối.',
+   'Chọn công thức nhiệt lượng đúng với quá trình đang diễn ra.',
+   'Nếu hệ trao đổi nhiệt, viết phương trình cân bằng nhiệt trước khi thay số.'
+  ];
+ }else{
+  title='Tách dữ kiện và chọn nguyên lý';
+  steps=[
+   'Gạch chân điều kiện quan trọng và đại lượng đề đang yêu cầu; phân biệt dữ kiện đã cho với điều cần tìm.',
+   'Nhận dạng khái niệm hoặc quá trình vật lí được nhắc đến, rồi chọn định nghĩa/hệ thức tương ứng.',
+   'Nếu là câu tính toán, đổi đơn vị trước, biến đổi công thức theo ẩn số rồi mới thay dữ kiện.'
+  ];
+ }
+ if(has('không đúng','không phải','phát biểu sai','chọn câu sai','tìm câu sai')){
+  steps.unshift('Đề yêu cầu tìm phát biểu sai/không đúng: kiểm tra từng lựa chọn theo điều kiện và định nghĩa, không chọn theo cảm giác.');
+ }
+ return {title:title,steps:steps,formula:formula};
+}
+function renderPhysicsApproachHint(q){
+ const hint=getPhysicsApproachHint(q);
+ const items=hint.steps.map(x=>'<li>'+htmlEscape(x)+'</li>').join('');
+ const formula=hint.formula?'<div class="approach-formula"><span>Hệ thức có thể cần dùng</span><b>'+formatRich(hint.formula)+'</b></div>':'';
+ return '<div class="approach-hint-panel" data-approach-panel hidden><b>'+htmlEscape(hint.title)+'</b><ol>'+items+'</ol>'+formula+'<small>Chỉ là gợi ý cách làm; không hiển thị đáp án hoặc kết quả.</small></div>';
+}
 function renderBundle2QuestionContent(q){
  const text=formatRich(q&&q.q||'');
  const figure=renderBundle2SourceFigure(q);
- if(!figure)return text+(!Number.isInteger(q&&q.figureTile)&&q&&q.figureMissing?'<div class="source-visual-note">Hình gốc của câu này chưa có trong bộ ảnh đã tải lên.</div>':'');
- return '<div class="bundle2-question-layout"><div class="bundle2-question-copy">'+text+'</div><div class="bundle2-question-visual">'+figure+'</div></div>';
+ const prompt=figure
+  ?'<div class="bundle2-question-layout"><div class="bundle2-question-copy">'+text+'</div><div class="bundle2-question-visual">'+figure+'</div></div>'
+  :text+(!Number.isInteger(q&&q.figureTile)&&q&&q.figureMissing?'<div class="source-visual-note">Hình gốc của câu này chưa có trong bộ ảnh đã tải lên.</div>':'');
+ const hintButton='<div class="approach-hint-wrap"><button type="button" class="approach-hint-button" data-approach-toggle aria-expanded="false">💡 Hướng giải</button></div>';
+ return prompt+hintButton+renderPhysicsApproachHint(q);
 }
 function renderTake(){
  let q=activeExam.questions[activeQ];
@@ -2608,6 +2724,16 @@ function renderTake(){
  else if(q.type==='tf'){area='<div>'+q.statements.map((s,j)=>`<div class="tfrow"><div class="tfstatement"><p><b>${'abcd'[j]})</b> ${formatRich(s.text)}</p><div class="tfchoices"><button class="tfchoice ${answers[activeQ][j]===true?'on-true':''}" data-tf="${j}" data-val="true">Đúng</button><button class="tfchoice ${answers[activeQ][j]===false?'on-false':''}" data-tf="${j}" data-val="false">Sai</button></div></div></div>`).join('')+'</div>'}
  else {area=`<div><input class="shortinput" id="shortInput" inputmode="decimal" autocomplete="off" placeholder="Nhập đáp án bằng số" value="${answers[activeQ]===null?'':esc(answers[activeQ])}"><div class="shortnote">Nhập số, dùng dấu phẩy hoặc dấu chấm cho phần thập phân. Đơn vị đã ghi trong đề nếu cần.</div></div>`}
  $('responseArea').innerHTML=area;
+ document.querySelectorAll('[data-approach-toggle]').forEach(function(button){
+  button.onclick=function(){
+   const panel=button.parentElement.nextElementSibling;
+   if(!panel||!panel.hasAttribute('data-approach-panel'))return;
+   const opening=panel.hidden;
+   panel.hidden=!opening;
+   button.setAttribute('aria-expanded',opening?'true':'false');
+   button.textContent=opening?'Ẩn hướng giải':'💡 Hướng giải';
+  };
+ });
  document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{answers[activeQ]=Number(b.dataset.choice);renderTake()});
  document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{let j=Number(b.dataset.tf);answers[activeQ][j]=b.dataset.val==='true';renderTake()});
  if(q.type==='short')$('shortInput').addEventListener('input',e=>{answers[activeQ]=e.target.value;refreshProgressOnly()});
