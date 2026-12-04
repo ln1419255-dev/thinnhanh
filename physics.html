@@ -2130,16 +2130,26 @@ html[data-theme="dark"] .exam-pack-empty small{color:#98abc1}
 
 <style id="tn-bundle2-visual-style">.source-visual-note{margin-top:12px;padding:10px 12px;border-left:3px solid #d39a35;border-radius:8px;background:#fff7e8;color:#72511b;font-size:12px;line-height:1.55}html[data-theme="dark"] .source-visual-note{background:#382d1a;color:#f2d49b}</style>
 <style id="tn-bundle2-source-figure-style">
-/* Hình gọn để phần đáp án nằm gần ngay dưới câu hỏi. */
-#view-take .questiontext{margin-bottom:10px}
-.bundle2-source-figure{box-sizing:border-box;display:block;width:min(100%,300px);margin:6px auto 8px;padding:3px;background:#fff;border:1px solid var(--line,#dce5ec);border-radius:8px;box-shadow:0 2px 7px rgba(24,50,74,.04)}
-.bundle2-source-sprite{display:block;width:100%;min-height:0;aspect-ratio:4/3;background-color:#fff;background-repeat:no-repeat;border-radius:5px}
-.bundle2-source-figure figcaption{margin:2px 2px 0;text-align:center;color:#718096;font-size:9px;line-height:1.25}
-html[data-theme="dark"] .bundle2-source-figure{background:#fff;border-color:#66788a}
-@media(max-width:600px){
- .bundle2-source-figure{width:min(100%,250px);margin:5px auto 7px;padding:3px}
- .bundle2-source-figure figcaption{font-size:9px}
+/* Nội dung câu hỏi bên trái, hình gọn bên phải; đáp án bắt đầu ngay bên dưới. */
+#view-take .questiontext{margin-bottom:9px}
+.bundle2-question-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,34%);gap:12px;align-items:center;width:100%}
+.bundle2-question-copy{min-width:0;white-space:pre-line;overflow-wrap:anywhere;line-height:1.65}
+.bundle2-question-visual{min-width:0;display:flex;align-items:center;justify-content:center}
+.bundle2-question-visual .bundle2-source-figure{box-sizing:border-box;display:block;width:100%;max-width:260px;margin:0;padding:2px;background:#fff;border:0;border-radius:6px;box-shadow:none}
+.bundle2-source-sprite{display:block;width:100%;min-height:0;aspect-ratio:4/3;background-color:#fff;background-repeat:no-repeat;border-radius:4px}
+.bundle2-source-figure figcaption{display:none}
+html[data-theme="dark"] .bundle2-question-visual .bundle2-source-figure{background:#fff}
+@media(max-width:680px){
+ .bundle2-question-layout{grid-template-columns:minmax(0,1.12fr) minmax(112px,.88fr);gap:8px;align-items:center}
+ .bundle2-question-copy{font-size:14px;line-height:1.55}
+ .bundle2-question-visual .bundle2-source-figure{max-width:190px;padding:1px}
 }
+@media(max-width:380px){
+ .bundle2-question-layout{grid-template-columns:minmax(0,1fr) minmax(104px,.8fr);gap:6px}
+ .bundle2-question-copy{font-size:13px;line-height:1.5}
+}
+.reviewrow .bundle2-source-figure{width:min(100%,260px);margin:5px auto;padding:2px;border:0;box-shadow:none}
+.reviewrow .bundle2-source-figure figcaption{display:none}
 </style>
 </head>
 <body>
@@ -2564,24 +2574,24 @@ function renderBundle2SourceFigure(q){
  const manifest=window.CH2_BUNDLE2_FIGURE_MANIFEST;
  if(!q||!manifest||!Number.isInteger(q.figureTile))return '';
  const tile=q.figureTile;
- const cols=Number(manifest.cols)||5;
- const rows=Number(manifest.rows)||8;
+ const cols=Number(manifest.cols)||5,rows=Number(manifest.rows)||8;
  const tileCount=Number(manifest.tileCount)||cols*rows*4;
  if(tile<0||tile>=tileCount)return '';
- const perSheet=cols*rows;
- const sheet=Math.floor(tile/perSheet)+1;
- const localTile=tile%perSheet;
- const col=localTile%cols;
- const row=Math.floor(localTile/cols);
+ const perSheet=cols*rows,sheet=Math.floor(tile/perSheet)+1,localTile=tile%perSheet;
+ const col=localTile%cols,row=Math.floor(localTile/cols);
  const pattern=String(manifest.urlPattern||'./physics_b2_sprite_{n}_q65.webp');
  const imageUrl=pattern.replace('{n}',String(sheet));
- const x=cols===1?0:(col/(cols-1))*100;
- const y=rows===1?0:(row/(rows-1))*100;
- const width=Number(manifest.tileWidth)||240;
- const height=Number(manifest.tileHeight)||180;
+ const x=cols===1?0:(col/(cols-1))*100,y=rows===1?0:(row/(rows-1))*100;
+ const width=Number(manifest.tileWidth)||240,height=Number(manifest.tileHeight)||180;
  return '<figure class="bundle2-source-figure" aria-label="Hình minh họa gốc của câu hỏi">'+
-  '<div class="bundle2-source-sprite" role="img" aria-label="Hình hoặc đồ thị trích từ tài liệu gốc" style="aspect-ratio:'+width+'/'+height+';background-image:url(\''+imageUrl+'\');background-size:'+cols*100+'% '+rows*100+'%;background-position:'+x+'% '+y+'%"></div>'+
+  '<div class="bundle2-source-sprite" role="img" aria-label="Hình hoặc đồ thị trích từ tài liệu gốc" style="aspect-ratio:'+width+'/'+height+';background-image:url(\\''+imageUrl+'\\');background-size:'+cols*100+'% '+rows*100+'%;background-position:'+x+'% '+y+'%"></div>'+
   '<figcaption>Hình/đồ thị trích từ tài liệu gốc</figcaption></figure>';
+}
+function renderBundle2QuestionContent(q){
+ const text=formatRich(q&&q.q||'');
+ const figure=renderBundle2SourceFigure(q);
+ if(!figure)return text+(!Number.isInteger(q&&q.figureTile)&&q&&q.figureMissing?'<div class="source-visual-note">Hình gốc của câu này chưa có trong bộ ảnh đã tải lên.</div>':'');
+ return '<div class="bundle2-question-layout"><div class="bundle2-question-copy">'+text+'</div><div class="bundle2-question-visual">'+figure+'</div></div>';
 }
 function renderTake(){
  let q=activeExam.questions[activeQ];
@@ -2592,7 +2602,7 @@ function renderTake(){
     !q.q.includes('15 lít ở nhiệt độ 27°C')){
   q.q='Một lượng khí xác định có thể tích 15 lít ở nhiệt độ 27°C. Ta tiến hành đun nóng đẳng áp khối khí này. '+q.q;
  }
- let info=sectionInfo(activeQ,activeExam.questions.length);$('sectionLabel').textContent=info.label;$('questionTitle').textContent=`Câu ${info.no} · ${info.sub}`;$('questionText').innerHTML=formatRich(q.q)+renderBundle2SourceFigure(q)+(!Number.isInteger(q.figureTile)&&q.figureMissing?'<div class="source-visual-note">Hình gốc của câu này chưa có trong bộ ảnh đã tải lên.</div>':'');
+ let info=sectionInfo(activeQ,activeExam.questions.length);$('sectionLabel').textContent=info.label;$('questionTitle').textContent=`Câu ${info.no} · ${info.sub}`;$('questionText').innerHTML=renderBundle2QuestionContent(q);
  let area='';
  if(q.type==='mc'){area='<div class="answerlist">'+q.options.map((o,j)=>`<button class="takeanswer ${answers[activeQ]===j?'selected':''}" data-choice="${j}"><span class="letter">${String.fromCharCode(65+j)}</span><span>${formatRich(o)}</span></button>`).join('')+'</div>'}
  else if(q.type==='tf'){area='<div>'+q.statements.map((s,j)=>`<div class="tfrow"><div class="tfstatement"><p><b>${'abcd'[j]})</b> ${formatRich(s.text)}</p><div class="tfchoices"><button class="tfchoice ${answers[activeQ][j]===true?'on-true':''}" data-tf="${j}" data-val="true">Đúng</button><button class="tfchoice ${answers[activeQ][j]===false?'on-false':''}" data-tf="${j}" data-val="false">Sai</button></div></div></div>`).join('')+'</div>'}
