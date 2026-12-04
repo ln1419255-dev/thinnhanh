@@ -1,0 +1,18 @@
+CSS:
+.source-question-figure{display:block;width:min(100%,680px);aspect-ratio:4/3;margin:14px auto 18px;border:1px solid var(--line,#dfe6ec);border-radius:12px;background-color:#fff;background-repeat:no-repeat;overflow:hidden;}
+.source-question-figure figcaption{padding:6px 10px;color:#66788b;text-align:center;font-size:11px;line-height:1.4;background:#fff;}
+html[data-theme="dark"] .source-question-figure{background-color:#fff;}
+
+RENDERER:
+// Inside renderTake(), before setting questionText.innerHTML:
+let sourceFigureHtml="";
+if(Number.isInteger(q.figureTile)){
+  const m=window.CH2_BUNDLE2_FIGURE_MANIFEST;
+  const sheet=Math.floor(q.figureTile/40)+1;
+  const local=q.figureTile%40;
+  const col=local%5, row=Math.floor(local/5);
+  const x=(col/4)*100, y=(row/7)*100;
+  const url=m.urlPattern.replace("{n}",String(sheet));
+  sourceFigureHtml='<figure class="source-question-figure" role="img" aria-label="Hình minh họa gốc của câu hỏi" style="background-image:url('+url+');background-size:500% 800%;background-position:'+x+'% '+y+'%"><figcaption>Hình minh họa trích từ tài liệu nguồn</figcaption></figure>';
+}
+$('questionText').innerHTML=formatRich(q.q)+sourceFigureHtml;
