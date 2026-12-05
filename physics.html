@@ -2172,7 +2172,31 @@ html[data-theme="dark"] .approach-data span,html[data-theme="dark"] .approach-su
 html[data-theme="dark"] .approach-formula b{color:#9de6de}
 </style>
 </style>
-</head>
+<style id="tn-physics-offline-style">
+.physics-offline-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin:12px 0 18px;padding:17px 19px;border:1px solid #cde7e5;border-radius:15px;background:linear-gradient(120deg,#f2fbfa,#f7faff);box-shadow:0 5px 18px rgba(30,75,90,.045)}
+.physics-offline-panel[hidden]{display:none!important}
+.physics-offline-kicker{font-size:10px;font-weight:900;letter-spacing:.1em;color:#0b8e88}
+.physics-offline-copy h2{margin:5px 0 6px;font-size:17px;color:#203548}
+.physics-offline-copy p{margin:0;color:#5c7182;font-size:12px;line-height:1.55;max-width:680px}
+.physics-offline-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.physics-offline-meta span{font-size:10px;font-weight:700;color:#456477;background:#e4f2f2;border-radius:20px;padding:4px 8px}
+.physics-offline-action{display:grid;justify-items:end;gap:7px;min-width:205px}
+.physics-offline-action .btn{white-space:nowrap}
+#physicsOfflineStatus{max-width:270px;text-align:right;color:#6c7e8e;font-size:10px;line-height:1.45}
+#physicsOfflineStatus.is-ready{color:#087d63;font-weight:800}
+#physicsOfflineStatus.is-error{color:#b34c39;font-weight:700}
+html[data-theme="dark"] .physics-offline-panel{background:linear-gradient(120deg,#172f34,#1d293b);border-color:#34565a}
+html[data-theme="dark"] .physics-offline-copy h2{color:#e2f0f4}
+html[data-theme="dark"] .physics-offline-copy p,#physicsOfflineStatus{color:#a9bcc7}
+html[data-theme="dark"] .physics-offline-meta span{background:#244246;color:#c8ebe7}
+@media(max-width:650px){
+ .physics-offline-panel{grid-template-columns:1fr;gap:11px;padding:13px}
+ .physics-offline-copy h2{font-size:15px}
+ .physics-offline-action{justify-items:stretch;min-width:0}
+ .physics-offline-action .btn{width:100%}
+ #physicsOfflineStatus{max-width:none;text-align:left}
+}
+</style></head>
 <body>
 <header class="topbar">
  <div class="brand"><img class="logo logo-image" src="./assets/thinnhanh-logo.svg?v=3" alt=""><div>ThiNhanh<small>HỌC TỐT · THI TỐT</small></div></div>
@@ -2211,6 +2235,18 @@ html[data-theme="dark"] .approach-formula b{color:#9de6de}
   <div class="ch2-random-copy"><span class="ch2-random-kicker">LUYỆN TẬP LINH HOẠT · CHƯƠNG 2</span><h2>🎲 Tạo đề ngẫu nhiên</h2><p>Hệ thống chọn 18 câu trắc nghiệm, 4 câu đúng/sai và 6 câu trả lời ngắn từ ngân hàng Khí lí tưởng. Các câu và phương án trắc nghiệm được xáo trộn, đáp án vẫn được giữ chính xác.</p></div>
   <button type="button" class="btn primary ch2-random-button" onclick="startCh2RandomExam()">Tạo đề ngay →</button>
   <div class="ch2-random-status" id="ch2-random-status">Đang tải ngân hàng câu hỏi Chương 2…</div>
+ </section>
+ <section class="physics-offline-panel" id="physics-offline-panel" hidden>
+  <div class="physics-offline-copy">
+   <span class="physics-offline-kicker">LUYỆN TẬP KHÔNG CẦN MẠNG</span>
+   <h2>📴 Chuẩn bị 5 đề để làm offline</h2>
+   <p>Lưu BỘ ĐỀ 2 · Đề 01–05, dữ liệu câu hỏi và hình minh họa vào thiết bị này. Cần tải một lần khi đang có Internet.</p>
+   <div class="physics-offline-meta"><span>5 đề · 50 phút/đề</span><span>Giữ bài làm và điểm trên thiết bị</span></div>
+  </div>
+  <div class="physics-offline-action">
+   <button type="button" class="btn primary" id="preparePhysicsOfflineBtn" onclick="preparePhysicsOffline()">⬇ Tải 5 đề về thiết bị</button>
+   <div id="physicsOfflineStatus" role="status" aria-live="polite">Chưa kiểm tra trạng thái lưu offline.</div>
+  </div>
  </section>
  <div class="cards" id="all-cards"></div>
  <div class="footnote">Độ khó được xếp theo thiết kế của bộ đề: 2 dễ · 2 khá · 4 khó · 2 siêu khó.</div>
@@ -2415,11 +2451,66 @@ function go(view){if(currentView==='take'&&view!=='take'&&activeExam&&!confirm('
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
 function renderHome(){ $('stat-exams').textContent=BANK.length;$('stat-attempts').textContent=historyItems.length;$('stat-average').textContent=historyItems.length?(historyItems.reduce((s,h)=>s+h.totalScore,0)/historyItems.length).toFixed(1)+'/10':'—';renderChapterCards()}
+const PHYSICS_OFFLINE_CACHE='thinnhanh-physics-offline-five-v1';
+const PHYSICS_OFFLINE_EXPECTED_FILES=28;
+window.checkPhysicsOfflinePrepared=async function(){
+ const status=$('physicsOfflineStatus');
+ if(!status||!('caches' in window))return;
+ try{
+  const cache=await caches.open(PHYSICS_OFFLINE_CACHE);
+  const keys=await cache.keys();
+  if(keys.length>=PHYSICS_OFFLINE_EXPECTED_FILES){
+   status.textContent='✓ Đã lưu 5 đề, dữ liệu và hình vào thiết bị này.';
+   status.classList.add('is-ready');
+   status.classList.remove('is-error');
+  }
+ }catch(error){}
+};
+window.preparePhysicsOffline=async function(){
+ const button=$('preparePhysicsOfflineBtn');
+ const status=$('physicsOfflineStatus');
+ if(!status)return;
+ if(!('serviceWorker' in navigator)||!('caches' in window)){
+  status.textContent='Trình duyệt này chưa hỗ trợ lưu đề offline. Hãy dùng Chrome hoặc Edge bản mới.';
+  status.classList.add('is-error');
+  return;
+ }
+ if(location.protocol!=='https:'&&location.hostname!=='localhost'){
+  status.textContent='Tính năng offline cần mở trang bằng HTTPS.';
+  status.classList.add('is-error');
+  return;
+ }
+ if(button){button.disabled=true;button.textContent='Đang lưu dữ liệu và hình…';}
+ status.classList.remove('is-error','is-ready');
+ status.textContent='Đang tải 5 đề và các tệp cần thiết về thiết bị…';
+ try{
+  const registration=await navigator.serviceWorker.register('./physics-sw.js');
+  await navigator.serviceWorker.ready;
+  const cache=await caches.open(PHYSICS_OFFLINE_CACHE);
+  const keys=await cache.keys();
+  if(keys.length<PHYSICS_OFFLINE_EXPECTED_FILES){
+   throw new Error('Chưa lưu đủ tệp ('+keys.length+'/'+PHYSICS_OFFLINE_EXPECTED_FILES+'). Hãy kiểm tra kết nối rồi thử lại.');
+  }
+  status.textContent='✓ Hoàn tất! 5 đề 01–05, câu hỏi và hình minh họa đã được lưu trên thiết bị. Bạn có thể tắt mạng, mở lại trang Vật lí và làm bài.';
+  status.classList.add('is-ready');
+  status.classList.remove('is-error');
+  if(button)button.textContent='✓ Đã tải 5 đề offline';
+ }catch(error){
+  status.textContent='Chưa tải đủ dữ liệu: '+(error&&error.message?error.message:'lỗi kết nối')+'. Kết nối Internet rồi bấm tải lại.';
+  status.classList.add('is-error');
+  if(button)button.textContent='Thử tải lại 5 đề';
+ }finally{
+  if(button)button.disabled=false;
+ }
+};
 function renderBrowse(){
  const select=$('chapterFilter');
  const chapterId=select?select.value:'';
  const randomPanel=$('ch2-random-panel');
  if(randomPanel) randomPanel.hidden=chapterId!=='ideal-gas';
+ const offlinePanel=$('physics-offline-panel');
+ if(offlinePanel) offlinePanel.hidden=chapterId!=='ideal-gas';
+ if(chapterId==='ideal-gas'&&typeof checkPhysicsOfflinePrepared==='function')checkPhysicsOfflinePrepared();
  if(!chapterId){
   $('browseTitle').textContent='Chọn chương trước khi làm đề';
   $('browseDescription').textContent='Các đề sẽ xuất hiện sau khi bạn chọn một chương trong mục Chương học.';
@@ -2444,9 +2535,15 @@ function filterCards(){
    const content=items.length?'<div class="exam-pack-grid">'+items.map(card).join('')+'</div>':'<div class="exam-pack-empty"><strong>'+title+'</strong><span>Không có đề phù hợp với bộ lọc hiện tại.</span></div>';
    return '<details class="exam-pack" '+(opened?'open':'')+'>'+summary+content+'</details>';
   };
+  const offlineIds=new Set(['e21','e22','e23','e24','e25']);
   const pack1=arr.filter(e=>e.bundle!==2);
   const pack2=arr.filter(e=>e.bundle===2);
-  $('all-cards').innerHTML=packHtml('BỘ ĐỀ 1',pack1,10,true)+packHtml('BỘ ĐỀ 2',pack2,22,false);
+  const offlineFive=pack2.filter(e=>offlineIds.has(e.id));
+  const pack2Remaining=pack2.filter(e=>!offlineIds.has(e.id));
+  $('all-cards').innerHTML=
+   packHtml('5 ĐỀ OFFLINE · BỘ ĐỀ 2 (ĐỀ 01–05)',offlineFive,5,true)+
+   packHtml('BỘ ĐỀ 1',pack1,10,false)+
+   packHtml('BỘ ĐỀ 2 · 17 ĐỀ CÒN LẠI',pack2Remaining,17,false);
  }else{
   $('all-cards').innerHTML=arr.map(card).join('')||'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>';
  }
