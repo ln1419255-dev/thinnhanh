@@ -2810,7 +2810,7 @@ function getPhysicsApproachHint(q){
     'So sánh M của mẫu khí với M của các công thức được nêu; chưa kết luận phương án ở phần gợi ý.'
    ];
    formula='n = N/N_A;  M = m/n';
-  }else if(has('bao nhiêu phân tử','số phân tử')&&/(?:\\d+(?:[,.]\\d+)?)\\s*(?:g|gam|kg)/i.test(text)){
+  }else if(has('bao nhiêu phân tử','số phân tử')&&has('gam','kg',' g')){
    steps=[
     'Từ khối lượng m của mẫu khí, tính số mol bằng n = m/M; xác định M theo đúng phân tử khí được nêu.',
     'Với oxygen phân tử O₂, dùng M = 32 g/mol; nếu là khí khác thì tính M từ công thức hóa học tương ứng.',
