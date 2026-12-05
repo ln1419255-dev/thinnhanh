@@ -2611,7 +2611,7 @@ function renderBundle2SourceFigure(q){
 function physicsHintValues(text){
  const source=String(text||'');
  const number='\\d+(?:[,.]\\d+)?(?:\\s*[.×x]\\s*10\\s*\\^?\\s*[+−-]?\\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?';
- const unit='(?:mmHg|kPa|MPa|atm|bar|Pa|N\\s*/\\s*m(?:2|²)|m\\^?3|cm\\^?3|mm\\^?3|m³|cm³|mm³|lít|lit|ml|mL|L|kg|mg|g|mol|K|°C|oC|phân tử|nguyên tử|lần|cm|mm|km|m|J\\s*/\\s*K)';
+ const unit='(?:mmHg|kPa|MPa|atm|bar|Pa|N\\s*/\\s*m(?:2|²)|m\\^?3|cm\\^?3|mm\\^?3|m³|cm³|mm³|lít|lit|ml|mL|l(?![a-zà-ỹ])|kg|mg|g|mol|K|°C|oC|phân tử|nguyên tử|lần|cm|mm|km|m|J\\s*/\\s*K)';
  const rx=new RegExp('('+number+'\\s*'+unit+')','gi');
  const out=[];
  for(const m of source.matchAll(rx)){
@@ -2761,6 +2761,45 @@ function getPhysicsApproachHint(q){
   formula='p₁/T₁ = p₂/T₂;  T(K) = t(°C) + 273';
   if(temps.length>=2)substitution='Hai nhiệt độ của bài được đổi thành: T₁ = ('+temps[0]+' + 273) K; T₂ = ('+temps[1]+' + 273) K.';
   else if(temps.length===1)substitution='Nhiệt độ đã cho đổi thành T = ('+temps[0]+' + 273) K; đại lượng T còn lại là ẩn.';
+ }else if((has('tốc độ căn quân phương','căn quân phương','tốc độ rms')&&has('tính','bao nhiêu','tìm'))||has('động năng tịnh tiến trung bình','động năng trung bình')){
+  if(has('khối lượng riêng')&&has('tốc độ')){
+   title='Bài tính áp suất từ mô hình động học';
+   steps=[
+    'Đổi khối lượng riêng ρ sang kg/m³ và tốc độ căn quân phương sang m/s.',
+    'Bình phương tốc độ trước; không dùng trực tiếp tốc độ chưa bình phương.',
+    'Thay ρ và ⟨v²⟩ vào hệ thức áp suất của mô hình động học phân tử.'
+   ];
+   formula='p = (1/3)ρv_rms²';
+  }else if(has('động năng tịnh tiến trung bình','động năng trung bình')){
+   title='Bài tính động năng tịnh tiến trung bình';
+   steps=[
+    'Đổi nhiệt độ của đề sang Kelvin; động năng trung bình phụ thuộc nhiệt độ tuyệt đối.',
+    'Thay T vào E_k = 3kT/2 với k = 1,38 × 10⁻²³ J/K.',
+    'Nếu yêu cầu đơn vị eV, đổi joule sang eV bằng cách chia cho 1,6 × 10⁻¹⁹.',
+    'Chỉ làm tròn ở cuối theo số chữ số đề yêu cầu.'
+   ];
+   formula='E_k = 3kT/2;  E(eV) = E(J)/(1,6 × 10⁻¹⁹)';
+   if(temps.length)substitution='Nhiệt độ của bài: '+temps.join('°C; ')+'°C. Đổi từng giá trị sang Kelvin trước khi thế.';
+  }else if(has('bao nhiêu lần','tỉ số','tỷ số','tăng lên bao nhiêu lần')){
+   title='Bài so sánh tốc độ ở hai nhiệt độ';
+   steps=[
+    'Xác định đây là cùng một chất khí nên khối lượng phân tử không đổi.',
+    'Đổi nhiệt độ đầu và cuối sang Kelvin.',
+    'Dùng tỉ lệ tốc độ căn quân phương bằng căn bậc hai của tỉ số nhiệt độ tuyệt đối.',
+    'Thế T₂/T₁ theo đúng thứ tự cuối/đầu, rồi mới rút gọn.'
+   ];
+   formula='v₂/v₁ = √(T₂/T₁)';
+   if(temps.length>=2)substitution='Tỉ số cần lập từ dữ kiện: √(('+temps[1]+' + 273)/('+temps[0]+' + 273)).';
+  }else{
+   title='Bài tính tốc độ căn quân phương';
+   steps=[
+    'Đổi nhiệt độ sang Kelvin và khối lượng mol M sang kg/mol.',
+    'Dùng hệ thức v_rms = √(3RT/M), với R = 8,31 J/(mol·K).',
+    'Thay T và M của đúng chất khí trong đề; kiểm tra kết quả có đơn vị m/s.'
+   ];
+   formula='v_rms = √(3RT/M)';
+   if(values.length)substitution='Dữ kiện có trong câu: '+values.join('; ')+'. Chuyển M về kg/mol và T về K trước khi thay.';
+  }
  }else if(has('số phân tử','phân tử','nguyên tử','avogadro','số mol','mol','khối lượng mol','khí này là')){
   title='Bài tính mol: đi từ dữ kiện hạt/khối lượng của câu';
   if(has('khí này là')||has('gồm các nguyên tử hydrogen','gồm nguyên tử hydrogen','nguyên tử hydrogen và carbon')){
