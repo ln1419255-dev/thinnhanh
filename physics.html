@@ -2691,6 +2691,16 @@ function getPhysicsApproachHint(q){
   ];
   formula='p_đáy = p₀ + ρgh;  p_đáyV_đáy = p₀V_mặt';
   if(values.length)substitution='Số liệu riêng của bài: '+values.join('; ')+'. Hãy đưa h và ρ vào bước tính áp suất đáy trước.';
+ }else if(has('bơm','lần bơm','mỗi lần bơm')&&has('quả bóng','bánh xe','săm xe','túi cao su','bóng cao su')){
+  title='Bài bơm khí nhiều lần vào bóng/lốp';
+  steps=[
+   'Tính thể tích không khí đưa vào trong một lần bơm: nếu đề cho hành trình pít-tông và đường kính xilanh, dùng V_bơm = S·l với S = πd²/4.',
+   'Nhân thể tích mỗi lần bơm với số lần bơm để có tổng thể tích không khí lấy từ ngoài ở áp suất khí quyển p₀.',
+   'Quy đổi lượng khí ban đầu trong bóng (nếu đề cho) và lượng khí được bơm thêm về cùng một trạng thái tham chiếu; giữ nhiệt độ không đổi.',
+   'Dùng tổng lượng khí đó để lập quan hệ với thể tích cố định của bóng/lốp và áp suất cuối; nhớ cộng phần khí ban đầu nếu đề không nói bóng rỗng hoàn toàn.'
+  ];
+  formula='p_cuối V_bóng = p₀V_khí ban đầu quy đổi + N·p₀V_bơm';
+  if(values.length)substitution='Dữ kiện theo đúng bài: '+values.join('; ')+'. Xác định N (số lần bơm), V_bơm mỗi lần và V_bóng trước khi lập phương trình.';
  }else if(has('pít-tông','pit-tông','piston','xilanh','xi lanh')&&has('đẳng nhiệt','nhiệt độ không đổi','áp suất')){
   title='Bài pít-tông: dùng chiều dài cột khí';
   steps=[
@@ -2818,6 +2828,36 @@ function getPhysicsApproachHint(q){
   ];
   formula='p₁V₁/T₁ = p₂V₂/T₂';
   if(temps.length)substitution='Nhiệt độ cần đổi theo đề: '+temps.map(x=>'('+x+' + 273) K').join('; ')+'. Tách riêng T ở từng trạng thái trước khi thế.';
+ }else if(has('tốc độ căn quân phương','căn quân phương','tốc độ rms')){
+  title='Bài tốc độ căn quân phương của phân tử';
+  if(has('tăng lên bao nhiêu lần','bao nhiêu lần','tỉ số','tỷ số')&&!has('khối lượng mol')){
+   steps=[
+    'Đây là cùng một chất khí nên khối lượng phân tử không đổi.',
+    'Đổi hai nhiệt độ sang Kelvin; không dùng trực tiếp nhiệt độ Celsius trong tỉ số.',
+    'Dùng v_rms tỉ lệ với căn bậc hai của nhiệt độ tuyệt đối: v₂/v₁ = √(T₂/T₁).',
+    'Thay T₂ và T₁ theo đúng thứ tự trước/sau để lập tỉ số tốc độ.'
+   ];
+   formula='v_rms,2/v_rms,1 = √(T₂/T₁)';
+  }else{
+   steps=[
+    'Đổi nhiệt độ của khí sang Kelvin.',
+    'Đổi khối lượng mol M từ g/mol sang kg/mol nếu dùng hệ SI.',
+    'Dùng hệ thức tốc độ căn quân phương v_rms = √(3RT/M), với R = 8,31 J/(mol·K).',
+    'Kiểm tra đơn vị đầu ra là m/s; nếu đề yêu cầu làm tròn thì chỉ làm tròn ở bước cuối.'
+   ];
+   formula='v_rms = √(3RT/M)';
+  }
+  if(values.length)substitution='Dữ kiện của bài: '+values.join('; ')+'. Đưa T về Kelvin và M về kg/mol trước khi thay.';
+ }else if(has('động năng tịnh tiến trung bình','động năng trung bình','boltzmann')&&has('ev','eV','nhiệt độ')){
+  title='Bài động năng trung bình từ nhiệt độ';
+  steps=[
+   'Đổi nhiệt độ sang Kelvin; công thức động năng dùng nhiệt độ tuyệt đối.',
+   'Tính động năng tịnh tiến trung bình từ E_k = 3kT/2, với k = 1,38 × 10⁻²³ J/K.',
+   'Nếu đề yêu cầu eV, đổi từ joule bằng cách chia cho 1,6 × 10⁻¹⁹ J/eV.',
+   'Giữ đủ chữ số trong phép tính trung gian rồi mới làm tròn theo yêu cầu.'
+  ];
+  formula='E_k = 3kT/2;  E(eV) = E(J)/(1,6 × 10⁻¹⁹)';
+  if(temps.length)substitution='Nhiệt độ cho trong câu: '+temps[0]+'°C. Đổi về Kelvin trước khi tính.';
  }else if(has('động năng trung bình','boltzmann','mật độ phân tử','áp suất khí tác dụng','bình phương tốc độ','tốc độ hiệu dụng')){
   title='Bài định lượng theo mô hình động học phân tử';
   steps=[
@@ -2828,6 +2868,16 @@ function getPhysicsApproachHint(q){
   if(has('động năng trung bình','boltzmann'))formula='E_k = 3kT/2';
   else if(has('mật độ phân tử'))formula='p = nkT';
   else formula='p = (1/3)ρ⟨v²⟩';
+ }else if((has('trạng thái 1','trạng thái 2','trạng thái đầu','trạng thái cuối')||has('phương trình trạng thái'))&&has('áp suất','thể tích','nhiệt độ')){
+  title='Bài phương trình trạng thái giữa hai trạng thái';
+  steps=[
+   'Lập bảng p, V, T cho trạng thái 1 và trạng thái 2; ghi rõ dữ kiện nào đã biết và ẩn nào cần tìm.',
+   'Đổi tất cả nhiệt độ sang Kelvin và đổi áp suất/thể tích về hệ đơn vị thống nhất.',
+   'Vì là cùng một lượng khí, dùng p₁V₁/T₁ = p₂V₂/T₂.',
+   'Thay đúng các dữ kiện đã cho, cô lập ẩn số trước rồi mới tính.'
+  ];
+  formula='p₁V₁/T₁ = p₂V₂/T₂';
+  if(temps.length)substitution='Các nhiệt độ xuất hiện trong câu: '+temps.map(x=>'('+x+' + 273) K').join('; ')+'. Gắn chúng vào đúng trạng thái.';
  }else if(has('đồ thị','hệ tọa độ','trục p','trục v','trục t')){
   title='Bài tính từ đồ thị trạng thái';
   steps=[
