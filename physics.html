@@ -2662,7 +2662,7 @@ function getPhysicsApproachHint(q){
   ];
   formula='V₁/T₁ = V₂/T₂;  p₂/T₂ = p₃/T₃';
   if(temps.length)substitution='Các nhiệt độ xuất hiện trong đề: '+temps.join('°C; ')+'°C. Đổi sang Kelvin và xác định nhiệt độ trung gian T₂.';
- }elseif(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&!/(?:\d+(?:[,.]\d+)?\s*[.×x]\s*10\s*\^?\s*\d+|\d{4,})\s*(?:phân tử|nguyên tử)/i.test(text)){
+ }else if(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&!/(?:\d+(?:[,.]\d+)?\s*[.×x]\s*10\s*\^?\s*\d+|\d{4,})\s*(?:phân tử|nguyên tử)/i.test(text)){
   title='Bài tìm số mol trong bình khí';
   steps=[
    'Đọc thể tích V của bình trong dữ kiện hoặc hình kèm theo; nếu đề cho kích thước bình, tính V từ kích thước đó.',
