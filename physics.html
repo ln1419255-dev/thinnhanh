@@ -2662,6 +2662,15 @@ function getPhysicsApproachHint(q){
   ];
   formula='V₁/T₁ = V₂/T₂;  p₂/T₂ = p₃/T₃';
   if(temps.length)substitution='Các nhiệt độ xuất hiện trong đề: '+temps.join('°C; ')+'°C. Đổi sang Kelvin và xác định nhiệt độ trung gian T₂.';
+ }else if(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&/(?:\\d+(?:[,.]\\d+)?\\s*[.×x]\\s*10\\s*\\^?\\s*\\d+|\\d{4,})\\s*(?:phân tử|nguyên tử)/i.test(text)){
+  title='Tính số mol từ số hạt của đề';
+  steps=[
+   'Lấy đúng tổng số phân tử/nguyên tử N mà đề cho; không lấy số Avogadro làm số hạt của mẫu khí.',
+   'Dùng N_A = 6,02 × 10²³ mol⁻¹ để đổi số hạt sang số mol.',
+   'Đặt N của câu vào n = N/N_A; giữ nguyên lũy thừa 10 khi nhập máy và kiểm tra đơn vị mol.'
+  ];
+  formula='n = N/N_A';
+  if(values.length)substitution='Số hạt được nêu trong bài: '+values.filter(x=>/phân tử|nguyên tử/i.test(x)).join('; ')+'. Đó là N ở tử số; N_A là hằng số ở mẫu số.';
  }else if(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&!/(?:\d+(?:[,.]\d+)?\s*[.×x]\s*10\s*\^?\s*\d+|\d{4,})\s*(?:phân tử|nguyên tử)/i.test(text)){
   title='Bài tìm số mol trong bình khí';
   steps=[
