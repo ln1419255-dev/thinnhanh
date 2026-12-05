@@ -2652,7 +2652,7 @@ function getPhysicsApproachHint(q){
  const pressures=[...text.matchAll(/(\d+(?:[,.]\d+)?(?:\s*[.×x]\s*10\s*\^?\s*[+−-]?\d+)?)\s*(?:atm|bar|mmHg|kPa|MPa|Pa|N\s*\/\s*m(?:2|²))/gi)].map(m=>m[1]);
  const temps=[...text.matchAll(/(-?\d+(?:[,.]\d+)?)\s*(?:°C|oC|độ C)/gi)].map(m=>m[1]);
  let title='',steps=[],formula='',substitution='',note='';
- if(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&!/\\d[\\d,.]*\\s*(?:[.×x]\\s*10\\s*\\^?\\s*\\d+)?\\s*(?:phân tử|nguyên tử)/i.test(text)){
+ if(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&!/\d[\d,.]*\s*(?:[.×x]\s*10\s*\^?\s*\d+)?\s*(?:phân tử|nguyên tử)/i.test(text)){
   title='Bài tìm số mol trong bình khí';
   steps=[
    'Đọc thể tích V của bình trong dữ kiện hoặc hình kèm theo; nếu đề cho kích thước bình, tính V từ kích thước đó.',
