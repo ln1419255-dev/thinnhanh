@@ -2463,6 +2463,8 @@ window.checkPhysicsOfflinePrepared=async function(){
    status.textContent='✓ Đã lưu 5 đề, dữ liệu và hình vào thiết bị này.';
    status.classList.add('is-ready');
    status.classList.remove('is-error');
+   const button=$('preparePhysicsOfflineBtn');
+   if(button)button.textContent='✓ Đã tải 5 đề offline';
   }
  }catch(error){}
 };
