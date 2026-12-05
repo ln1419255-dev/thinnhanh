@@ -2261,7 +2261,7 @@ html[data-theme="dark"] .chapter3-footer{background:#3b321e;border-color:#6c5929
 <main>
 <section class="view active" id="view-home">
  <div class="pagehead"><div><div class="eyebrow">BỘ LUYỆN THI VẬT LÍ 12</div><h1>Chinh phục Vật lí.</h1><p>10 đề tăng dần độ khó, có tính giờ, chấm tự động và giải thích từng câu.</p></div><button class="btn primary" data-goto="chapters">Vào kho đề →</button></div>
- <div class="hero"><div><div class="eyebrow">THI THỬ THEO CẤU TRÚC THPT</div><h2>50 phút. 28 câu lớn. Thang điểm 10.</h2><p>Rèn tư duy, vận dụng công thức, đọc số liệu thí nghiệm và giải bài toán nhiệt nhiều giai đoạn.</p><button class="btn" style="background:#fff;color:#117c82" data-goto="chapters">Chọn đề thi <span>→</span></button></div><div class="hero-art">🌡️</div></div>
+ <div class="hero"><div><div class="eyebrow">THI THỬ THEO CẤU TRÚC THPT</div><h2>50 phút. 28 câu lớn. Thang điểm 10.</h2><p>Rèn tư duy, vận dụng công thức, đọc số liệu thí nghiệm và giải bài toán nhiệt nhiều giai đoạn.</p><button type="button" class="btn" id="openChapterPicker" style="background:#fff;color:#117c82" data-goto="chapters" onclick="go(\'chapters\')">Chọn đề thi <span>→</span></button></div><div class="hero-art">🌡️</div></div>
 
  
 
@@ -2275,7 +2275,7 @@ html[data-theme="dark"] .chapter3-footer{background:#3b321e;border-color:#6c5929
  <div class="footnote">Chọn một chương để xem các đề được xếp trong chương đó. Bạn có thể quay lại đây để đổi chương bất cứ lúc nào.</div>
 </section>
 <section class="view" id="view-browse">
- <div class="pagehead"><div><div class="eyebrow">THƯ VIỆN BÀI THI</div><h1 id="browseTitle">Đề thi theo chương</h1><p id="browseDescription">Chọn một chương để xem đề thi.</p></div></div>
+ <div class="pagehead"><div><div class="eyebrow">THƯ VIỆN BÀI THI</div><h1 id="browseTitle">Đề thi theo chương</h1><p id="browseDescription">Chọn một chương để xem đề thi.</p></div><button type="button" class="btn outline small" id="backToChapterPicker" onclick="go(\'chapters\')">← Chọn chương khác</button></div>
  <div class="toolbar"><div class="search"><input id="searchInput" placeholder="Tìm theo tên đề hoặc nội dung…"></div><select id="chapterFilter" class="chapter-select"><option value="">Chọn chương</option></select><select id="difficultyFilter"><option value="">Tất cả cấp độ</option><option>Dễ</option><option>Khá</option><option>Khó</option><option>Siêu khó</option></select><select id="sortFilter"><option value="level">Theo độ khó</option><option value="az">Tên A–Z</option><option value="questions">Nhiều câu khó nhất</option></select></div>
  <div class="info-box" id="browse-exam-info"><b>Mẹo thi:</b> Mỗi đề gồm 18 câu chọn A/B/C/D, 4 câu đúng/sai (mỗi câu có 4 ý a–d), và 6 câu trả lời ngắn. Đồng hồ chạy 50 phút; khi nộp bài, hệ thống hiện điểm thành phần và lời giải.</div>
  <section class="ch2-random-panel" id="ch2-random-panel" hidden>
@@ -2508,19 +2508,27 @@ function renderChapterCards(){
    const countLabel=g.id==='magnetic-field'?'7 bài học · 243 trang tài liệu':count+' đề hiện có · Chọn để xem';
    return '<button type="button" class="chapter-card" data-chapter="'+g.id+'"><span class="chapter-kicker">'+g.kicker+'</span><strong>'+g.title+'</strong><p>'+g.desc+'</p><span class="chapter-count">'+countLabel+'</span></button>';
   }).join('');
-  wrap.querySelectorAll('[data-chapter]').forEach(button=>button.addEventListener('click',()=>{
-   const selected=button.getAttribute('data-chapter');
-   const select=$('chapterFilter');
-   if(select)select.value=selected;
-   $('searchInput').value='';
-   $('difficultyFilter').value='';
-   $('sortFilter').value='level';
-   go('browse');
+  wrap.querySelectorAll('[data-chapter]').forEach(button=>button.addEventListener('click',event=>{
+   event.preventDefault();
+   openPhysicsChapter(button.getAttribute('data-chapter'));
   }));
  }
 }
+function openPhysicsChapter(chapterId){
+ const group=CHAPTER_GROUPS.find(item=>item.id===chapterId);
+ const select=$('chapterFilter');
+ if(!group||!select){toast('Không mở được chương này. Hãy tải lại trang.');return}
+ if(currentView==='take'&&activeExam&&!confirm('Bạn đang làm bài. Thoát sẽ hủy bài hiện tại. Tiếp tục?'))return;
+ select.value=chapterId;
+ if(select.value!==chapterId){toast('Danh sách chương chưa sẵn sàng. Hãy tải lại trang.');return}
+ if($('searchInput'))$('searchInput').value='';
+ if($('difficultyFilter'))$('difficultyFilter').value='';
+ if($('sortFilter'))$('sortFilter').value='level';
+ go('browse');
+}
+window.openPhysicsChapter=openPhysicsChapter;
 function card(e){return `<article class="examcard"><div class="cardtop"><div class="subject-icon">${iconFor(e)}</div><span class="tag">50 PHÚT</span></div><div class="level ${levelClass(e.difficulty)}">● ${esc(e.difficulty.toUpperCase())}</div><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p><div class="cardmeta"><span>▤ 18 trắc nghiệm</span><span>◉ 4 đúng/sai</span><span>⌨ 6 ngắn</span></div><div class="cardbottom"><span class="author">Thang điểm 10</span><button class="btn primary small" onclick="startExam('${e.id}')">Làm bài →</button></div></article>`}
-function go(view){if(currentView==='take'&&view!=='take'&&activeExam&&!confirm('Bạn đang làm bài. Thoát sẽ hủy bài hiện tại. Tiếp tục?'))return;clearInterval(timerTick);currentView=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='home')renderHome();if(view==='chapters')renderChapterCards();if(view==='browse')renderBrowse();if(view==='history')renderHistory();if(view==='statistics')renderStatistics();window.scrollTo({top:0,behavior:'smooth'})}
+function go(view){if(!document.getElementById('view-'+view)){toast('Không tìm thấy màn hình cần mở.');return}if(currentView==='take'&&view!=='take'&&activeExam&&!confirm('Bạn đang làm bài. Thoát sẽ hủy bài hiện tại. Tiếp tục?'))return;clearInterval(timerTick);currentView=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='home')renderHome();if(view==='chapters')renderChapterCards();if(view==='browse')renderBrowse();if(view==='history')renderHistory();if(view==='statistics')renderStatistics();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
 function renderHome(){ $('stat-exams').textContent=BANK.length;$('stat-attempts').textContent=historyItems.length;$('stat-average').textContent=historyItems.length?(historyItems.reduce((s,h)=>s+h.totalScore,0)/historyItems.length).toFixed(1)+'/10':'—';renderChapterCards()}
