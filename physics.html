@@ -2652,7 +2652,7 @@ function getPhysicsApproachHint(q){
  const pressures=[...text.matchAll(/(\d+(?:[,.]\d+)?(?:\s*[.×x]\s*10\s*\^?\s*[+−-]?\d+)?)\s*(?:atm|bar|mmHg|kPa|MPa|Pa|N\s*\/\s*m(?:2|²))/gi)].map(m=>m[1]);
  const temps=[...text.matchAll(/(-?\d+(?:[,.]\d+)?)\s*(?:°C|oC|độ C)/gi)].map(m=>m[1]);
  let title='',steps=[],formula='',substitution='',note='';
- if(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&!has('phân tử','nguyên tử','avogadro')){
+ if(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&!/\\d[\\d,.]*\\s*(?:[.×x]\\s*10\\s*\\^?\\s*\\d+)?\\s*(?:phân tử|nguyên tử)/i.test(text)){
   title='Bài tìm số mol trong bình khí';
   steps=[
    'Đọc thể tích V của bình trong dữ kiện hoặc hình kèm theo; nếu đề cho kích thước bình, tính V từ kích thước đó.',
@@ -2789,6 +2789,16 @@ function getPhysicsApproachHint(q){
    'Dùng áp suất đầu/cuối trong hệ thức p₁/T₁ = p₂/T₂ vì bình có thể tích không đổi.'
   ];
   formula='Δp = F/S;  F = mg;  p₁/T₁ = p₂/T₂';
+ }else if(has('phương trình trạng thái','khí lí tưởng','khí lý tưởng','hai giai đoạn','giai đoạn')&&has('áp suất','thể tích','nhiệt độ')){
+  title='Bài phương trình trạng thái: chia theo trạng thái/giai đoạn';
+  steps=[
+   'Lập bảng cho từng trạng thái: p, V, T; nhiệt độ phải ghi bằng Kelvin.',
+   'Nếu đề có hai giai đoạn, viết quan hệ riêng cho từng giai đoạn: đẳng áp dùng V/T, đẳng tích dùng p/T, đẳng nhiệt dùng pV.',
+   'Dùng điều kiện chung của cùng một lượng khí để nối các trạng thái liên tiếp; không gộp hai giai đoạn thành một bước.',
+   'Thay dữ kiện đã cho vào từng quan hệ rồi thế kết quả trung gian vào giai đoạn tiếp theo.'
+  ];
+  formula='p₁V₁/T₁ = p₂V₂/T₂';
+  if(temps.length)substitution='Nhiệt độ cần đổi theo đề: '+temps.map(x=>'('+x+' + 273) K').join('; ')+'. Tách riêng T ở từng trạng thái trước khi thế.';
  }else if(has('động năng trung bình','boltzmann','mật độ phân tử','áp suất khí tác dụng','bình phương tốc độ','tốc độ hiệu dụng')){
   title='Bài định lượng theo mô hình động học phân tử';
   steps=[
