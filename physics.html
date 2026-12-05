@@ -2610,12 +2610,12 @@ function renderBundle2SourceFigure(q){
 }
 function physicsHintValues(text){
  const source=String(text||'');
- const number='\\d+(?:[,.]\\d+)?(?:\\s*[×x.]\\s*10\\s*\\^?\\s*[+−-]?\\d+)?';
+ const number='\\d+(?:[,.]\\d+)?(?:\\s*[.×x]\\s*10\\s*\\^?\\s*[+−-]?\\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?';
  const unit='(?:mmHg|kPa|MPa|atm|bar|Pa|N\\s*/\\s*m(?:2|²)|m\\^?3|cm\\^?3|mm\\^?3|m³|cm³|mm³|lít|lit|ml|mL|L|kg|mg|g|mol|K|°C|oC|độ C|phân tử|nguyên tử|lần|cm|mm|km|m|J\\s*/\\s*K)';
  const rx=new RegExp('('+number+'\\s*'+unit+')','gi');
  const out=[];
  for(const m of source.matchAll(rx)){
-  const v=m[1].replace(/\\s+/g,' ').trim();
+  const v=m[1].replace(/\s+/g,' ').trim();
   if(!out.some(x=>x.toLocaleLowerCase('vi')===v.toLocaleLowerCase('vi')))out.push(v);
   if(out.length>=7)break;
  }
@@ -2637,10 +2637,8 @@ function physicsCalcQuestion(q){
  const prompt=String(q&&q.q||'');
  const statementText=Array.isArray(q&&q.statements)?q.statements.map(x=>String(x&&x.text||'')).join(' '):'';
  const all=(prompt+' '+statementText).trim();
- const t=all.toLocaleLowerCase('vi');
- if(!/\\d/.test(all))return false;
- const asks=/(?:tính|tìm|xác định|bao nhiêu|bao nhiêu lần|tỉ số|tỷ số|thay đổi(?: một lượng)?|tăng thêm|giảm(?: đi)?|lớn nhất|nhỏ nhất|giá trị.{0,35}bằng|khí này là|có bao nhiêu|số mol.{0,40}(?:là|bằng)|khối lượng.{0,55}(?:là|bằng)|thể tích.{0,55}(?:là|bằng)|áp suất.{0,55}(?:là|bằng)|nhiệt độ.{0,55}(?:là|bằng)|độ dài.{0,50}(?:là|bằng))/i.test(all);
- return asks;
+ if(!/\d/.test(all))return false;
+ return /(?:tính|tìm|xác định|bao nhiêu|bao nhiêu lần|tỉ số|tỷ số|thay đổi(?: một lượng)?|tăng thêm|giảm(?: đi)?|lớn nhất|nhỏ nhất|giá trị.{0,35}bằng|khí này là|có bao nhiêu|số mol.{0,40}(?:là|bằng)|khối lượng.{0,55}(?:là|bằng)|thể tích.{0,55}(?:là|bằng)|áp suất.{0,55}(?:là|bằng)|nhiệt độ.{0,55}(?:là|bằng)|độ dài.{0,50}(?:là|bằng))/i.test(all);
 }
 function getPhysicsApproachHint(q){
  const prompt=String(q&&q.q||'');
@@ -2648,145 +2646,145 @@ function getPhysicsApproachHint(q){
  const text=(prompt+' '+statements).trim();
  const t=text.toLocaleLowerCase('vi');
  const has=(...terms)=>terms.some(term=>t.includes(term));
- // Câu lý thuyết không có nút. Không đọc trường đáp án, đáp án đúng hoặc lời giải.
  if(!physicsCalcQuestion(q))return null;
  const values=physicsHintValues(text);
- const target=physicsHintTarget(prompt);
+ const volumes=[...text.matchAll(/(\d+(?:[,.]\d+)?)\s*(?:lít|lit|L|m³|m\^?3|cm³|cm\^?3)/gi)].map(m=>m[1]);
+ const pressures=[...text.matchAll(/(\d+(?:[,.]\d+)?(?:\s*[.×x]\s*10\s*\^?\s*[+−-]?\d+)?)\s*(?:atm|bar|mmHg|kPa|MPa|Pa|N\s*\/\s*m(?:2|²))/gi)].map(m=>m[1]);
+ const temps=[...text.matchAll(/(-?\d+(?:[,.]\d+)?)\s*(?:°C|oC|độ C)/gi)].map(m=>m[1]);
  let title='',steps=[],formula='',substitution='',note='';
- const volumes=[...text.matchAll(/(\\d+(?:[,.]\\d+)?)\\s*(?:lít|lit|L|m³|m\\^?3|cm³|cm\\^?3)/gi)].map(m=>m[1]);
- const pressures=[...text.matchAll(/(\\d+(?:[,.]\\d+)?(?:\\s*[×x.]\\s*10\\s*\\^?\\s*[+−-]?\\d+)?)\\s*(?:atm|bar|mmHg|kPa|MPa|Pa|N\\s*\\/\\s*m(?:2|²))/gi)].map(m=>m[1]);
- const temps=[...text.matchAll(/(-?\\d+(?:[,.]\\d+)?)\\s*(?:°C|oC|độ C)/gi)].map(m=>m[1]);
- const kelvins=[...text.matchAll(/(\\d+(?:[,.]\\d+)?)\\s*K\\b/gi)].map(m=>m[1]);
-
  if(has('bọt khí','độ sâu','dưới mực nước','đáy hồ','đáy giếng')&&has('thể tích','áp suất')){
-  title='Bài bọt khí: áp suất thay đổi theo độ sâu';
+  title='Bài bọt khí: áp suất ở đáy và mặt nước';
   steps=[
-   'Tách hai trạng thái: bọt khí ở đáy và khi lên mặt nước. Nhiệt độ không đổi nên dùng quan hệ Boyle.',
-   'Tính áp suất ở đáy từ áp suất khí quyển và áp suất do cột nước: p_đáy = p_0 + ρgh. Đổi độ sâu và khối lượng riêng về đơn vị SI.',
-   'Ở mặt nước lấy áp suất bằng áp suất khí quyển p_0; ghép p_đáy, V_đáy với p_mặt, V_mặt trong một phương trình.',
-   'Rút tỉ số thể tích theo đúng chiều đề hỏi; chưa thay ra kết quả cuối.'
+   'Tách đúng hai trạng thái của cùng một bọt khí: ở độ sâu h và ở mặt nước; nhiệt độ được coi là không đổi.',
+   'Tính áp suất tại đáy bằng áp suất khí quyển cộng áp suất cột nước: p_đáy = p₀ + ρgh. Đổi h sang mét và ρ sang kg/m³.',
+   'Ở mặt nước, áp suất của bọt khí bằng áp suất khí quyển p₀. Gắn p_đáy, V_đáy và p₀, V_mặt vào định luật Boyle.',
+   'Rút đúng tỉ số thể tích mà đề hỏi (mặt/đáy hoặc đáy/mặt); dừng ở biểu thức trước khi tính kết quả.'
   ];
-  formula='p_đáy V_đáy = p_mặt V_mặt;  p_đáy = p_0 + ρgh';
-  if(values.length)note='Dữ kiện cần lấy trong đề: '+values.join('; ')+'.';
+  formula='p_đáy = p₀ + ρgh;  p_đáyV_đáy = p₀V_mặt';
+  if(values.length)substitution='Số liệu riêng của bài: '+values.join('; ')+'. Hãy đưa h và ρ vào bước tính áp suất đáy trước.';
  }else if(has('pít-tông','pit-tông','piston','xilanh','xi lanh')&&has('đẳng nhiệt','nhiệt độ không đổi','áp suất')){
-  title='Bài pít-tông/xi lanh: đổi chiều dài thành thể tích';
+  title='Bài pít-tông: dùng chiều dài cột khí';
   steps=[
-   'Vì xi lanh có tiết diện đều, viết thể tích khí bằng V = S·l, trong đó l là chiều dài cột khí.',
-   'Do nhiệt độ không đổi, lập p_1V_1 = p_2V_2 rồi thay V_1 = S·l_1 và V_2 = S·l_2.',
-   'Rút quan hệ giữa l_1 và l_2; nếu đề hỏi pít-tông dịch bao xa thì lấy hiệu hai vị trí chiều dài.',
-   'Giữ đơn vị chiều dài nhất quán; không cần tính diện tích S nếu S xuất hiện ở cả hai vế.'
+   'Vì xi lanh có tiết diện S không đổi, thể tích khí ở mỗi trạng thái là V = S·l.',
+   'Do nhiệt độ không đổi, lập p₁S·l₁ = p₂S·l₂; rút gọn S ở hai vế.',
+   'Dùng áp suất trước/sau để tìm chiều dài cột khí ở trạng thái còn thiếu.',
+   'Nếu đề hỏi pít-tông đi được bao xa, lấy hiệu giữa chiều dài ban đầu và chiều dài sau.'
   ];
-  formula='p_1 S l_1 = p_2 S l_2';
-  if(volumes.length>=2)substitution='Theo đề, hai thể tích/chiều dài được cho là '+volumes.slice(0,2).join(' và ')+'. Gắn lần lượt chúng vào trạng thái 1 và 2.';
+  formula='p₁l₁ = p₂l₂';
+  if(volumes.length>=2)substitution='Hai số chiều dài/thể tích nêu trong bài: '+volumes.slice(0,2).join(' và ')+'. Gắn đúng số vào l₁ và l₂ theo thứ tự trạng thái.';
  }else if(has('ống thủy ngân','cột thủy ngân','mmhg','ống chữ u','ống thủy tinh','ống nghiệm')){
   title='Bài ống khí có cột thủy ngân';
   steps=[
-   'Vẽ riêng áp suất tác dụng lên hai mặt cột thủy ngân; xác định phía nào có áp suất lớn hơn theo chiều cao cột.',
-   'Suy ra áp suất của khối khí bị nhốt bằng áp suất khí quyển cộng hoặc trừ độ chênh cột thủy ngân (dùng cùng đơn vị mmHg hoặc đổi sang Pa).',
-   'Nếu ống bị lật/nghiêng, tính lại chênh cao theo phương thẳng đứng; không lấy nguyên chiều dài đoạn thủy ngân khi ống nghiêng.',
-   'Sau khi có áp suất ở mỗi trạng thái, dùng định luật Boyle nếu nhiệt độ không đổi.'
+   'Vẽ hai mặt của cột thủy ngân và đánh dấu phía chịu áp suất lớn hơn; xác định áp suất khí bị nhốt ở phía nào.',
+   'Tính áp suất khí bằng p₀ cộng/trừ độ chênh áp do cột thủy ngân; nếu dùng mmHg thì giữ p₀ và Δh cùng đơn vị.',
+   'Với ống nghiêng, chỉ lấy độ cao theo phương thẳng đứng, không lấy toàn bộ chiều dài cột thủy ngân.',
+   'Nếu nhiệt độ không đổi, lập p₁V₁ = p₂V₂ sau khi đã tìm được áp suất ở hai trạng thái.'
   ];
-  formula='p_khí = p_0 ± Δp_thủy ngân;  p_1V_1 = p_2V_2';
-  if(values.length)note='Các số liệu/đơn vị cần đối chiếu: '+values.join('; ')+'.';
+  formula='p_khí = p₀ ± Δp_thủy ngân;  p₁V₁ = p₂V₂';
+  if(values.length)substitution='Số liệu riêng của câu: '+values.join('; ')+'. Xác định dấu +/− từ vị trí hai mặt thủy ngân trong hình.';
  }else if(has('định luật boyle','boyle','đẳng nhiệt','nhiệt độ không đổi')||
-          (has('nén','nén đẳng nhiệt')&&has('áp suất','thể tích'))){
-  title='Bài đẳng nhiệt: lập hai trạng thái';
+          (has('nén')&&has('áp suất','thể tích'))){
+  title='Bài đẳng nhiệt: thay đúng số của hai trạng thái';
   steps=[
-   'Ghi trạng thái 1 và trạng thái 2 thành hai cột; ghép đúng áp suất với thể tích cùng trạng thái.',
-   'Vì nhiệt độ không đổi và lượng khí giữ nguyên, dùng p_1V_1 = p_2V_2.',
-   'Thay các giá trị áp suất/thể tích đã cho vào đúng vị trí; để ẩn số ở trạng thái cần tìm.',
-   'Nếu đề hỏi tăng/giảm bao nhiêu lần, lập tỉ số p_2/p_1 hoặc V_2/V_1 trước, không tính tắt theo cảm giác.'
+   'Ghi trạng thái 1 (ban đầu) và trạng thái 2 (sau biến đổi); không đảo lẫn p₁, V₁ với p₂, V₂.',
+   'Vì nhiệt độ không đổi, dùng p₁V₁ = p₂V₂.',
+   'Nếu đề hỏi áp suất sau nén, cô lập p₂; nếu hỏi thể tích, cô lập V₂; nếu hỏi số lần tăng/giảm, lập tỉ số sau/trước.',
+   'Thay số theo đúng đơn vị ghi trong đề và chỉ tính sau khi đã rút gọn biểu thức.'
   ];
-  formula='p_1 V_1 = p_2 V_2';
-  if(volumes.length>=2)substitution='Thay cặp thể tích đọc từ đề vào: p_1 × ('+volumes[0]+') = p_2 × ('+volumes[1]+').';
-  else if(pressures.length>=2)substitution='Thay cặp áp suất đọc từ đề vào hai trạng thái rồi để ẩn thể tích ở đúng vế.';
-  if(has('tăng','giảm','bao nhiêu lần','tỉ số','tỷ số'))note='Đề đang hỏi '+target+'. Hãy lập tỉ số trạng thái sau/trạng thái đầu theo đúng thứ tự câu hỏi.';
+  formula='p₁V₁ = p₂V₂';
+  if(volumes.length>=2){
+   if(has('bao nhiêu lần','tỉ số','tỷ số','tăng lên','tăng bao nhiêu','giảm bao nhiêu'))
+    substitution='Với hai thể tích '+volumes[0]+' và '+volumes[1]+', lập tỉ số áp suất sau/trước bằng V₁/V₂ = ('+volumes[0]+')/('+volumes[1]+').';
+   else substitution='Thay hai thể tích của đề vào phương trình: p₁ × ('+volumes[0]+') = p₂ × ('+volumes[1]+').';
+  }else if(pressures.length>=2){
+   substitution='Dùng hai áp suất '+pressures[0]+' và '+pressures[1]+' để đặt đúng p₁, p₂ trong phương trình; giữ thể tích chưa biết là ẩn.';
+  }
  }else if(has('định luật charles','charles','đẳng áp','áp suất không đổi')){
-  title='Bài đẳng áp: ghép thể tích với nhiệt độ tuyệt đối';
+  title='Bài đẳng áp: đổi °C sang K trước khi tính';
   steps=[
-   'Ghi V_1, t_1 và V_2, t_2 đúng theo trạng thái đầu/cuối.',
-   'Đổi từng nhiệt độ Celsius sang Kelvin bằng T = t + 273 (không đưa trực tiếp °C vào tỉ số).',
-   'Dùng V_1/T_1 = V_2/T_2; thay số sau khi đã đổi nhiệt độ.',
-   'Cô lập đúng đại lượng đề hỏi rồi mới thực hiện phép tính.'
+   'Ghi thể tích và nhiệt độ ở trạng thái đầu/cuối theo đúng thứ tự đề bài.',
+   'Đổi từng nhiệt độ Celsius sang Kelvin bằng T = t + 273; không lấy trực tiếp °C làm nhiệt độ trong tỉ số.',
+   'Lập V₁/T₁ = V₂/T₂ rồi thay nhiệt độ Kelvin và thể tích đã biết.',
+   'Cô lập đại lượng đề hỏi (V hoặc T) trước khi bấm máy.'
   ];
-  formula='V_1/T_1 = V_2/T_2;  T(K) = t(°C) + 273';
-  if(temps.length>=2)substitution='Nhiệt độ trong đề cần đổi lần lượt: T_1 = ('+temps[0]+' + 273) K; T_2 = ('+temps[1]+' + 273) K.';
+  formula='V₁/T₁ = V₂/T₂;  T(K) = t(°C) + 273';
+  if(temps.length>=2)substitution='Nhiệt độ của chính câu này: T₁ = ('+temps[0]+' + 273) K; T₂ = ('+temps[1]+' + 273) K.';
+  else if(temps.length===1)substitution='Đổi nhiệt độ đã cho: T = ('+temps[0]+' + 273) K; để nhiệt độ còn lại là ẩn.';
  }else if(has('đẳng tích','thể tích không đổi')||
           (has('áp suất','nhiệt độ')&&temps.length>0&&has('bình kín','không đổi thể tích'))){
-  title='Bài đẳng tích: liên hệ áp suất và nhiệt độ';
+  title='Bài đẳng tích: liên hệ p và T';
   steps=[
-   'Xác nhận bình kín/cứng nên thể tích không đổi và lượng khí không thoát ra ngoài.',
-   'Đổi nhiệt độ đầu/cuối sang Kelvin bằng T = t + 273.',
-   'Dùng p_1/T_1 = p_2/T_2; ghép áp suất với nhiệt độ ở cùng trạng thái.',
-   'Nếu đề hỏi nhiệt độ, rút T cần tìm trước; nếu hỏi áp suất, rút p cần tìm trước.'
+   'Xác định bình kín/cứng để khẳng định V không đổi và lượng khí không đổi.',
+   'Đổi nhiệt độ Celsius sang Kelvin bằng T = t + 273.',
+   'Lập p₁/T₁ = p₂/T₂; ghép mỗi áp suất với nhiệt độ ở đúng trạng thái.',
+   'Rút đại lượng đề yêu cầu: p₂ nếu hỏi áp suất, T₂ nếu hỏi nhiệt độ.'
   ];
-  formula='p_1/T_1 = p_2/T_2;  T(K) = t(°C) + 273';
-  if(temps.length>=2)substitution='Đổi hai nhiệt độ đã cho: T_1 = ('+temps[0]+' + 273) K; T_2 = ('+temps[1]+' + 273) K.';
-  else if(temps.length===1)substitution='Đổi nhiệt độ đã cho: T = ('+temps[0]+' + 273) K. Nhiệt độ còn lại phải để dưới dạng ẩn.';
+  formula='p₁/T₁ = p₂/T₂;  T(K) = t(°C) + 273';
+  if(temps.length>=2)substitution='Hai nhiệt độ của bài được đổi thành: T₁ = ('+temps[0]+' + 273) K; T₂ = ('+temps[1]+' + 273) K.';
+  else if(temps.length===1)substitution='Nhiệt độ đã cho đổi thành T = ('+temps[0]+' + 273) K; đại lượng T còn lại là ẩn.';
  }else if(has('số phân tử','phân tử','nguyên tử','avogadro','số mol','mol','khối lượng mol','khí này là')){
-  title='Bài tính lượng chất: đi từ số hạt/khối lượng về mol';
+  title='Bài tính mol: đi từ dữ kiện hạt/khối lượng của câu';
   if(has('khí này là')||has('gồm các nguyên tử hydrogen','gồm nguyên tử hydrogen','nguyên tử hydrogen và carbon')){
    steps=[
-    'Tính số mol từ số phân tử: n = N/N_A, với N_A = 6,02 × 10²³ mol⁻¹.',
-    'Tính khối lượng mol của khí bằng M = m/n; nhớ đổi khối lượng về gam nếu dùng g/mol.',
-    'Tính khối lượng mol của từng công thức phân tử trong các lựa chọn (dựa vào nguyên tử khối H và C).',
-    'Đối chiếu M vừa tìm với các giá trị ở lựa chọn; chưa cần chốt tên khí ở bước gợi ý.'
+    'Từ số phân tử N, tính số mol n = N/N_A với N_A = 6,02 × 10²³ mol⁻¹.',
+    'Lấy khối lượng m của mẫu khí chia cho số mol vừa tìm để có khối lượng mol M = m/n.',
+    'Tính M của từng công thức khí trong các phương án bằng nguyên tử khối của H và C.',
+    'So sánh M của mẫu khí với M của các công thức được nêu; chưa kết luận phương án ở phần gợi ý.'
    ];
    formula='n = N/N_A;  M = m/n';
   }else if(has('bao nhiêu nguyên tử','số nguyên tử')&&has('h2o')){
    steps=[
-    'Đổi số mol nước đã cho về tổng số phân tử bằng N = nN_A.',
-    'Đếm số nguyên tử có trong một phân tử H₂O từ công thức hóa học.',
-    'Nhân số phân tử với số nguyên tử trong mỗi phân tử; chú ý câu hỏi hỏi nguyên tử, không phải phân tử.'
+    'Đổi số mol nước thành số phân tử bằng N_phân tử = nN_A.',
+    'Đọc công thức H₂O để đếm số nguyên tử trong một phân tử.',
+    'Nhân số phân tử với số nguyên tử mỗi phân tử; phân biệt rõ số nguyên tử và số phân tử.'
    ];
    formula='N_phân tử = nN_A;  N_nguyên tử = N_phân tử × số nguyên tử/phân tử';
   }else if(has('thể tích')&&has('điều kiện tiêu chuẩn','đktc','0°c','273')){
    steps=[
-    'Tính số mol từ số phân tử hoặc khối lượng đã cho.',
-    'Xác định đề đang dùng điều kiện tiêu chuẩn 0 °C, 1 atm hay điều kiện chuẩn 25 °C, 1 bar.',
-    'Dùng thể tích mol đúng với điều kiện được nêu trong đề, không tráo 22,4 L/mol và 24,79 L/mol.'
+    'Đưa số phân tử hoặc khối lượng khí về số mol trước.',
+    'Kiểm tra điều kiện đề nêu: 0 °C, 1 atm dùng V_m = 22,4 L/mol; 25 °C, 1 bar dùng V_m = 24,79 L/mol.',
+    'Dùng V = nV_m với đúng thể tích mol ứng với điều kiện của bài.'
    ];
-   formula='V = nV_m';
+   formula='n = N/N_A;  V = nV_m';
   }else if(has('khối lượng')){
    steps=[
-    'Đổi số phân tử/nguyên tử sang mol bằng n = N/N_A; nếu đề cho sẵn mol thì dùng trực tiếp.',
-    'Xác định khối lượng mol M đúng chất khí (phân biệt phân tử hai nguyên tử và nguyên tử khí hiếm).',
-    'Tính khối lượng từ m = nM; đổi đơn vị ở bước cuối.'
+    'Từ số phân tử/nguyên tử N, tính n = N/N_A; nếu đề đã cho số mol thì dùng trực tiếp.',
+    'Xác định M của đúng chất khí (khí hiếm là nguyên tử; H₂, O₂, N₂ là phân tử).',
+    'Tính khối lượng bằng m = nM, rồi đổi về đơn vị mà đề yêu cầu.'
    ];
    formula='n = N/N_A;  m = nM';
   }else{
    steps=[
-    'Xác định đề cho khối lượng, số phân tử hay số nguyên tử; không nhầm số hạt với số mol.',
-    'Đưa dữ kiện về mol bằng n = m/M hoặc n = N/N_A.',
-    'Dùng quan hệ giữa mol và đại lượng đề hỏi; giữ N_A = 6,02 × 10²³ mol⁻¹.'
+    'Xác định câu cho số hạt N hay khối lượng m; ghi rõ đang đếm phân tử hay nguyên tử.',
+    'Đổi về mol bằng n = N/N_A hoặc n = m/M.',
+    'Từ số mol, lập tiếp hệ thức với đúng đại lượng được hỏi trong câu.'
    ];
-   formula='n = m/M;  n = N/N_A';
+   formula='n = N/N_A;  n = m/M';
   }
-  if(values.length)substitution='Dữ kiện số của chính bài này: '+values.join('; ')+'. Gắn chúng vào đúng đại lượng m, M hoặc N trước khi tính.';
+  if(values.length)substitution='Dữ kiện số đọc từ câu này: '+values.join('; ')+'. Gắn từng số vào N, m hoặc M trước khi thực hiện phép tính.';
  }else if(has('khối lượng riêng','mật độ','khí oxygen','khí ôxi')&&has('bình','áp suất','thể tích')){
-  title='Bài khối lượng khí trong bình';
+  title='Bài tìm khối lượng khí trong bình';
   steps=[
-   'Xác định trạng thái tham chiếu mà đề cho khối lượng riêng và trạng thái khí đang chứa trong bình.',
-   'Nếu dùng khối lượng riêng: m = ρV; nếu điều kiện p, T khác trạng thái tham chiếu, quy đổi ρ theo tỉ lệ p/T trước.',
-   'Đổi thể tích về m³ và áp suất về cùng đơn vị; kiểm tra kết quả khối lượng theo kg hoặc g.'
+   'Tách trạng thái tham chiếu (nơi đề cho khối lượng riêng) và trạng thái khí đang chứa trong bình.',
+   'Nếu cùng một chất khí, dùng sự phụ thuộc ρ theo p/T để quy đổi khối lượng riêng sang điều kiện trong bình.',
+   'Đổi thể tích bình về m³ rồi dùng m = ρV; cuối cùng đổi kg/g theo yêu cầu.'
   ];
-  formula='m = ρV;  ρ/T? dùng quan hệ ρ ∝ p/T khi cùng loại khí';
-  if(values.length)substitution='Dữ kiện của bình và trạng thái chuẩn nằm trong câu: '+values.join('; ')+'. Tách rõ đại lượng ở trạng thái bình và trạng thái tham chiếu.';
+  formula='ρ₂/ρ₁ = (p₂/T₂)/(p₁/T₁);  m = ρ₂V';
  }else if(has('nắp','tiết diện','miệng bình','vật có khối lượng','van an toàn','lực')){
-  title='Bài áp suất khí có lực/nắp đậy';
+  title='Bài áp suất khí và lực tác dụng lên nắp';
   steps=[
-   'Tìm áp suất cần cân bằng với nắp: áp suất khí quyển cộng hoặc trừ áp suất do lực nắp tác dụng.',
-   'Tính tiết diện S từ hình học miệng bình; nếu cho đường kính D thì S = πD²/4.',
-   'Đổi lực thành áp suất bằng Δp = F/S, với F = mg nếu đề cho khối lượng.',
-   'Sau khi có áp suất giới hạn, dùng quan hệ đẳng tích p/T để tìm nhiệt độ tương ứng.'
+   'Vẽ các lực/áp suất tác dụng lên nắp; xác định áp suất khí bên trong tại ngưỡng nắp vừa bắt đầu dịch chuyển.',
+   'Nếu đề cho đường kính miệng bình, tính tiết diện S = πD²/4.',
+   'Đổi trọng lượng nắp thành F = mg nếu đề cho khối lượng; áp suất do nắp là F/S.',
+   'Dùng áp suất đầu/cuối trong hệ thức p₁/T₁ = p₂/T₂ vì bình có thể tích không đổi.'
   ];
-  formula='Δp = F/S;  F = mg;  p_1/T_1 = p_2/T_2';
- }else if(has('động năng trung bình','boltzmann','nhiệt độ tuyệt đối','mật độ phân tử','áp suất khí tác dụng','bình phương tốc độ','tốc độ hiệu dụng')){
+  formula='Δp = F/S;  F = mg;  p₁/T₁ = p₂/T₂';
+ }else if(has('động năng trung bình','boltzmann','mật độ phân tử','áp suất khí tác dụng','bình phương tốc độ','tốc độ hiệu dụng')){
   title='Bài định lượng theo mô hình động học phân tử';
   steps=[
-   'Xác định đại lượng đề cho là khối lượng riêng, mật độ phân tử, tốc độ bình phương trung bình hay động năng trung bình.',
-   'Chọn đúng hệ thức vi mô tương ứng; không thay tốc độ trung bình vào vị trí trung bình bình phương tốc độ.',
-   'Đổi nhiệt độ sang Kelvin và kiểm tra đơn vị của k, khối lượng phân tử, mật độ và áp suất trước khi thay số.'
+   'Xác định đại lượng đề cho: khối lượng riêng, mật độ phân tử, tốc độ bình phương trung bình hay động năng trung bình.',
+   'Chọn hệ thức vi mô đúng với đại lượng đó; không thay tốc độ trung bình vào vị trí trung bình bình phương tốc độ.',
+   'Đổi nhiệt độ sang Kelvin và kiểm tra đơn vị của hằng số Boltzmann, khối lượng phân tử và mật độ.'
   ];
   if(has('động năng trung bình','boltzmann'))formula='E_k = 3kT/2';
   else if(has('mật độ phân tử'))formula='p = nkT';
@@ -2794,27 +2792,27 @@ function getPhysicsApproachHint(q){
  }else if(has('đồ thị','hệ tọa độ','trục p','trục v','trục t')){
   title='Bài tính từ đồ thị trạng thái';
   steps=[
-   'Đọc chính xác tọa độ các trạng thái trên hai trục và ghi đơn vị bên cạnh từng giá trị.',
-   'Dựa vào đoạn đồ thị để xác định đại lượng không đổi: T, p hay V.',
-   'Lập hệ thức cho đúng đoạn biến đổi; nếu có nhiều đoạn thì giải từng đoạn theo thứ tự.',
-   'Thay tọa độ đọc được vào hệ thức và rút đại lượng mà đề hỏi.'
+   'Đọc tọa độ các trạng thái trên hai trục và ghi kèm đơn vị.',
+   'Xác định đoạn biến đổi thuộc đẳng nhiệt, đẳng áp hay đẳng tích bằng đại lượng không đổi.',
+   'Lập hệ thức của đúng đoạn đồ thị; nếu có nhiều đoạn, giải lần lượt theo thứ tự.',
+   'Thay tọa độ đọc được vào hệ thức và cô lập đại lượng được hỏi.'
   ];
-  note='Không lấy số theo cảm giác từ hình; phải đọc đúng thang chia của từng trục.';
+  note='Đọc theo vạch chia trên hình, không ước lượng bằng mắt nếu trục có thang không đều.';
  }else{
   return null;
  }
- return {title:title,steps:steps,formula:formula,substitution:substitution,note:note,values:values,target:target};
+ return {title:title,steps:steps,formula:formula,substitution:substitution,note:note,values:values};
 }
 function renderPhysicsApproachHint(q){
  const hint=getPhysicsApproachHint(q);
  if(!hint)return '';
  const items=hint.steps.map(x=>'<li>'+formatRich(htmlEscape(x))+'</li>').join('');
- const data=hint.values&&hint.values.length?'<div class="approach-data"><b>Dữ kiện số trong đề:</b> '+hint.values.map(x=>'<span>'+htmlEscape(x)+'</span>').join(' ')+'</div>':'';
+ const data=hint.values&&hint.values.length?'<div class="approach-data"><b>Dữ kiện trong chính câu này:</b> '+hint.values.map(x=>'<span>'+htmlEscape(x)+'</span>').join(' ')+'</div>':'';
  const formula=hint.formula?'<div class="approach-formula"><span>Hệ thức cần lập</span><b>'+formatRich(hint.formula)+'</b></div>':'';
  const substitution=hint.substitution?'<p class="approach-substitution">'+formatRich(htmlEscape(hint.substitution))+'</p>':'';
  const note=hint.note?'<small>'+htmlEscape(hint.note)+'</small>':'';
  return '<div class="approach-hint-wrap"><button type="button" class="approach-hint-button" data-approach-toggle aria-expanded="false">💡 Gợi ý bài tính</button></div>'+
-  '<div class="approach-hint-panel" data-approach-panel hidden><b>'+htmlEscape(hint.title)+'</b>'+data+'<ol>'+items+'</ol>'+formula+substitution+note+'<small>Gợi ý theo dữ kiện của câu; không hiển thị đáp án hoặc kết quả cuối.</small></div>';
+  '<div class="approach-hint-panel" data-approach-panel hidden><b>'+htmlEscape(hint.title)+'</b>'+data+'<ol>'+items+'</ol>'+formula+substitution+note+'<small>Gợi ý riêng theo dữ kiện câu hỏi; không hiển thị đáp án hoặc kết quả cuối.</small></div>';
 }
 function renderBundle2QuestionContent(q){
  const text=formatRich(q&&q.q||'');
