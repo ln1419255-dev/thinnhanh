@@ -2611,7 +2611,7 @@ function renderBundle2SourceFigure(q){
 function physicsHintValues(text){
  const source=String(text||'');
  const number='\\d+(?:[,.]\\d+)?(?:\\s*[.×x]\\s*10\\s*\\^?\\s*[+−-]?\\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?';
- const unit='(?:mmHg|kPa|MPa|atm|bar|Pa|N\\s*/\\s*m(?:2|²)|m\\^?3|cm\\^?3|mm\\^?3|m³|cm³|mm³|lít|lit|ml|mL|L|kg|mg|g|mol|K|°C|oC|độ C|phân tử|nguyên tử|lần|cm|mm|km|m|J\\s*/\\s*K)';
+ const unit='(?:mmHg|kPa|MPa|atm|bar|Pa|N\\s*/\\s*m(?:2|²)|m\\^?3|cm\\^?3|mm\\^?3|m³|cm³|mm³|lít|lit|ml|mL|L|kg|mg|g|mol|K|°C|oC|phân tử|nguyên tử|lần|cm|mm|km|m|J\\s*/\\s*K)';
  const rx=new RegExp('('+number+'\\s*'+unit+')','gi');
  const out=[];
  for(const m of source.matchAll(rx)){
@@ -2652,7 +2652,17 @@ function getPhysicsApproachHint(q){
  const pressures=[...text.matchAll(/(\d+(?:[,.]\d+)?(?:\s*[.×x]\s*10\s*\^?\s*[+−-]?\d+)?)\s*(?:atm|bar|mmHg|kPa|MPa|Pa|N\s*\/\s*m(?:2|²))/gi)].map(m=>m[1]);
  const temps=[...text.matchAll(/(-?\d+(?:[,.]\d+)?)\s*(?:°C|oC|độ C)/gi)].map(m=>m[1]);
  let title='',steps=[],formula='',substitution='',note='';
- if(has('bọt khí','độ sâu','dưới mực nước','đáy hồ','đáy giếng')&&has('thể tích','áp suất')){
+ if(/số mol/.test(prompt.toLocaleLowerCase('vi'))&&!has('phân tử','nguyên tử','avogadro')){
+  title='Bài tìm số mol trong bình khí';
+  steps=[
+   'Đọc thể tích V của bình trong dữ kiện hoặc hình kèm theo; nếu đề cho kích thước bình, tính V từ kích thước đó.',
+   'Đổi nhiệt độ sang Kelvin bằng T = t + 273; đổi áp suất sang Pa và thể tích sang m³.',
+   'Dùng phương trình khí lí tưởng pV = nRT để tìm n; với R = 8,31 J/(mol·K).',
+   'Thay đúng p, V, T của cùng một trạng thái; không dùng công thức đẳng tích vì câu đang hỏi số mol.'
+  ];
+  formula='n = pV/(RT)';
+  if(values.length)substitution='Dữ kiện có sẵn của câu: '+values.join('; ')+'. Cần lấy thêm thể tích V của bình từ phần dữ kiện/hình minh họa nếu chưa nằm trong câu chữ.';
+ }else if(has('bọt khí','độ sâu','dưới mực nước','đáy hồ','đáy giếng')&&has('thể tích','áp suất')){
   title='Bài bọt khí: áp suất ở đáy và mặt nước';
   steps=[
    'Tách đúng hai trạng thái của cùng một bọt khí: ở độ sâu h và ở mặt nước; nhiệt độ được coi là không đổi.',
