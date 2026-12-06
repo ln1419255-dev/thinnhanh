@@ -2198,6 +2198,32 @@ html[data-theme="dark"] .physics-offline-meta span{background:#244246;color:#c8e
 }
 </style>
 
+<style id="chapter3-banner-style">
+#chapter3-panel .chapter3-hero{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:22px 24px;border-radius:17px;color:#fff;
+ background:linear-gradient(115deg,#142d49 0%,#15596e 65%,#087f83 100%);
+ box-shadow:0 12px 27px rgba(19,54,77,.12);min-height:132px
+}
+#chapter3-panel .chapter3-kicker{font-size:10px;font-weight:900;letter-spacing:1.7px;color:#8de5df}
+#chapter3-panel .chapter3-hero h2{font-size:25px;line-height:1.2;margin:6px 0;color:#fff}
+#chapter3-panel .chapter3-hero p{max-width:700px;color:#d7e9ee;font-size:13px;line-height:1.7;margin:0}
+#chapter3-panel .chapter3-total{
+ flex:0 0 88px;width:88px;height:88px;border:1px solid #ffffff55;border-radius:20px;
+ background:#ffffff12;display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+#chapter3-panel .chapter3-total strong{font-size:30px;line-height:1.1;color:#fff}
+#chapter3-panel .chapter3-total span{font-size:10px;color:#d7e9ee;margin-top:5px}
+html[data-theme="dark"] #chapter3-panel .chapter3-hero{background:linear-gradient(115deg,#101f35 0%,#123f50 65%,#08696d 100%)}
+@media(max-width:720px){
+ #chapter3-panel .chapter3-hero{padding:17px;border-radius:14px;gap:10px;min-height:0}
+ #chapter3-panel .chapter3-hero h2{font-size:20px}
+ #chapter3-panel .chapter3-hero p{font-size:11px}
+ #chapter3-panel .chapter3-total{width:66px;height:66px;flex-basis:66px;border-radius:15px}
+ #chapter3-panel .chapter3-total strong{font-size:23px}
+ #chapter3-panel .chapter3-total span{font-size:9px}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
