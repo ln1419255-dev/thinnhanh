@@ -3544,13 +3544,30 @@ Promise.all([window.CH2_READY,window.CH2_BUNDLE2_READY]).then(function(){
   try{
    var raw=localStorage.getItem(KEY),st=raw?JSON.parse(raw):null;
    var chapter=document.getElementById("chapterFilter");
-   if(!st){
-    if(!isIndex&&activeView()==="view-browse"&&chapter){
-     chapter.value="ideal-gas";
+   /* Khi mở lại trang Vật lí, mặc định đưa thẳng đến Chương 2 và mở BỘ ĐỀ 1.
+      Không ghi đè bài thi đang làm hoặc trang kết quả vừa nộp. */
+   if(!isIndex){
+    var current=activeView();
+    if(current!=="view-take"&&current!=="view-result"){
+     var searchDefault=document.getElementById("searchInput");
+     var difficultyDefault=document.getElementById("difficultyFilter");
+     var sortDefault=document.getElementById("sortFilter");
+     if(chapter)chapter.value="ideal-gas";
+     if(searchDefault)searchDefault.value="";
+     if(difficultyDefault)difficultyDefault.value="";
+     if(sortDefault)sortDefault.value="level";
+     var browse=document.getElementById("view-browse");
+     if(browse){
+      document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v===browse);});
+      if(typeof currentView!=="undefined")currentView="browse";
+      document.querySelectorAll(".navbtn[data-view]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")==="browse");});
+     }
      if(typeof renderBrowse==="function")renderBrowse();
+     requestAnimationFrame(function(){window.scrollTo(0,0);});
+     return;
     }
-    return;
    }
+   if(!st)return;
    var search=document.getElementById("searchInput");
    var difficulty=document.getElementById("difficultyFilter");
    var sort=document.getElementById("sortFilter");
