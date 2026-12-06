@@ -2505,7 +2505,7 @@ function filterCards(){
   const pack1=arr.filter(e=>e.bundle!==2);
   const pack2=arr.filter(e=>e.bundle===2);
   $('all-cards').innerHTML=
-   packHtml('BỘ ĐỀ 1',pack1,10,true)+
+   packHtml('BỘ ĐỀ 1',pack1,10,false)+
    packHtml('BỘ ĐỀ 2 · 22 ĐỀ',pack2,22,false);
  }else{
   $('all-cards').innerHTML=arr.map(card).join('')||'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>';
