@@ -3592,17 +3592,19 @@ Promise.all([window.CH2_READY,window.CH2_BUNDLE2_READY]).then(function(){
 <script src="./physics_question_figure.js?v=20261130"></script>
 <script src="./physics_lung_oxygen_figure.js?v=20261130"></script>
 <script id="tn-cleanup-old-offline-ui">
-/* Dọn bộ nhớ cũ của tính năng tải offline đã bỏ khỏi trang Vật lí. */
+/* Dọn riêng các thành phần offline cũ, không đụng tới khu vực chọn đề. */
 (function(){
  const OLD_CACHE_PREFIX='thinnhanh-physics-offline-';
  function removeOldOfflineUI(){
-  const ids=['physics-offline-panel','preparePhysicsOfflineBtn','physicsOfflineStatus'];
-  ids.forEach(id=>{const el=document.getElementById(id);if(el){const panel=el.closest('section')||el;panel.remove();}});
-  document.querySelectorAll('section,details,article').forEach(el=>{
-   const txt=(el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim().toLocaleLowerCase('vi');
-   if(txt.includes('chuẩn bị 5 đề để làm offline')||
-      txt.includes('5 đề offline · bộ đề 2')||
-      txt.includes('bộ đề 2 · 17 đề còn lại')) el.remove();
+  ['physics-offline-panel','preparePhysicsOfflineBtn','physicsOfflineStatus'].forEach(id=>{
+   const el=document.getElementById(id);
+   if(el){const panel=el.closest('.physics-offline-panel')||el.closest('#physics-offline-panel')||el;panel.remove();}
+  });
+  document.querySelectorAll('.physics-offline-panel').forEach(el=>el.remove());
+  document.querySelectorAll('details.exam-pack').forEach(el=>{
+   const summary=el.querySelector('summary');
+   const txt=(summary?(summary.innerText||summary.textContent):'').replace(/\s+/g,' ').trim().toLocaleLowerCase('vi');
+   if(txt.includes('5 đề offline · bộ đề 2')||txt.includes('bộ đề 2 · 17 đề còn lại'))el.remove();
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeOldOfflineUI,{once:true});
