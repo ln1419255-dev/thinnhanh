@@ -2421,7 +2421,7 @@ function levelClass(s){return s==='Dễ'?'easy':s==='Khá'?'mid':s==='Khó'?'har
 function iconFor(e){return e.difficulty==='Dễ'?'🌱':e.difficulty==='Khá'?'📘':e.difficulty==='Khó'?'🔥':'🧠'}
 
 
-const CHAPTER_GROUPS = [{"id":"heat","kicker":"CHƯƠNG 1","title":"Vật lí nhiệt","desc":"10 đề ôn tập theo chương: cấu tạo chất, nhiệt độ, nhiệt dung riêng, nội năng, chuyển thể và xử lí số liệu thí nghiệm.","ids":["e01","e02","e03","e04","e05","e06","e07","e08","e09","e10"]},{"id":"ideal-gas","kicker":"CHƯƠNG 2","title":"Khí lí tưởng","desc":"BỘ ĐỀ 1 gồm 10 đề hiện có và BỘ ĐỀ 2 gồm 22 đề gốc từ tài liệu, trải dài 7 chủ đề.","ids":["e11","e12","e13","e14","e15","e16","e17","e18","e19","e20","e21","e22","e23","e24","e25","e26","e27","e28","e29","e30","e31","e32","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42"]},{"id":"magnetic-field","kicker":"CHƯƠNG 3","title":"Từ trường","desc":"7 bài học theo đúng bố cục tài liệu Từ trường 243 trang: từ trường, lực từ, cảm ứng điện từ, máy phát điện và điện từ trường.","ids":[],"lessonCount":7}];
+const CHAPTER_GROUPS = [{"id":"heat","kicker":"CHƯƠNG 1","title":"Vật lí nhiệt","desc":"10 đề ôn tập theo chương: cấu tạo chất, nhiệt độ, nhiệt dung riêng, nội năng, chuyển thể và xử lí số liệu thí nghiệm.","ids":["e01","e02","e03","e04","e05","e06","e07","e08","e09","e10"]},{"id":"ideal-gas","kicker":"CHƯƠNG 2","title":"Khí lí tưởng","desc":"BỘ ĐỀ 1 gồm 10 đề hiện có và BỘ ĐỀ 2 gồm 22 đề gốc từ tài liệu, trải dài 7 chủ đề.","ids":["e11","e12","e13","e14","e15","e16","e17","e18","e19","e20","e21","e22","e23","e24","e25","e26","e27","e28","e29","e30","e31","e32","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42"]},{"id":"magnetic-field","kicker":"CHƯƠNG 3","title":"Từ trường","desc":"Khu vực ôn tập Vật lí 12 – Từ trường theo tài liệu PDF 243 trang.","ids":[],"lessonCount":7}];
 function getChapterGroup(examId){return CHAPTER_GROUPS.find(group=>group.ids.includes(examId))||CHAPTER_GROUPS[CHAPTER_GROUPS.length-1]}
 function renderChapterCards(){
  const wrap=$('chapter-cards');
@@ -2472,7 +2472,7 @@ function renderBrowse(){
  if(examInfo)examInfo.hidden=chapterId==='magnetic-field';
  if(chapterId==='magnetic-field'){
   $('browseTitle').textContent='Chương 3 · Từ trường';
-  $('browseDescription').textContent='7 bài học theo thứ tự tài liệu gốc, kèm trang tham chiếu và công thức trọng tâm.';
+  $('browseDescription').textContent='Khu vực đề luyện tập Chương 3 – Từ trường.';
   
   $('all-cards').innerHTML='';
   return;
