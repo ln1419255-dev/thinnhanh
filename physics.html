@@ -3548,7 +3548,8 @@ Promise.all([window.CH2_READY,window.CH2_BUNDLE2_READY]).then(function(){
       Không ghi đè bài thi đang làm hoặc trang kết quả vừa nộp. */
    if(!isIndex){
     var current=activeView();
-    if(current!=="view-take"&&current!=="view-result"){
+    if(current==="view-take"||current==="view-result")return;
+    {
      var searchDefault=document.getElementById("searchInput");
      var difficultyDefault=document.getElementById("difficultyFilter");
      var sortDefault=document.getElementById("sortFilter");
