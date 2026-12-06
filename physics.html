@@ -2500,13 +2500,18 @@ function filterCards(){
   const packHtml=function(title,items,total,opened){
    const summary='<summary><span class="exam-pack-title"><strong>📚 '+title+'</strong><small>'+items.length+'/'+total+' đề đang hiển thị · 50 phút mỗi đề</small></span><span class="exam-pack-hint">Mở để chọn đề <b>⌄</b></span></summary>';
    const content=items.length?'<div class="exam-pack-grid">'+items.map(card).join('')+'</div>':'<div class="exam-pack-empty"><strong>'+title+'</strong><span>Không có đề phù hợp với bộ lọc hiện tại.</span></div>';
-   return '<details class="exam-pack" '+(opened?'open':'')+'>'+summary+content+'</details>';
+   return '<details class="exam-pack">'+summary+content+'</details>';
   };
   const pack1=arr.filter(e=>e.bundle!==2);
   const pack2=arr.filter(e=>e.bundle===2);
   $('all-cards').innerHTML=
    packHtml('BỘ ĐỀ 1',pack1,10,false)+
    packHtml('BỘ ĐỀ 2 · 22 ĐỀ',pack2,22,false);
+  // Buộc cả hai bộ đề luôn đóng sau mỗi lần tải/lọc/render lại danh sách.
+  $('all-cards').querySelectorAll('details.exam-pack').forEach(function(pack){
+   pack.removeAttribute('open');
+   pack.open=false;
+  });
  }else{
   $('all-cards').innerHTML=arr.map(card).join('')||'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>';
  }
@@ -3544,7 +3549,7 @@ Promise.all([window.CH2_READY,window.CH2_BUNDLE2_READY]).then(function(){
   try{
    var raw=localStorage.getItem(KEY),st=raw?JSON.parse(raw):null;
    var chapter=document.getElementById("chapterFilter");
-   /* Khi mở lại trang Vật lí, mặc định đưa thẳng đến Chương 2 và mở BỘ ĐỀ 1.
+   /* Khi mở lại trang Vật lí, mặc định đưa đến Chương 2; các bộ đề luôn thu gọn.
       Không ghi đè bài thi đang làm hoặc trang kết quả vừa nộp. */
    if(!isIndex){
     var current=activeView();
