@@ -2200,7 +2200,35 @@ html[data-theme="dark"] #chapter3-panel .chapter3-hero{background:linear-gradien
  #chapter3-panel .chapter3-total span{font-size:9px}
 }
 </style>
-</head>
+<style id="tn-home-filter-toolbar-style">
+.home-filter-toolbar{
+ display:grid;grid-template-columns:minmax(260px,2.15fr) repeat(3,minmax(150px,1fr));
+ gap:10px;align-items:center;width:100%;margin:14px 0 20px;padding:0;
+}
+.home-filter-toolbar input,.home-filter-toolbar select{
+ display:block;width:100%;height:44px;min-width:0;padding:0 14px;
+ border:1px solid #dce5ed;border-radius:12px;background:#fff;color:#52677c;
+ font:inherit;font-size:13px;outline:none;box-shadow:0 1px 3px rgba(25,55,80,.035);
+}
+.home-filter-toolbar input::placeholder{color:#8b99a8;opacity:1}
+.home-filter-toolbar input:focus,.home-filter-toolbar select:focus{
+ border-color:#68c9c8;box-shadow:0 0 0 3px rgba(8,174,176,.14)
+}
+.home-filter-toolbar select{appearance:auto;cursor:pointer}
+html[data-theme="dark"] .home-filter-toolbar input,
+html[data-theme="dark"] .home-filter-toolbar select{
+ background:#142439;border-color:#344960;color:#e2edf7;color-scheme:dark
+}
+@media(max-width:850px){
+ .home-filter-toolbar{grid-template-columns:minmax(200px,1.5fr) repeat(2,minmax(135px,1fr));}
+ .home-filter-search{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .home-filter-toolbar{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 16px}
+ .home-filter-search{grid-column:1/-1}
+ .home-filter-toolbar input,.home-filter-toolbar select{height:42px;font-size:12px;padding:0 10px}
+}
+</style></head>
 <body>
 <header class="topbar">
  <div class="brand"><img class="logo logo-image" src="./assets/thinnhanh-logo.svg?v=3" alt=""><div>ThiNhanh<small>HỌC TỐT · THI TỐT</small></div></div>
@@ -2218,7 +2246,12 @@ html[data-theme="dark"] #chapter3-panel .chapter3-hero{background:linear-gradien
 <main>
 <section class="view active" id="view-home">
  <div class="pagehead"><div><div class="eyebrow">BỘ LUYỆN THI VẬT LÍ 12</div><h1>Chinh phục Vật lí.</h1><p>10 đề tăng dần độ khó, có tính giờ, chấm tự động và giải thích từng câu.</p></div><button class="btn primary" data-goto="chapters">Vào kho đề →</button></div>
- <div class="hero"><div><div class="eyebrow">THI THỬ THEO CẤU TRÚC THPT</div><h2>50 phút. 28 câu lớn. Thang điểm 10.</h2><p>Rèn tư duy, vận dụng công thức, đọc số liệu thí nghiệm và giải bài toán nhiệt nhiều giai đoạn.</p><button type="button" class="btn" id="openChapterPicker" style="background:#fff;color:#117c82" data-goto="chapters" onclick="go('chapters')">Chọn đề thi <span>→</span></button></div><div class="hero-art">🌡️</div></div>
+ <div class="home-filter-toolbar" id="home-filter-toolbar" aria-label="Bộ lọc đề thi">
+  <div class="home-filter-search"><input id="homeSearchInput" type="search" placeholder="Tìm theo tên đề hoặc nội dung..." aria-label="Tìm theo tên đề hoặc nội dung"></div>
+  <select id="homeChapterFilter" aria-label="Chọn chương"><option value="heat" selected>CHƯƠNG 1 · Vật lí nhiệt</option></select>
+  <select id="homeDifficultyFilter" aria-label="Tất cả cấp độ"><option value="">Tất cả cấp độ</option><option>Dễ</option><option>Khá</option><option>Khó</option><option>Siêu khó</option></select>
+  <select id="homeSortFilter" aria-label="Sắp xếp đề"><option value="level">Theo độ khó</option><option value="az">Tên A–Z</option><option value="questions">Nhiều câu khó nhất</option></select>
+ </div>
 
  
 
@@ -2437,6 +2470,13 @@ function renderChapterCards(){
    const countLabel=g.id==='magnetic-field'?'Đang chuẩn bị ngân hàng đề':count+' đề hiện có · Chọn để xem';
    return '<button type="button" class="chapter-card" data-chapter="'+g.id+'"><span class="chapter-kicker">'+g.kicker+'</span><strong>'+g.title+'</strong><p>'+g.desc+'</p><span class="chapter-count">'+countLabel+'</span></button>';
   }).join('');
+  const homeSelector=$('homeChapterFilter');
+  if(homeSelector&&selector){
+   const selectedHome=homeSelector.value||'heat';
+   homeSelector.innerHTML=selector.innerHTML;
+   homeSelector.value=selectedHome;
+   if(!homeSelector.value)homeSelector.value='heat';
+  }
   wrap.querySelectorAll('[data-chapter]').forEach(button=>button.addEventListener('click',event=>{
    event.preventDefault();
    openPhysicsChapter(button.getAttribute('data-chapter'));
@@ -2456,6 +2496,24 @@ function openPhysicsChapter(chapterId){
  go('browse');
 }
 window.openPhysicsChapter=openPhysicsChapter;
+function openBrowseFromHome(){
+ const homeSearch=$('homeSearchInput'),homeChapter=$('homeChapterFilter'),homeDifficulty=$('homeDifficultyFilter'),homeSort=$('homeSortFilter');
+ const chapter=$('chapterFilter'),search=$('searchInput'),difficulty=$('difficultyFilter'),sort=$('sortFilter');
+ if(!chapter||!homeChapter)return;
+ chapter.value=homeChapter.value||'heat';
+ if(search)search.value=homeSearch?homeSearch.value:'';
+ if(difficulty)difficulty.value=homeDifficulty?homeDifficulty.value:'';
+ if(sort)sort.value=homeSort?homeSort.value:'level';
+ go('browse');
+}
+['homeChapterFilter','homeDifficultyFilter','homeSortFilter'].forEach(function(id){
+ const el=$(id);
+ if(el)el.addEventListener('change',openBrowseFromHome);
+});
+const homeSearchControl=$('homeSearchInput');
+if(homeSearchControl)homeSearchControl.addEventListener('keydown',function(event){
+ if(event.key==='Enter'){event.preventDefault();openBrowseFromHome();}
+});
 function card(e){return `<article class="examcard"><div class="cardtop"><div class="subject-icon">${iconFor(e)}</div><span class="tag">50 PHÚT</span></div><div class="level ${levelClass(e.difficulty)}">● ${esc(e.difficulty.toUpperCase())}</div><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p><div class="cardmeta"><span>▤ 18 trắc nghiệm</span><span>◉ 4 đúng/sai</span><span>⌨ 6 ngắn</span></div><div class="cardbottom"><span class="author">Thang điểm 10</span><button class="btn primary small" onclick="startExam('${e.id}')">Làm bài →</button></div></article>`}
 function go(view){if(!document.getElementById('view-'+view)){toast('Không tìm thấy màn hình cần mở.');return}if(currentView==='take'&&view!=='take'&&activeExam&&!confirm('Bạn đang làm bài. Thoát sẽ hủy bài hiện tại. Tiếp tục?'))return;clearInterval(timerTick);currentView=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='home')renderHome();if(view==='chapters')renderChapterCards();if(view==='browse')renderBrowse();if(view==='history')renderHistory();if(view==='statistics')renderStatistics();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
@@ -3647,4 +3705,14 @@ Promise.all([window.CH2_READY,window.CH2_BUNDLE2_READY]).then(function(){
  }
 })();
 </script>
-</body></html>
+<script id="tn-home-filter-sync">
+(function(){
+ function syncHomeToolbar(){
+  var chapter=document.getElementById('chapterFilter');
+  var homeChapter=document.getElementById('homeChapterFilter');
+  if(chapter&&homeChapter&&chapter.value)homeChapter.value=chapter.value;
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncHomeToolbar,{once:true});
+ else syncHomeToolbar();
+})();
+</script></body></html>
