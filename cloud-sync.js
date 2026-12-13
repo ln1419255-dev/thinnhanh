@@ -107,7 +107,7 @@
     }));
     document.body.appendChild(root);
 
-    signIn.addEventListener("click", signIn);
+    signIn.addEventListener("click", signInGoogle);
     sync.addEventListener("click", function () { syncAll(true); });
     signOut.addEventListener("click", function () {
       if (syncState.auth) syncState.auth.signOut().catch(function (error) {
@@ -371,7 +371,7 @@
     }
   }
 
-  async function signIn() {
+  async function signInGoogle() {
     if (!syncState.auth) return;
     var button = document.getElementById("tn-cloud-signin");
     if (button) button.disabled = true;
