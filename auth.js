@@ -13,7 +13,7 @@
     var style = document.createElement("style");
     style.id = "tn-auth-style";
     style.textContent = [
-      "#tn-auth-widget{position:relative;display:inline-flex;align-items:center;z-index:20;flex:0 0 auto;margin-left:8px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#172b45}",
+      "#tn-auth-widget{position:relative;display:flex;justify-content:flex-end;align-items:center;width:min(1240px,calc(100% - 32px));margin:10px auto 0;z-index:9;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#172b45}",
       "#tn-auth-widget *{box-sizing:border-box}",
       "#tn-auth-widget .tn-auth-trigger{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 11px;border:1px solid #dce5ef;border-radius:999px;background:#fff;color:#173653;font-size:12px;font-weight:700;box-shadow:0 2px 9px rgba(20,45,73,.10);cursor:pointer;transition:transform .15s,box-shadow .15s}",
       "#tn-auth-widget .tn-auth-trigger:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(20,45,73,.18)}",
@@ -27,7 +27,7 @@
       "#tn-auth-widget .tn-auth-logout{width:100%;padding:10px 12px;border:0;border-radius:9px;background:#f2f5f9;color:#263d56;font-size:13px;font-weight:700;cursor:pointer}",
       "#tn-auth-widget .tn-auth-logout:hover{background:#e8eef5}",
       "#tn-auth-widget .tn-auth-trigger:disabled{opacity:.65;cursor:wait}",
-      "@media(max-width:600px){#tn-auth-widget{margin-left:4px}#tn-auth-widget .tn-auth-trigger{min-height:34px;padding:5px 8px;font-size:11px}#tn-auth-widget .tn-auth-menu{top:42px}}"
+      "@media(max-width:600px){#tn-auth-widget{width:calc(100% - 20px);margin:8px auto 0}#tn-auth-widget .tn-auth-trigger{min-height:34px;padding:5px 8px;font-size:11px}#tn-auth-widget .tn-auth-menu{top:42px}}"
     ].join("\n");
     document.head.appendChild(style);
   }
@@ -57,9 +57,9 @@
         '<div class="tn-auth-divider"></div>' +
         '<button class="tn-auth-logout" id="tn-auth-logout" type="button">Đăng xuất</button>' +
       '</div>';
-    var headerSlot = document.querySelector(".tn-header-actions, .topright, header.topbar");
-    if (headerSlot) {
-      headerSlot.appendChild(host);
+    var topBar = document.querySelector("header.topbar");
+    if (topBar && topBar.parentNode) {
+      topBar.parentNode.insertBefore(host, topBar.nextSibling);
     } else {
       document.body.appendChild(host);
     }
