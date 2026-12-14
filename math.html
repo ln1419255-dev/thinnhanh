@@ -2525,8 +2525,8 @@ function renderSourceLesson(){
  $('source-lesson-title').textContent=lesson.title;
  $('source-lesson-desc').textContent='Các bộ đề giữ nguyên mã ID được in trong sách. Tổng cộng '+lesson.exams.length+' bộ.';
  $('source-exam-cards').innerHTML=lesson.exams.map(exam=>{
-  const badge=exam.status==='missing'?'Thiếu phần câu hỏi':exam.status==='partial'?'Bản PDF chưa đủ':'Có trang trong PDF';
-  const sub=exam.pages?'Trang scan PDF '+exam.pages[0]+'–'+exam.pages[1]+' · Trang in '+(exam.pages[0]+14)+'–'+(exam.pages[1]+14):'ID có trong bảng danh mục của sách';
+  const badge=exam.status==='missing'?'Chưa có phần câu hỏi':exam.status==='partial'?'PDF chỉ có một phần':'Chưa nhập câu hỏi tương tác';
+  const sub=exam.pages?'Vị trí tham khảo PDF: trang '+exam.pages[0]+'–'+exam.pages[1]+' · Trang in '+(exam.pages[0]+14)+'–'+(exam.pages[1]+14):'ID có trong bảng danh mục của sách';
   return '<article class="source-card"><span class="source-kicker">SÁCH ID · '+esc(exam.id)+'</span><h3>'+esc(exam.title)+'</h3><p>'+sub+'</p><div class="source-footer"><span class="source-badge">'+badge+'</span><button class="btn primary small" type="button" onclick="openSourceDetail(\''+exam.id+'\')">Chi tiết nguồn →</button></div></article>';
  }).join('');
 }
@@ -2548,7 +2548,8 @@ function renderSourceDetail(){
  if(exam.status==='partial')html+='<div class="source-warning">Tài liệu hiện có chỉ chứa phần đầu của bộ đề này. Không nên coi đây là đề hoàn chỉnh.</div>';
  if(exam.note)html+='<div class="source-warning">'+esc(exam.note)+'</div>';
  html+='<p class="source-muted">Nguồn: file “Tổng ôn Toán Học – Tập 1” bạn đã gửi trong cuộc trò chuyện. Các số trang trên là trang scan của PDF; số trang in được quy đổi theo số trang nhìn thấy ở chân trang sách.</p>';
- html+='<p class="source-muted">Lưu ý: các thẻ này đang lập danh mục đúng theo tài liệu. Câu hỏi chưa được chuyển thành câu hỏi tương tác và chưa có chấm điểm tự động; không có đáp án nào được tự suy đoán.</p>';
+ html+='<div class="source-warning"><b>Chưa thể làm bài trên website:</b> trang này hiện mới lưu tên, mã ID và vị trí tham khảo của bộ đề. Chưa có nội dung câu hỏi tương tác, ô nhập đáp án hay đáp án chấm điểm. Vì vậy bấm vào đây chỉ mở thông tin nguồn, không mở bài thi.</div>';
+ html+='<p class="source-muted">Mình không thể sao chép nguyên bộ câu hỏi từ tài liệu thương mại có bản quyền lên website công khai. Có thể thay bằng bộ câu hỏi mới tự biên soạn, bám sát đúng kiến thức của từng bài và có đáp án, lời giải.</p>';
  $('source-detail-content').innerHTML=html;
 }
 function getChapterGroup(examId){return CHAPTER_GROUPS.find(group=>group.ids.includes(examId))||CHAPTER_GROUPS[CHAPTER_GROUPS.length-1]}
