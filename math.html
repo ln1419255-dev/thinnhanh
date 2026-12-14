@@ -2366,6 +2366,20 @@ html[data-theme="dark"] .source-no-key,html[data-theme="dark"] .source-doc-messa
 @media(max-width:900px){.source-quiz-layout{grid-template-columns:1fr}.source-answer-pane{position:relative;top:auto;max-height:none}.source-doc-preview{max-height:65vh}}
 @media(max-width:560px){.source-quiz-toolbar{align-items:flex-start;flex-direction:column}.source-timer-box{width:100%;justify-content:space-between}.source-pane-head{align-items:flex-start;flex-direction:column}.source-doc-preview .docx-wrapper>section.docx{padding:13px!important}}
 </style>
+
+<style id="tn-source-question-prompt-styles">
+.source-original-question{margin:8px 0 10px;padding:9px 10px;border-radius:9px;background:#f7fafc;border:1px solid #e2eaf0;color:#243b52;font-size:12px;line-height:1.65;max-height:260px;overflow:auto}
+.source-original-question:empty{display:none}
+.source-original-question p{margin:5px 0!important}
+.source-original-question table{border-collapse:collapse;max-width:100%;font-size:11px}
+.source-original-question td,.source-original-question th{border:1px solid #cbd6e0;padding:4px}
+.source-original-question img{max-width:100%;height:auto}
+.source-original-question .docx-wrapper{background:transparent!important}
+.source-question-placeholder{font-size:10px;color:#8b6b32}
+html[data-theme="dark"] .source-original-question{background:#1a293c!important;border-color:#34485f!important;color:#e0eaf5!important}
+html[data-theme="dark"] .source-original-question td,html[data-theme="dark"] .source-original-question th{border-color:#43576f!important}
+html[data-theme="dark"] .source-question-placeholder{color:#e3c58f!important}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -3306,30 +3320,7 @@ renderHome();renderBrowse();
      });
     }
    }
-   if(st.viewId==="view-lessons"&&typeof renderLessonCards==="function")renderLessonCards();
-   if(st.viewId==="view-sourceExams"&&typeof renderSourceLesson==="function")renderSourceLesson();
-   if(st.viewId==="view-sourceDetail"&&typeof renderSourceDetail==="function")renderSourceDetail();
-   var y=Math.max(0,Number(st.scrollY)||0);
-   requestAnimationFrame(function(){window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y);},180);});
-  }catch(e){}
- }
- document.addEventListener("click",function(){setTimeout(store,100);},true);
- document.addEventListener("input",function(){setTimeout(store,80);},true);
- document.addEventListener("change",function(){setTimeout(store,80);},true);
- window.addEventListener("scroll",function(){if(window.__tnScreenSaveTimer)return;window.__tnScreenSaveTimer=setTimeout(function(){window.__tnScreenSaveTimer=0;store();},180);},{passive:true});
- window.addEventListener("hashchange",function(){setTimeout(store,100);});
- window.addEventListener("pagehide",store);
- window.addEventListener("beforeunload",store);
- restore();
- setTimeout(store,700);
-})();
-</script>
-
-
-
-<script src="./auth.js?v=1"></script>
-
-<script id="tn-source-quiz-workspace-script">
+   if(st.viewId==="view-lessons"&&typeof renderLessonCards==="functi<script id="tn-source-quiz-workspace-script">
 (function(){
 "use strict";
 var DB_NAME="tn_source_docx_db_v1", STORE="documents", DOC_KEY="bai1-source-docx";
@@ -3377,26 +3368,87 @@ function renderAnswerSheet(){
  $("source-answer-description").textContent=cfg.mc+" trắc nghiệm · "+cfg.tf+" nhóm đúng/sai · "+cfg.short+" trả lời ngắn";
  for(i=0;i<cfg.mc;i++){
   var val=st.answers[n]||"";
-  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Trắc nghiệm</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div><div class="source-options">';
+  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Trắc nghiệm</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div><div class="source-original-question" id="source-original-q-'+n+'"><span class="source-question-placeholder">Đang chờ tải lời dẫn từ file Word…</span></div><div class="source-options">';
   ["A","B","C","D"].forEach(function(letter){html+='<button type="button" class="source-choice '+(val===letter?"selected":"")+'" data-answer-type="mc" data-q="'+n+'" data-val="'+letter+'">'+letter+'</button>';});
   html+='</div></article>';n++;
  }
  for(i=0;i<cfg.tf;i++){
   var tfVal=st.answers[n]||{};
-  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Đúng / Sai</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div>';
+  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Đúng / Sai</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div><div class="source-original-question" id="source-original-q-'+n+'"><span class="source-question-placeholder">Đang chờ tải lời dẫn từ file Word…</span></div>';
   ["a","b","c","d"].forEach(function(letter){var value=tfVal[letter]||"";html+='<div class="source-tf-row"><b>'+letter+') Chọn một đáp án</b><button type="button" class="'+(value==="true"?"selected":"")+'" data-answer-type="tf" data-q="'+n+'" data-sub="'+letter+'" data-val="true">Đúng</button><button type="button" class="'+(value==="false"?"selected":"")+'" data-answer-type="tf" data-q="'+n+'" data-sub="'+letter+'" data-val="false">Sai</button></div>';});
   html+='</article>';n++;
  }
  for(i=0;i<cfg.short;i++){
   var value=st.answers[n]===undefined?"":st.answers[n];
-  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Trả lời ngắn</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div><input class="source-short-input" type="text" inputmode="decimal" placeholder="Nhập đáp án" value="'+escapeHtml(value)+'" data-answer-type="short" data-q="'+n+'"></article>';n++;
+  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Trả lời ngắn</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div><div class="source-original-question" id="source-original-q-'+n+'"><span class="source-question-placeholder">Đang chờ tải lời dẫn từ file Word…</span></div><input class="source-short-input" type="text" inputmode="decimal" placeholder="Nhập đáp án" value="'+escapeHtml(value)+'" data-answer-type="short" data-q="'+n+'"></article>';n++;
  }
  $("source-answer-list").innerHTML=html;
  $("source-answer-list").querySelectorAll("[data-answer-type]").forEach(function(el){el.addEventListener("click",function(){var state=getState(),q=Number(el.dataset.q),type=el.dataset.answerType;if(type==="mc")state.answers[q]=el.dataset.val;else if(type==="tf"){state.answers[q]=state.answers[q]||{};state.answers[q][el.dataset.sub]=el.dataset.val;}putState(state);renderAnswerSheet();});});
  $("source-answer-list").querySelectorAll('input[data-answer-type="short"]').forEach(function(el){el.addEventListener("input",function(){var state=getState();state.answers[Number(el.dataset.q)]=el.value;putState(state);updateProgress();});});
  $("source-answer-list").querySelectorAll("[data-jump]").forEach(function(el){el.addEventListener("click",function(){sourceFindQuestion(Number(el.dataset.jump));});});
+ populateSourceQuestionText();
  updateProgress();
  $("source-answer-feedback").textContent=st.completed?"Lượt làm đã được kết thúc và lưu trên thiết bị này. Bạn vẫn có thể xem lại hoặc sửa câu trả lời.":"Câu trả lời được tự động lưu trên thiết bị này.";
+}
+function sourceFindTextNode(questionId,root){
+ var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node,needle="["+questionId+"]";
+ while((node=walker.nextNode())){
+  var pos=(node.nodeValue||"").indexOf(needle);
+  if(pos>=0)return {node:node,pos:pos};
+ }
+ return null;
+}
+function sourceQuestionBlock(node){
+ var el=node&&node.parentElement;
+ if(!el)return null;
+ return el.closest("p,li,td,th")||el;
+}
+function sourceAllOrderedIds(){
+ var ordered=[];
+ ["410002","410003","410004"].forEach(function(examId){
+  var cfg=CONFIG[examId];
+  if(cfg)cfg.ids.forEach(function(id){ordered.push(id);});
+ });
+ return ordered;
+}
+function sourceQuestionFragment(questionNo){
+ var cfg=CONFIG[activeExamId],id=cfg&&cfg.ids[questionNo-1];
+ if(!id)return null;
+ var root=$("source-doc-preview");
+ if(!root||!root.children.length)return null;
+ var start=sourceFindTextNode(id,root);
+ if(!start)return null;
+ var ordered=sourceAllOrderedIds(),at=ordered.indexOf(id),nextId=at>=0?ordered[at+1]:null;
+ var end=nextId?sourceFindTextNode(nextId,root):null;
+ var startBlock=sourceQuestionBlock(start.node),endBlock=end?sourceQuestionBlock(end.node):null;
+ if(!startBlock)return null;
+ var range=document.createRange();
+ try{
+  range.setStartBefore(startBlock);
+  if(endBlock&&endBlock!==startBlock)range.setEndBefore(endBlock);
+  else if(endBlock===startBlock)range.setEnd(end.node,end.pos);
+  else range.setEnd(root,root.childNodes.length);
+  return range.cloneContents();
+ }catch(error){
+  return null;
+ }
+}
+function populateSourceQuestionText(){
+ var cfg=CONFIG[activeExamId];
+ if(!cfg)return;
+ for(var q=1;q<=totalAnswerSlots(cfg);q++){
+  var target=$("source-original-q-"+q);
+  if(!target)continue;
+  target.innerHTML="";
+  var fragment=sourceQuestionFragment(q);
+  if(fragment&&fragment.childNodes.length){
+   target.appendChild(fragment);
+   target.classList.add("has-source-content");
+  }else{
+   target.innerHTML='<span class="source-question-placeholder">'+(docxBlob?'Không tìm thấy mã câu trong tài liệu đã chọn.':'Chọn file Word ở khung bên trái để hiện nguyên lời dẫn và phương án của câu này.')+'</span>';
+   target.classList.remove("has-source-content");
+  }
+ }
 }
 function loadScript(url){return new Promise(function(resolve,reject){var script=document.createElement("script");script.src=url;script.onload=resolve;script.onerror=function(){reject(new Error("Không tải được thư viện xem Word."));};document.head.appendChild(script);});}
 async function ensureDocxLibs(){if(window.docx&&window.docx.renderAsync)return;if(!window.JSZip)await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");if(!window.docx||!window.docx.renderAsync)await loadScript("https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/dist/docx-preview.min.js");if(!window.docx||!window.docx.renderAsync)throw new Error("Thư viện xem Word chưa sẵn sàng.");}
@@ -3416,7 +3468,8 @@ async function renderDocx(blob,name){
    renderFootnotes:true,renderEndnotes:true,renderAltChunks:false,useBase64URL:true
   });
   if(token!==renderToken)return;
-  setDocMessage("Đã mở tài liệu Word. Bấm “Xem câu trong tài liệu” bên phiếu trả lời để nhảy tới câu tương ứng.");
+  setDocMessage("Đã mở tài liệu Word. Lời dẫn và phương án của từng câu được hiển thị ngay trong phiếu trả lời.");
+  if(typeof populateSourceQuestionText==="function")populateSourceQuestionText();
  }catch(err){
   setDocMessage("Không mở được file DOCX: "+escapeHtml(err.message||err)+". Hãy thử mở lại file Word và chọn lại.");
  }
@@ -3483,6 +3536,28 @@ window.sourceFinishAttempt=function(){
  $("source-timer-toggle").textContent="Đã kết thúc";
  $("source-answer-feedback").textContent="Đã kết thúc lượt làm. Đã lưu "+answerCount(CONFIG[activeExamId],state.answers)+" mục trả lời. Tài liệu chưa có đáp án chuẩn nên chưa tính điểm.";
  $("source-quiz-timer").textContent=formatTime(timerElapsed);
+};
+window.sourceClearAnswers=function(){
+ if(!confirm("Xóa toàn bộ câu trả lời đã lưu cho bộ đề này?"))return;
+ localStorage.removeItem(answerKey(activeExamId));timerElapsed=0;timerStartedAt=0;
+ if(timerHandle){clearInterval(timerHandle);timerHandle=null;}
+ $("source-quiz-timer").textContent="00:00";$("source-timer-toggle").textContent="Bắt đầu";
+ renderAnswerSheet();
+};
+$("source-docx-input").addEventListener("change",async function(e){
+ var file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!/\.docx$/i.test(file.name)){setDocMessage("Vui lòng chọn file Word có đuôi .docx.");return;}
+ if(file.size>50*1024*1024){setDocMessage("File lớn hơn 50 MB. Hãy lưu một bản nhẹ hơn rồi thử lại.");return;}
+ try{
+  docxBlob=file;
+  await dbPut(DOC_KEY,{blob:file,name:file.name,lastModified:file.lastModified});
+  await renderDocx(file,file.name);
+ }catch(err){setDocMessage("Không lưu được file trong bộ nhớ trình duyệt. Hãy thử lại hoặc kiểm tra dung lượng lưu trữ.");}
+ e.target.value="";
+});
+window.addEventListener("pagehide",function(){saveTimer();});
+})();
+</script>);
 };
 window.sourceClearAnswers=function(){
  if(!confirm("Xóa toàn bộ câu trả lời đã lưu cho bộ đề này?"))return;
