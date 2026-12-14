@@ -2282,11 +2282,34 @@ html[data-theme="dark"] #statisticsContent table.table tbody tr:hover td {
 }
 </style>
 </style>
+
+<style id="tn-source-library-styles">
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0 22px}
+.source-card{display:flex;flex-direction:column;gap:9px;min-width:0;padding:18px;border:1px solid #dfe8ef;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(24,48,75,.045)}
+.source-card h3{font-size:15px;line-height:1.45;color:#203a54;margin:0}
+.source-card p{font-size:12px;line-height:1.7;color:#74859a;margin:0}
+.source-card .source-kicker{font-size:9px;font-weight:900;letter-spacing:1px;color:#078e8e;text-transform:uppercase}
+.source-card .source-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:9px;border-top:1px solid #edf1f4}
+.source-badge{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#edf7f6;border:1px solid #d9efeb;color:#087d7d;font-size:10px;font-weight:850}
+.source-detail-card{padding:22px;border:1px solid #dfe8ef;border-radius:17px;background:#fff;box-shadow:0 6px 20px rgba(24,48,75,.045);line-height:1.8;color:#536a80}
+.source-detail-card h2{margin:0 0 8px;color:#203a54;font-size:18px}
+.source-detail-card .source-range{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.source-detail-card .source-range span{display:inline-flex;padding:7px 10px;background:#edf7f6;border:1px solid #d9efeb;border-radius:9px;color:#087d7d;font-size:12px;font-weight:850}
+.source-warning{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff7e8;border:1px solid #f4dfb8;color:#8a5d19;font-size:12px}
+.source-muted{color:#8795a6;font-size:11px}
+html[data-theme="dark"] .source-card,html[data-theme="dark"] .source-detail-card{background:#121e2f!important;border-color:#2a3c53!important;color:#c5d3e3!important}
+html[data-theme="dark"] .source-card h3,html[data-theme="dark"] .source-detail-card h2{color:#e5effb!important}
+html[data-theme="dark"] .source-card p,html[data-theme="dark"] .source-muted{color:#a9bbcf!important}
+html[data-theme="dark"] .source-card .source-footer{border-color:#2b3d54!important}
+html[data-theme="dark"] .source-badge,html[data-theme="dark"] .source-detail-card .source-range span{background:#183738!important;border-color:#2b6260!important;color:#8ce8d9!important}
+html[data-theme="dark"] .source-warning{background:#382e1c!important;border-color:#68502a!important;color:#f0d29b!important}
+@media(max-width:680px){.source-grid{grid-template-columns:1fr;gap:9px}.source-card{padding:15px}.source-detail-card{padding:16px}}
+</style>
 </head>
 <body>
 <header class="topbar">
  <div class="brand"><img class="logo logo-image" src="./assets/thinnhanh-logo.svg?v=3" alt=""><div>ThiNhanh<small>HỌC TỐT · THI TỐT</small></div></div>
- <div class="topright"><button class="tn-theme-toggle" type="button" data-theme-toggle aria-label="Chuyển sang chế độ tối" aria-pressed="false" title="Chuyển sang chế độ tối"><span class="tn-theme-icon" aria-hidden="true">🌙</span><span class="tn-theme-label">Chế độ tối</span></button><a class="btn outline menu-link" href="./index.html">← Chọn môn</a><span class="pill">10 ĐỀ · 50 PHÚT/ĐỀ · THANG 10</span><div class="avatar">TN</div></div>
+ <div class="topright"><button class="tn-theme-toggle" type="button" data-theme-toggle aria-label="Chuyển sang chế độ tối" aria-pressed="false" title="Chuyển sang chế độ tối"><span class="tn-theme-icon" aria-hidden="true">🌙</span><span class="tn-theme-label">Chế độ tối</span></button><a class="btn outline menu-link" href="./index.html">← Chọn môn</a><span class="pill">30 BỘ ĐỀ · TOÁN 12</span><div class="avatar">TN</div></div>
 </header>
 <div class="layout">
 <aside class="sidebar">
@@ -2304,7 +2327,7 @@ html[data-theme="dark"] #statisticsContent table.table tbody tr:hover td {
 
  
 
- <div class="stats"><div class="stat"><div class="stat-icon">▤</div><div><strong id="stat-exams">10</strong><span>Đề thi hoàn chỉnh</span></div></div><div class="stat"><div class="stat-icon">✓</div><div><strong id="stat-attempts">0</strong><span>Lượt đã hoàn thành</span></div></div><div class="stat"><div class="stat-icon">↗</div><div><strong id="stat-average">—</strong><span>Điểm trung bình</span></div></div></div>
+ <div class="stats"><div class="stat"><div class="stat-icon">▤</div><div><strong id="stat-exams">10</strong><span>Bộ đề trong thư viện</span></div></div><div class="stat"><div class="stat-icon">✓</div><div><strong id="stat-attempts">0</strong><span>Lượt đã hoàn thành</span></div></div><div class="stat"><div class="stat-icon">↗</div><div><strong id="stat-average">—</strong><span>Điểm trung bình</span></div></div></div>
  <div class="info-box"><b>Cấu trúc và chấm điểm:</b> Phần I: 12 câu trắc nghiệm × 0,25 = 3 điểm. Phần II: 4 câu đúng/sai, mỗi câu tối đa 1 điểm theo thang điểm từng phần. Phần III: 6 câu trả lời ngắn × 0,5 = 3 điểm. Tổng 10 điểm.</div>
  <div class="footnote">ThiNhanh · Bản luyện thi cá nhân · Lịch sử được lưu trong trình duyệt hiện tại.</div>
 </section>
@@ -2312,6 +2335,27 @@ html[data-theme="dark"] #statisticsContent table.table tbody tr:hover td {
  <div class="pagehead"><div><div class="eyebrow">THƯ VIỆN TOÁN 12</div><h1>Chọn chương học</h1><p>Chọn một chương để mở các đề thuộc chương đó. Đề thi sẽ không hiện cho đến khi bạn chọn chương.</p></div></div>
  <div class="chapter-grid" id="chapter-cards"></div>
  <div class="footnote">Chọn một chương để xem các đề được xếp trong chương đó. Bạn có thể quay lại đây để đổi chương bất cứ lúc nào.</div>
+</section>
+<section class="view" id="view-lessons">
+ <div class="pagehead">
+  <div><div class="eyebrow">CHƯƠNG 1 · ỨNG DỤNG ĐẠO HÀM</div><h1>Chọn bài học</h1><p>20 mã bộ đề trong sách được chia theo đúng 8 bài.</p></div>
+  <button class="btn outline" type="button" onclick="go('chapters')">← Chọn chương</button>
+ </div>
+ <div class="source-grid" id="source-lesson-cards"></div>
+</section>
+<section class="view" id="view-sourceExams">
+ <div class="pagehead">
+  <div><div class="eyebrow" id="source-lesson-kicker">CHƯƠNG 1</div><h1 id="source-lesson-title">Các bộ đề</h1><p id="source-lesson-desc">Chọn bộ đề theo mã trong sách.</p></div>
+  <button class="btn outline" type="button" onclick="go('lessons')">← Quay lại 8 bài</button>
+ </div>
+ <div class="source-grid" id="source-exam-cards"></div>
+</section>
+<section class="view" id="view-sourceDetail">
+ <div class="pagehead">
+  <div><div class="eyebrow">BỘ ĐỀ GỐC TRONG SÁCH</div><h1 id="source-detail-title">Thông tin bộ đề</h1><p id="source-detail-subtitle"></p></div>
+  <button class="btn outline" type="button" onclick="go('sourceExams')">← Quay lại danh sách đề</button>
+ </div>
+ <div class="source-detail-card" id="source-detail-content"></div>
 </section>
 <section class="view" id="view-browse">
  <div class="pagehead"><div><div class="eyebrow">THƯ VIỆN BÀI THI</div><h1 id="browseTitle">Đề thi theo chương</h1><p id="browseDescription">Chọn một chương để xem đề thi.</p></div></div>
@@ -2424,6 +2468,89 @@ function levelClass(s){return s==='Dễ'?'easy':s==='Khá'?'mid':s==='Khó'?'har
 function iconFor(e){return e.difficulty==='Dễ'?'🌱':e.difficulty==='Khá'?'📘':e.difficulty==='Khó'?'🔥':'🧠'}
 
 const CHAPTER_GROUPS = [{"id":"chapter1","kicker":"CHƯƠNG 1","title":"Ứng dụng đạo hàm","desc":"Khu vực ôn tập các nội dung ứng dụng đạo hàm, khảo sát hàm số, đồ thị và cực trị. Bộ đề đang được cập nhật.","ids":[]},{"id":"chapter2","kicker":"CHƯƠNG 2","title":"Vectơ và hệ tọa độ trong không gian","desc":"10 đề tổng hợp về vectơ, tọa độ Oxyz và hình học không gian; đủ 4 mức độ.","ids":["c2-01","c2-02","c2-03","c2-04","c2-05","c2-06","c2-07","c2-08","c2-09","c2-10"]}];
+
+const SOURCE_LESSONS = [
+ {id:'b1',title:'Ôn tập công thức tính và ý nghĩa của đạo hàm',pdfBookPages:'15–27',exams:[
+  {id:'410002',title:'Bài tập tự luyện số 1',pages:[3,6]},
+  {id:'410003',title:'Bài tập tự luyện số 2',pages:[7,9]},
+  {id:'410004',title:'Bài tập tự luyện số 3',pages:[10,13]}
+ ]},
+ {id:'b2',title:'Tính đơn điệu của hàm số',pdfBookPages:'28–44',exams:[
+  {id:'410007',title:'Bài tập tự luyện số 1',pages:[15,18]},
+  {id:'410008',title:'Bài tập tự luyện số 2',pages:[19,24]},
+  {id:'410009',title:'Bài tập tự luyện số 3',pages:[25,30]}
+ ]},
+ {id:'b3',title:'Cực trị của hàm số',pdfBookPages:'45–62',exams:[
+  {id:'410011',title:'Bài tập tự luyện số 1',pages:[32,38]},
+  {id:'410012',title:'Bài tập tự luyện số 2',pages:[39,41]},
+  {id:'410013',title:'Bài tập tự luyện số 3',pages:[42,47]}
+ ]},
+ {id:'b4',title:'Giá trị lớn nhất, nhỏ nhất của hàm số',pdfBookPages:'63–73',exams:[
+  {id:'410015',title:'Bài tập tự luyện số 1',pages:[50,53]},
+  {id:'410016',title:'Bài tập tự luyện số 2',pages:[54,55]},
+  {id:'410017',title:'Bài tập tự luyện số 3',pages:[56,59]}
+ ]},
+ {id:'b5',title:'Tiệm cận của đồ thị hàm số',pdfBookPages:'74–90',exams:[
+  {id:'410019',title:'Bài tập tự luyện số 1',pages:[61,66]},
+  {id:'410020',title:'Bài tập tự luyện số 2',pages:[67,72]},
+  {id:'410021',title:'Bài tập tự luyện số 3',pages:[73,76]}
+ ]},
+ {id:'b6',title:'Khảo sát sự biến thiên và vẽ đồ thị hàm số bậc ba',pdfBookPages:'91–98',exams:[
+  {id:'410023',title:'Bài tập tự luyện',pages:[78,84]}
+ ]},
+ {id:'b7',title:'Khảo sát sự biến thiên và vẽ đồ thị hàm số phân thức',pdfBookPages:'99–110',exams:[
+  {id:'410026',title:'Bài tập tự luyện số 1',pages:[87,92],note:'Trang scan 92 có phần cuối của đề 1 và tiêu đề đề 2 ở cuối trang.'},
+  {id:'410027',title:'Bài tập tự luyện số 2',pages:[92,96],note:'Đề 2 bắt đầu ở phần cuối trang scan 92.'}
+ ]},
+ {id:'b8',title:'Bài toán tương giao giữa hai đồ thị hàm số',pdfBookPages:'111 trở đi',exams:[
+  {id:'410029',title:'Bài tập tự luyện số 1',pages:[97,98],status:'partial',note:'Bản PDF được gửi dừng ở trang scan 98 (trang in 112), nên đề chỉ có phần đầu trong tài liệu hiện có.'},
+  {id:'410030',title:'Bài tập tự luyện số 2',pages:null,status:'missing',note:'Sách có liệt kê ID 410030, nhưng phần câu hỏi nằm ngoài 98 trang PDF đã gửi.'}
+ ]}
+];
+const SOURCE_EXAMS = SOURCE_LESSONS.flatMap(lesson=>lesson.exams.map(exam=>({...exam,lessonId:lesson.id,lessonTitle:lesson.title})));
+let selectedSourceLesson='b1', selectedSourceExamId='410002';
+function renderLessonCards(){
+ const wrap=$('source-lesson-cards');
+ if(!wrap)return;
+ wrap.innerHTML=SOURCE_LESSONS.map((lesson,i)=>'<article class="source-card"><span class="source-kicker">BÀI '+(i+1)+'</span><h3>'+esc(lesson.title)+'</h3><p>'+lesson.exams.length+' bộ đề trong phần tài liệu này · Trang in '+esc(lesson.pdfBookPages)+'</p><div class="source-footer"><span class="source-badge">'+lesson.exams.length+' bộ đề</span><button class="btn primary small" type="button" onclick="openSourceLesson(\''+lesson.id+'\')">Mở các bộ đề →</button></div></article>').join('');
+}
+window.openSourceLesson=function(id){
+ if(!SOURCE_LESSONS.some(x=>x.id===id))return;
+ selectedSourceLesson=id;go('sourceExams');
+};
+function renderSourceLesson(){
+ const lesson=SOURCE_LESSONS.find(x=>x.id===selectedSourceLesson);
+ if(!lesson)return;
+ $('source-lesson-kicker').textContent='CHƯƠNG 1 · BÀI '+(SOURCE_LESSONS.indexOf(lesson)+1);
+ $('source-lesson-title').textContent=lesson.title;
+ $('source-lesson-desc').textContent='Các bộ đề giữ nguyên mã ID được in trong sách. Tổng cộng '+lesson.exams.length+' bộ.';
+ $('source-exam-cards').innerHTML=lesson.exams.map(exam=>{
+  const badge=exam.status==='missing'?'Thiếu phần câu hỏi':exam.status==='partial'?'Bản PDF chưa đủ':'Có trang trong PDF';
+  const sub=exam.pages?'Trang scan PDF '+exam.pages[0]+'–'+exam.pages[1]+' · Trang in '+(exam.pages[0]+14)+'–'+(exam.pages[1]+14):'ID có trong bảng danh mục của sách';
+  return '<article class="source-card"><span class="source-kicker">SÁCH ID · '+esc(exam.id)+'</span><h3>'+esc(exam.title)+'</h3><p>'+sub+'</p><div class="source-footer"><span class="source-badge">'+badge+'</span><button class="btn primary small" type="button" onclick="openSourceDetail(\''+exam.id+'\')">Chi tiết nguồn →</button></div></article>';
+ }).join('');
+}
+window.openSourceDetail=function(id){
+ if(!SOURCE_EXAMS.some(x=>x.id===id))return;
+ selectedSourceExamId=id;go('sourceDetail');
+};
+function renderSourceDetail(){
+ const exam=SOURCE_EXAMS.find(x=>x.id===selectedSourceExamId);
+ if(!exam)return;
+ $('source-detail-title').textContent=exam.lessonTitle+' · '+exam.title;
+ $('source-detail-subtitle').textContent='Mã bài tập trong sách: '+exam.id;
+ let html='<h2>'+esc(exam.title)+'</h2><p><b>Bài:</b> '+esc(exam.lessonTitle)+'</p><p><b>Mã ID trong sách:</b> '+esc(exam.id)+'</p>';
+ if(exam.pages){
+  html+='<div class="source-range"><span>PDF scan: trang '+exam.pages[0]+'–'+exam.pages[1]+'</span><span>Trang in: '+(exam.pages[0]+14)+'–'+(exam.pages[1]+14)+'</span></div>';
+ }else{
+  html+='<div class="source-warning">Không có trang câu hỏi của bộ đề này trong tệp PDF được gửi.</div>';
+ }
+ if(exam.status==='partial')html+='<div class="source-warning">Tài liệu hiện có chỉ chứa phần đầu của bộ đề này. Không nên coi đây là đề hoàn chỉnh.</div>';
+ if(exam.note)html+='<div class="source-warning">'+esc(exam.note)+'</div>';
+ html+='<p class="source-muted">Nguồn: file “Tổng ôn Toán Học – Tập 1” bạn đã gửi trong cuộc trò chuyện. Các số trang trên là trang scan của PDF; số trang in được quy đổi theo số trang nhìn thấy ở chân trang sách.</p>';
+ html+='<p class="source-muted">Lưu ý: các thẻ này đang lập danh mục đúng theo tài liệu. Câu hỏi chưa được chuyển thành câu hỏi tương tác và chưa có chấm điểm tự động; không có đáp án nào được tự suy đoán.</p>';
+ $('source-detail-content').innerHTML=html;
+}
 function getChapterGroup(examId){return CHAPTER_GROUPS.find(group=>group.ids.includes(examId))||CHAPTER_GROUPS[CHAPTER_GROUPS.length-1]}
 function renderChapterCards(){
  const wrap=$('chapter-cards');
@@ -2436,10 +2563,12 @@ function renderChapterCards(){
  if(wrap){
   wrap.innerHTML=CHAPTER_GROUPS.map(g=>{
    const count=BANK.filter(e=>g.ids.includes(e.id)).length;
-   return '<button type="button" class="chapter-card" data-chapter="'+g.id+'"><span class="chapter-kicker">'+g.kicker+'</span><strong>'+g.title+'</strong><p>'+g.desc+'</p><span class="chapter-count">'+count+' đề hiện có · Chọn để xem</span></button>';
+   const countLabel=g.id==='chapter1'?'20 bộ đề · 8 bài học':count+' đề hiện có · Chọn để xem';
+   return '<button type="button" class="chapter-card" data-chapter="'+g.id+'"><span class="chapter-kicker">'+g.kicker+'</span><strong>'+g.title+'</strong><p>'+g.desc+'</p><span class="chapter-count">'+countLabel+'</span></button>';
   }).join('');
   wrap.querySelectorAll('[data-chapter]').forEach(button=>button.addEventListener('click',()=>{
    const selected=button.getAttribute('data-chapter');
+   if(selected==='chapter1'){go('lessons');return;}
    const select=$('chapterFilter');
    if(select)select.value=selected;
    $('searchInput').value='';
@@ -2450,10 +2579,10 @@ function renderChapterCards(){
  }
 }
 function card(e){return `<article class="examcard"><div class="cardtop"><div class="subject-icon">${iconFor(e)}</div><span class="tag">50 PHÚT</span></div><div class="level ${levelClass(e.difficulty)}">● ${esc(e.difficulty.toUpperCase())}</div><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p><div class="cardmeta"><span>▤ 18 trắc nghiệm</span><span>◉ 4 đúng/sai</span><span>⌨ 6 ngắn</span></div><div class="cardbottom"><span class="author">Thang điểm 10</span><button class="btn primary small" onclick="startExam('${e.id}')">Làm bài →</button></div></article>`}
-function go(view){if(currentView==='take'&&view!=='take'&&activeExam&&!confirm('Bạn đang làm bài. Thoát sẽ hủy bài hiện tại. Tiếp tục?'))return;clearInterval(timerTick);currentView=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='home')renderHome();if(view==='chapters')renderChapterCards();if(view==='browse')renderBrowse();if(view==='history')renderHistory();if(view==='statistics')renderStatistics();window.scrollTo({top:0,behavior:'smooth'})}
+function go(view){if(currentView==='take'&&view!=='take'&&activeExam&&!confirm('Bạn đang làm bài. Thoát sẽ hủy bài hiện tại. Tiếp tục?'))return;clearInterval(timerTick);currentView=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='home')renderHome();if(view==='chapters')renderChapterCards();if(view==='lessons')renderLessonCards();if(view==='sourceExams')renderSourceLesson();if(view==='sourceDetail')renderSourceDetail();if(view==='browse')renderBrowse();if(view==='history')renderHistory();if(view==='statistics')renderStatistics();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
-function renderHome(){ $('stat-exams').textContent=BANK.length;$('stat-attempts').textContent=historyItems.length;$('stat-average').textContent=historyItems.length?(historyItems.reduce((s,h)=>s+h.totalScore,0)/historyItems.length).toFixed(1)+'/10':'—';renderChapterCards()}
+function renderHome(){ $('stat-exams').textContent=BANK.length+SOURCE_EXAMS.length;$('stat-attempts').textContent=historyItems.length;$('stat-average').textContent=historyItems.length?(historyItems.reduce((s,h)=>s+h.totalScore,0)/historyItems.length).toFixed(1)+'/10':'—';renderChapterCards()}
 function renderBrowse(){
  const select=$('chapterFilter');
  const chapterId=select?select.value:'';
