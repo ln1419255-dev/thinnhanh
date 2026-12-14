@@ -3168,6 +3168,10 @@ renderHome();renderBrowse();
    var state={viewId:view,scrollY:window.scrollY||window.pageYOffset||0,hash:location.hash||"",savedAt:Date.now()};
    var nav=document.querySelector(".navbtn.active[data-view]");
    if(nav)state.navView=nav.getAttribute("data-view");
+   if(file==="math.html"){
+    if(typeof selectedSourceLesson!=="undefined")state.sourceLesson=selectedSourceLesson;
+    if(typeof selectedSourceExamId!=="undefined")state.sourceExamId=selectedSourceExamId;
+   }
    if(isIndex){
     var activeLink=document.querySelector(".tn-side-nav a.active");
     if(activeLink)state.activeSection=activeLink.getAttribute("href");
@@ -3179,6 +3183,10 @@ renderHome();renderBrowse();
   try{
    var raw=localStorage.getItem(KEY),st=raw?JSON.parse(raw):null;
    if(!st)return;
+   if(file==="math.html"){
+    if(st.sourceLesson&&typeof selectedSourceLesson!=="undefined")selectedSourceLesson=st.sourceLesson;
+    if(st.sourceExamId&&typeof selectedSourceExamId!=="undefined")selectedSourceExamId=st.sourceExamId;
+   }
    if(!isIndex&&st.viewId&&st.viewId!=="view-take"&&st.viewId!=="view-result"){
     var target=document.getElementById(st.viewId);
     if(target&&target.classList.contains("view")){
@@ -3189,6 +3197,9 @@ renderHome();renderBrowse();
      });
     }
    }
+   if(st.viewId==="view-lessons"&&typeof renderLessonCards==="function")renderLessonCards();
+   if(st.viewId==="view-sourceExams"&&typeof renderSourceLesson==="function")renderSourceLesson();
+   if(st.viewId==="view-sourceDetail"&&typeof renderSourceDetail==="function")renderSourceDetail();
    var y=Math.max(0,Number(st.scrollY)||0);
    requestAnimationFrame(function(){window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y);},180);});
   }catch(e){}
