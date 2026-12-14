@@ -2529,7 +2529,7 @@ function renderSourceLesson(){
  $('source-exam-cards').innerHTML=lesson.exams.map(exam=>{
   const badge=exam.status==='missing'?'Chưa có phần câu hỏi':exam.status==='partial'?'PDF chỉ có một phần':'Đã có tài liệu nguồn · Chưa chuyển thành đề';
   const sub=exam.pages?'Vị trí tham khảo PDF: trang '+exam.pages[0]+'–'+exam.pages[1]:'Mã đề '+exam.id+' trong tài liệu Bài 1 bạn đã gửi';
-  const action='<button class="btn outline small" type="button" onclick="openSourceDetail(\\''+exam.id+'\\')">Thông tin tài liệu →</button>';
+  const action='<button class="btn outline small" type="button" onclick="openSourceDetail(\''+exam.id+'\')">Thông tin tài liệu →</button>';
   return '<article class="source-card"><span class="source-kicker">SÁCH ID · '+esc(exam.id)+'</span><h3>'+esc(exam.title)+'</h3><p>'+sub+'</p><div class="source-footer"><span class="source-badge">'+badge+'</span>'+action+'</div></article>';
  }).join('');
 }
