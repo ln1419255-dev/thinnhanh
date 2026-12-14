@@ -2305,6 +2305,67 @@ html[data-theme="dark"] .source-badge,html[data-theme="dark"] .source-detail-car
 html[data-theme="dark"] .source-warning{background:#382e1c!important;border-color:#68502a!important;color:#f0d29b!important}
 @media(max-width:680px){.source-grid{grid-template-columns:1fr;gap:9px}.source-card{padding:15px}.source-detail-card{padding:16px}}
 </style>
+
+<style id="tn-source-quiz-workspace">
+.source-privacy-banner{margin:0 0 14px;padding:11px 14px;border-radius:12px;background:#eaf7f3;border:1px solid #cdece2;color:#285c50;font-size:12px;line-height:1.55}
+.source-quiz-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;padding:12px 15px;border:1px solid var(--line,#dbe5ed);border-radius:14px;background:var(--card,#fff)}
+.source-file-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.source-file-status{font-size:12px;color:var(--muted,#74869a)}
+.source-timer-box{display:flex;align-items:center;gap:11px}
+.source-timer-box>span{font-size:9px;letter-spacing:1px;font-weight:900;color:var(--muted,#74869a)}
+.source-timer-box strong{font-variant-numeric:tabular-nums;font-size:20px;color:var(--ink,#1c3148)}
+.source-quiz-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.9fr);gap:14px;align-items:start}
+.source-document-pane,.source-answer-pane{min-width:0;border:1px solid var(--line,#dbe5ed);border-radius:16px;background:var(--card,#fff);overflow:hidden}
+.source-pane-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line,#dbe5ed)}
+.source-pane-head b{display:block;color:var(--ink,#203a54);font-size:13px}
+.source-pane-head span{display:block;color:var(--muted,#74869a);font-size:10px;margin-top:3px}
+.source-doc-message{margin:12px;padding:13px 15px;border-radius:11px;background:#fff7e9;border:1px solid #f2dfbd;color:#805a20;font-size:12px;line-height:1.6}
+.source-doc-preview{max-height:calc(100vh - 255px);min-height:350px;overflow:auto;padding:12px;background:#e9eef3}
+.source-doc-preview:empty{display:none}
+.source-doc-preview .docx-wrapper{width:100%;padding:8px 0;background:transparent;display:flex;flex-direction:column;align-items:center}
+.source-doc-preview .docx-wrapper>section.docx{max-width:100%!important;width:100%!important;min-height:0!important;height:auto!important;margin:0 auto 14px!important;padding:25px 30px!important;box-sizing:border-box;box-shadow:0 2px 10px rgba(20,38,58,.12);background:#fff!important;color:#222!important;overflow-wrap:anywhere}
+.source-doc-preview img{max-width:100%;height:auto}
+.source-doc-preview table{max-width:100%;border-collapse:collapse}
+.source-doc-preview .tn-source-highlight{outline:3px solid #13a99e!important;background:#e6fffb!important;scroll-margin-top:20px}
+.source-answer-pane{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.source-answer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 15px 10px}
+.source-answer-head h2{margin:4px 0;font-size:17px;color:var(--ink,#203a54)}
+.source-answer-head p{margin:0;color:var(--muted,#74869a);font-size:11px}
+.source-progress-ring{display:grid;place-items:center;min-width:55px;height:42px;border-radius:11px;background:#eaf7f4;color:#087f78;font-weight:900;font-size:12px}
+.source-answer-progress{height:5px;background:#e7eef3;margin:0 15px 10px;border-radius:99px;overflow:hidden}
+.source-answer-progress span{display:block;width:0;height:100%;background:#13a99e;transition:width .2s}
+.source-answer-instructions{margin:0 15px 9px;padding:9px 10px;background:#f1f7fb;border-radius:9px;color:#60758a;font-size:10px;line-height:1.5}
+.source-answer-list{overflow:auto;padding:0 14px 12px}
+.source-question{border:1px solid var(--line,#e0e8ef);border-radius:11px;margin:8px 0;padding:10px}
+.source-question-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.source-question-top b{font-size:12px;color:var(--ink,#203a54)}
+.source-jump{border:0;background:transparent;color:#078d87;font-size:10px;font-weight:800;cursor:pointer}
+.source-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.source-choice{min-height:34px;border:1px solid #d9e3eb;border-radius:8px;background:#fff;color:#51677e;font-size:11px;font-weight:800;cursor:pointer}
+.source-choice.selected{background:#dff7f1;border-color:#16a394;color:#087d72}
+.source-tf-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;margin:6px 0;font-size:11px;color:#53697e}
+.source-tf-row button{border:1px solid #d9e3eb;border-radius:7px;background:#fff;padding:6px 9px;font-size:10px;color:#5e7083;cursor:pointer}
+.source-tf-row button.selected{background:#dff7f1;border-color:#16a394;color:#087d72;font-weight:900}
+.source-short-input{width:100%;box-sizing:border-box;border:1px solid #d9e3eb;border-radius:8px;padding:9px 10px;font:inherit;font-size:12px;background:#fff;color:#253d54}
+.source-answer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px;border-top:1px solid var(--line,#e0e8ef)}
+.source-answer-actions .danger{grid-column:1/-1}
+.source-answer-feedback{padding:0 14px 10px;color:#087d72;font-size:11px;line-height:1.5}
+.source-no-key{margin:0 14px 14px;padding:9px 10px;background:#fff7e9;border:1px solid #f2dfbd;border-radius:9px;color:#805a20;font-size:10px;line-height:1.5}
+html[data-theme="dark"] .source-privacy-banner{background:#173631!important;border-color:#28574f!important;color:#a7e6d6!important}
+html[data-theme="dark"] .source-quiz-toolbar,html[data-theme="dark"] .source-document-pane,html[data-theme="dark"] .source-answer-pane{background:#121e2f!important;border-color:#2a3c53!important}
+html[data-theme="dark"] .source-timer-box strong,html[data-theme="dark"] .source-pane-head b,html[data-theme="dark"] .source-answer-head h2,html[data-theme="dark"] .source-question-top b{color:#e5effb!important}
+html[data-theme="dark"] .source-pane-head,html[data-theme="dark"] .source-answer-actions{border-color:#2a3c53!important}
+html[data-theme="dark"] .source-pane-head span,html[data-theme="dark"] .source-file-status,html[data-theme="dark"] .source-answer-head p,html[data-theme="dark"] .source-timer-box>span{color:#a9bbcf!important}
+html[data-theme="dark"] .source-doc-preview{background:#273549!important}
+html[data-theme="dark"] .source-answer-instructions{background:#1b2b41!important;color:#a9bbcf!important}
+html[data-theme="dark"] .source-question{background:#152337!important;border-color:#2a3c53!important}
+html[data-theme="dark"] .source-choice,html[data-theme="dark"] .source-tf-row button,html[data-theme="dark"] .source-short-input{background:#1b2b41!important;border-color:#3b4e66!important;color:#d4e0ef!important}
+html[data-theme="dark"] .source-choice.selected,html[data-theme="dark"] .source-tf-row button.selected{background:#174b47!important;border-color:#2b8c80!important;color:#a9f2e2!important}
+html[data-theme="dark"] .source-tf-row{color:#c5d3e3!important}
+html[data-theme="dark"] .source-no-key,html[data-theme="dark"] .source-doc-message{background:#382e1c!important;border-color:#68502a!important;color:#f0d29b!important}
+@media(max-width:900px){.source-quiz-layout{grid-template-columns:1fr}.source-answer-pane{position:relative;top:auto;max-height:none}.source-doc-preview{max-height:65vh}}
+@media(max-width:560px){.source-quiz-toolbar{align-items:flex-start;flex-direction:column}.source-timer-box{width:100%;justify-content:space-between}.source-pane-head{align-items:flex-start;flex-direction:column}.source-doc-preview .docx-wrapper>section.docx{padding:13px!important}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -2357,6 +2418,43 @@ html[data-theme="dark"] .source-warning{background:#382e1c!important;border-colo
  </div>
  <div class="source-detail-card" id="source-detail-content"></div>
 </section>
+
+<section class="view" id="view-sourceQuiz">
+ <div class="pagehead source-quiz-head">
+  <div><div class="eyebrow" id="source-quiz-kicker">CHƯƠNG 1 · BÀI 1</div><h1 id="source-quiz-title">Làm bài trực tiếp trên ThiNhanh</h1><p id="source-quiz-subtitle">Xem tài liệu Word gốc và nhập câu trả lời ngay bên cạnh.</p></div>
+  <button class="btn outline" type="button" onclick="go('sourceExams')">← Danh sách 3 bộ đề</button>
+ </div>
+ <div class="source-privacy-banner"><b>Riêng tư:</b> file Word được đọc ngay trên trình duyệt của bạn, lưu trong bộ nhớ riêng của trình duyệt và không được tải lên GitHub hay máy chủ ThiNhanh.</div>
+ <div class="source-quiz-toolbar">
+  <div class="source-file-actions">
+   <label class="btn primary" for="source-docx-input">Chọn file Word (.docx)</label>
+   <input id="source-docx-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+   <span id="source-file-status" class="source-file-status">Chưa chọn tài liệu</span>
+  </div>
+  <div class="source-timer-box"><span>THỜI GIAN LÀM</span><strong id="source-quiz-timer">00:00</strong><button class="btn outline small" id="source-timer-toggle" type="button">Bắt đầu</button></div>
+ </div>
+ <div class="source-quiz-layout">
+  <section class="source-document-pane">
+   <div class="source-pane-head"><div><b>Tài liệu gốc</b><span id="source-doc-hint">Chọn file DOCX một lần; ThiNhanh sẽ ghi nhớ trên thiết bị này.</span></div><button class="btn outline small" type="button" onclick="sourceFindExamInDoc()">Tìm mã đề trong file</button></div>
+   <div id="source-doc-message" class="source-doc-message">Chọn file <b>Bai1_Bai_tap_tu_luyen.docx</b> từ máy tính để hiển thị nguyên tài liệu ở đây.</div>
+   <div id="source-doc-preview" class="source-doc-preview"></div>
+  </section>
+  <aside class="source-answer-pane">
+   <div class="source-answer-head"><div><span class="eyebrow">PHIẾU TRẢ LỜI</span><h2 id="source-answer-title">Bộ đề 410002</h2><p id="source-answer-description"></p></div><div class="source-progress-ring" id="source-answer-count">0/32</div></div>
+   <div class="source-answer-progress"><span id="source-answer-progress-fill"></span></div>
+   <div class="source-answer-instructions">Chọn đáp án ở đây trong khi xem đúng câu hỏi ở khung tài liệu. Câu hỏi và công thức không bị chép lại hay chỉnh sửa.</div>
+   <div id="source-answer-list" class="source-answer-list"></div>
+   <div class="source-answer-actions">
+    <button class="btn outline" type="button" onclick="sourceSaveAnswers()">Lưu bài</button>
+    <button class="btn primary" type="button" onclick="sourceFinishAttempt()">Kết thúc lượt làm</button>
+    <button class="btn danger small" type="button" onclick="sourceClearAnswers()">Xóa câu trả lời</button>
+   </div>
+   <div id="source-answer-feedback" class="source-answer-feedback" aria-live="polite"></div>
+   <div class="source-no-key">Tài liệu hiện tại không kèm đáp án chuẩn. ThiNhanh sẽ lưu câu trả lời và thời gian làm, chưa tự chấm điểm để tránh chấm sai.</div>
+  </aside>
+ </div>
+</section>
+
 <section class="view" id="view-browse">
  <div class="pagehead"><div><div class="eyebrow">THƯ VIỆN BÀI THI</div><h1 id="browseTitle">Đề thi theo chương</h1><p id="browseDescription">Chọn một chương để xem đề thi.</p></div></div>
  <div class="toolbar"><div class="search"><input id="searchInput" placeholder="Tìm theo tên đề hoặc nội dung…"></div><select id="chapterFilter" class="chapter-select"><option value="">Chọn chương</option></select><select id="difficultyFilter"><option value="">Tất cả cấp độ</option><option>Dễ</option><option>Khá</option><option>Khó</option><option>Siêu khó</option></select><select id="sortFilter"><option value="level">Theo độ khó</option><option value="az">Tên A–Z</option><option value="questions">Nhiều câu khó nhất</option></select></div>
@@ -2524,12 +2622,15 @@ function renderSourceLesson(){
  $('source-lesson-kicker').textContent='CHƯƠNG 1 · BÀI '+(SOURCE_LESSONS.indexOf(lesson)+1);
  $('source-lesson-title').textContent=lesson.title;
  $('source-lesson-desc').textContent=lesson.id==='b1'
-  ?'Đã nhận tài liệu Word gồm 3 phần tự luyện. Các câu hỏi chưa được chuyển thành đề trực tuyến.'
-  :'Danh mục bộ đề theo mã in trong sách. Nội dung tương tác của bài này chưa được bổ sung.';
+  ?'Mở file Word gốc, xem nguyên câu hỏi và nhập câu trả lời trực tiếp trên ThiNhanh.'
+  :'Danh mục bộ đề theo mã in trong sách. Không chỉnh sửa nội dung nguồn.';
  $('source-exam-cards').innerHTML=lesson.exams.map(exam=>{
-  const badge=exam.status==='missing'?'Chưa có phần câu hỏi':exam.status==='partial'?'PDF chỉ có một phần':'Đã có tài liệu nguồn · Chưa chuyển thành đề';
-  const sub=exam.pages?'Vị trí tham khảo PDF: trang '+exam.pages[0]+'–'+exam.pages[1]:'Mã đề '+exam.id+' trong tài liệu Bài 1 bạn đã gửi';
-  const action='<button class="btn outline small" type="button" onclick="openSourceDetail(\''+exam.id+'\')">Thông tin tài liệu →</button>';
+  const playable=lesson.id==='b1'&&['410002','410003','410004'].includes(exam.id);
+  const badge=playable?'Có phiếu trả lời trực tuyến':exam.status==='missing'?'Chưa có phần câu hỏi':exam.status==='partial'?'PDF chỉ có một phần':'Chưa có không gian làm bài';
+  const sub=playable?'Hiển thị file Word gốc và trả lời ngay bên cạnh':'Mã đề '+exam.id+' trong tài liệu gốc';
+  const action=playable
+   ?'<button class="btn primary small" type="button" onclick="openSourceQuiz(\\''+exam.id+'\\')">Làm trực tiếp trên web →</button>'
+   :'<button class="btn outline small" type="button" onclick="openSourceDetail(\\''+exam.id+'\\')">Thông tin tài liệu →</button>';
   return '<article class="source-card"><span class="source-kicker">SÁCH ID · '+esc(exam.id)+'</span><h3>'+esc(exam.title)+'</h3><p>'+sub+'</p><div class="source-footer"><span class="source-badge">'+badge+'</span>'+action+'</div></article>';
  }).join('');
 }
@@ -3224,4 +3325,181 @@ renderHome();renderBrowse();
 
 
 <script src="./auth.js?v=1"></script>
+
+<script id="tn-source-quiz-workspace-script">
+(function(){
+"use strict";
+var DB_NAME="tn_source_docx_db_v1", STORE="documents", DOC_KEY="bai1-source-docx";
+var activeExamId="410002", timerHandle=null, timerStartedAt=0, timerElapsed=0, docxBlob=null, renderToken=0;
+var CONFIG={
+ "410002":{title:"Bài tập tự luyện số 1",mc:25,tf:2,short:5,ids:["974770","276135","276485","978080","280768","803328","978312","276484","503780","975690","802344","657489","333941","803326","803324","25712","803334","502485","802342","803381","275867","802369","803383","975191","382817","382766","382769","977391","382818","802309","382786","382792"]},
+ "410003":{title:"Bài tập tự luyện số 2",mc:16,tf:3,short:6,ids:["803386","276916","50470","657490","974787","803331","657018","802300","974788","803231","216002","975461","25766","803330","803373","802302","382772","382773","382774","382788","382807","382881","382820","382821","382819"]},
+ "410004":{title:"Bài tập tự luyện số 3",mc:19,tf:3,short:4,ids:["506377","50418","25759","25836","657019","600367","802301","803359","50521","802304","803344","803337","657493","315668","25734","977181","657496","276917","657020","382777","399677","382775","803345","977189","25757","977402"]}
+};
+function $(id){return document.getElementById(id);}
+function dbOpen(){return new Promise(function(resolve,reject){var req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=function(){if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE);};req.onsuccess=function(){resolve(req.result);};req.onerror=function(){reject(req.error);};});}
+async function dbPut(key,value){var db=await dbOpen();return new Promise(function(resolve,reject){var tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(value,key);tx.oncomplete=function(){db.close();resolve();};tx.onerror=function(){db.close();reject(tx.error);};});}
+async function dbGet(key){var db=await dbOpen();return new Promise(function(resolve,reject){var tx=db.transaction(STORE,"readonly"),req=tx.objectStore(STORE).get(key);req.onsuccess=function(){db.close();resolve(req.result||null);};req.onerror=function(){db.close();reject(req.error);};});}
+function answerKey(id){return "tn_source_answers_v1_"+id;}
+function defaultState(id){return {examId:id,answers:{},elapsed:0,completed:false,updatedAt:Date.now()};}
+function getState(){try{return JSON.parse(localStorage.getItem(answerKey(activeExamId)))||defaultState(activeExamId);}catch(e){return defaultState(activeExamId);}}
+function putState(st){st.updatedAt=Date.now();try{localStorage.setItem(answerKey(activeExamId),JSON.stringify(st));}catch(e){}}
+function questionTypes(cfg){
+ var list=[],n=1,i,j;
+ for(i=0;i<cfg.mc;i++)list.push({no:n++,type:"mc",id:cfg.ids[list.length]});
+ for(i=0;i<cfg.tf;i++){var parts=[];for(j=0;j<4;j++)parts.push(String.fromCharCode(97+j));list.push({no:n++,type:"tf",parts:parts,id:cfg.ids[list.length]});}
+ for(i=0;i<cfg.short;i++)list.push({no:n++,type:"short",id:cfg.ids[list.length]});
+ return list;
+}
+function answerCount(cfg,answers){
+ var count=0,items=questionTypes(cfg);
+ items.forEach(function(q){var v=answers[q.no];if(q.type==="mc"&&(v==="A"||v==="B"||v==="C"||v==="D"))count++;
+ else if(q.type==="short"&&v!==undefined&&String(v).trim()!=="")count++;
+ else if(q.type==="tf"&&v&&typeof v==="object")q.parts.forEach(function(k){if(v[k]==="true"||v[k]==="false")count++;});});
+ return count;
+}
+function totalAnswerSlots(cfg){return cfg.mc+cfg.tf*4+cfg.short;}
+function updateProgress(){
+ var cfg=CONFIG[activeExamId],st=getState(),done=answerCount(cfg,st.answers),total=totalAnswerSlots(cfg),pct=total?done/total*100:0;
+ $("source-answer-count").textContent=done+"/"+total;
+ $("source-answer-progress-fill").style.width=pct+"%";
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderAnswerSheet(){
+ var cfg=CONFIG[activeExamId],st=getState(),html="",n=1,i,j;
+ $("source-quiz-kicker").textContent="CHƯƠNG 1 · BÀI 1 · MÃ "+activeExamId;
+ $("source-quiz-title").textContent=cfg.title;
+ $("source-quiz-subtitle").textContent="Chọn câu trả lời ở bảng bên phải trong khi xem đúng câu hỏi ở tài liệu gốc bên trái.";
+ $("source-answer-title").textContent="Mã đề "+activeExamId;
+ $("source-answer-description").textContent=cfg.mc+" trắc nghiệm · "+cfg.tf+" nhóm đúng/sai · "+cfg.short+" trả lời ngắn";
+ for(i=0;i<cfg.mc;i++){
+  var val=st.answers[n]||"";
+  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Trắc nghiệm</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div><div class="source-options">';
+  ["A","B","C","D"].forEach(function(letter){html+='<button type="button" class="source-choice '+(val===letter?"selected":"")+'" data-answer-type="mc" data-q="'+n+'" data-val="'+letter+'">'+letter+'</button>';});
+  html+='</div></article>';n++;
+ }
+ for(i=0;i<cfg.tf;i++){
+  var tfVal=st.answers[n]||{};
+  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Đúng / Sai</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div>';
+  ["a","b","c","d"].forEach(function(letter){var value=tfVal[letter]||"";html+='<div class="source-tf-row"><b>'+letter+') Chọn một đáp án</b><button type="button" class="'+(value==="true"?"selected":"")+'" data-answer-type="tf" data-q="'+n+'" data-sub="'+letter+'" data-val="true">Đúng</button><button type="button" class="'+(value==="false"?"selected":"")+'" data-answer-type="tf" data-q="'+n+'" data-sub="'+letter+'" data-val="false">Sai</button></div>';});
+  html+='</article>';n++;
+ }
+ for(i=0;i<cfg.short;i++){
+  var value=st.answers[n]===undefined?"":st.answers[n];
+  html+='<article class="source-question" id="source-answer-q-'+n+'"><div class="source-question-top"><b>Câu '+n+' · Trả lời ngắn</b><button class="source-jump" type="button" data-jump="'+n+'">Xem câu trong tài liệu ↗</button></div><input class="source-short-input" type="text" inputmode="decimal" placeholder="Nhập đáp án" value="'+escapeHtml(value)+'" data-answer-type="short" data-q="'+n+'"></article>';n++;
+ }
+ $("source-answer-list").innerHTML=html;
+ $("source-answer-list").querySelectorAll("[data-answer-type]").forEach(function(el){el.addEventListener("click",function(){var state=getState(),q=Number(el.dataset.q),type=el.dataset.answerType;if(type==="mc")state.answers[q]=el.dataset.val;else if(type==="tf"){state.answers[q]=state.answers[q]||{};state.answers[q][el.dataset.sub]=el.dataset.val;}putState(state);renderAnswerSheet();});});
+ $("source-answer-list").querySelectorAll('input[data-answer-type="short"]').forEach(function(el){el.addEventListener("input",function(){var state=getState();state.answers[Number(el.dataset.q)]=el.value;putState(state);updateProgress();});});
+ $("source-answer-list").querySelectorAll("[data-jump]").forEach(function(el){el.addEventListener("click",function(){sourceFindQuestion(Number(el.dataset.jump));});});
+ updateProgress();
+ $("source-answer-feedback").textContent=st.completed?"Lượt làm đã được kết thúc và lưu trên thiết bị này. Bạn vẫn có thể xem lại hoặc sửa câu trả lời.":"Câu trả lời được tự động lưu trên thiết bị này.";
+}
+function loadScript(url){return new Promise(function(resolve,reject){var script=document.createElement("script");script.src=url;script.onload=resolve;script.onerror=function(){reject(new Error("Không tải được thư viện xem Word."));};document.head.appendChild(script);});}
+async function ensureDocxLibs(){if(window.docx&&window.docx.renderAsync)return;if(!window.JSZip)await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");if(!window.docx||!window.docx.renderAsync)await loadScript("https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/dist/docx-preview.min.js");if(!window.docx||!window.docx.renderAsync)throw new Error("Thư viện xem Word chưa sẵn sàng.");}
+function setDocMessage(html){$("source-doc-message").innerHTML=html;}
+async function renderDocx(blob,name){
+ var token=++renderToken;
+ $("source-doc-preview").innerHTML="";
+ $("source-file-status").textContent=name||"Đã lưu tài liệu trên thiết bị";
+ $("source-doc-hint").textContent=name||"Tài liệu đã lưu trên thiết bị này.";
+ setDocMessage("Đang mở tài liệu Word ngay trên trình duyệt…");
+ try{
+  await ensureDocxLibs();
+  if(token!==renderToken)return;
+  await window.docx.renderAsync(blob,$("source-doc-preview"),$("source-doc-preview"),{
+   className:"tn-docx",inWrapper:true,breakPages:true,ignoreLastRenderedPageBreak:false,
+   ignoreWidth:true,ignoreHeight:true,renderHeaders:true,renderFooters:true,
+   renderFootnotes:true,renderEndnotes:true,renderAltChunks:false,useBase64URL:true
+  });
+  if(token!==renderToken)return;
+  setDocMessage("Đã mở tài liệu Word. Bấm “Xem câu trong tài liệu” bên phiếu trả lời để nhảy tới câu tương ứng.");
+ }catch(err){
+  setDocMessage("Không mở được file DOCX: "+escapeHtml(err.message||err)+". Hãy thử mở lại file Word và chọn lại.");
+ }
+}
+async function loadStoredDocx(){
+ try{var saved=await dbGet(DOC_KEY);if(saved&&saved.blob){docxBlob=saved.blob;await renderDocx(saved.blob,saved.name);}}
+ catch(e){setDocMessage("Trình duyệt không cho đọc bộ nhớ tài liệu đã lưu. Hãy chọn lại file Word.");}
+}
+function getQuestionId(questionNo){
+ var cfg=CONFIG[activeExamId];return cfg.ids[questionNo-1]||"";
+}
+function findTextNode(root,needle){
+ if(!root)return null;
+ var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node;
+ while((node=walker.nextNode()))if(node.nodeValue&&node.nodeValue.indexOf("["+needle+"]")>=0)return node;
+ return null;
+}
+function sourceFindQuestion(questionNo){
+ var id=getQuestionId(questionNo);
+ if(!id){setDocMessage("Không tìm thấy mã câu hỏi tương ứng.");return;}
+ if(!$("source-doc-preview").children.length){setDocMessage("Hãy chọn file Word trước, rồi mới có thể nhảy đến câu hỏi.");return;}
+ var root=$("source-doc-preview"),node=findTextNode(root,id);
+ if(!node){setDocMessage("Không tìm thấy mã câu ["+id+"] trong tài liệu đang mở. Kiểm tra xem bạn đã chọn đúng file Bài 1 chưa.");return;}
+ root.querySelectorAll(".tn-source-highlight").forEach(function(el){el.classList.remove("tn-source-highlight");});
+ var target=node.parentElement;
+ if(target&&target.parentElement&&target.parentElement.tagName==="P")target=target.parentElement;
+ if(target){target.classList.add("tn-source-highlight");target.scrollIntoView({behavior:"smooth",block:"center"});}
+ setDocMessage("Đang xem Câu "+questionNo+" · mã câu ["+id+"].");
+}
+window.sourceFindExamInDoc=function(){
+ var cfg=CONFIG[activeExamId], first=cfg.ids[0],root=$("source-doc-preview"),node=findTextNode(root,first);
+ if(node&&node.parentElement){node.parentElement.scrollIntoView({behavior:"smooth",block:"start"});node.parentElement.classList.add("tn-source-highlight");}
+ else setDocMessage("Hãy chọn đúng file Word Bài 1 để tìm mã câu ["+first+"].");
+};
+window.openSourceQuiz=async function(id){
+ if(!CONFIG[id])return;
+ activeExamId=id;
+ if(timerHandle){clearInterval(timerHandle);timerHandle=null;}
+ var state=getState();
+ timerElapsed=Number(state.elapsed)||0;timerStartedAt=0;
+ $("source-quiz-timer").textContent=formatTime(timerElapsed);
+ $("source-timer-toggle").textContent="Bắt đầu";
+ document.querySelectorAll(".view").forEach(function(view){view.classList.toggle("active",view.id==="view-sourceQuiz");});
+ document.querySelectorAll(".navbtn[data-view]").forEach(function(btn){btn.classList.remove("active");});
+ try{if(typeof currentView!=="undefined")currentView="sourceQuiz";}catch(e){}
+ renderAnswerSheet();
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(!docxBlob)await loadStoredDocx();
+ if(!docxBlob)setDocMessage("Chưa có file Word được lưu trên trình duyệt này. Bấm “Chọn file Word (.docx)” để mở tài liệu Bài 1 của bạn.");
+};
+function formatTime(seconds){var m=Math.floor(seconds/60),s=seconds%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
+function saveTimer(){var state=getState();state.elapsed=timerElapsed;if(timerStartedAt)state.elapsed+=Math.floor((Date.now()-timerStartedAt)/1000);putState(state);}
+function updateTimerText(){var value=timerElapsed+(timerStartedAt?Math.floor((Date.now()-timerStartedAt)/1000):0);$("source-quiz-timer").textContent=formatTime(value);var state=getState();state.elapsed=value;putState(state);}
+$("source-timer-toggle").addEventListener("click",function(){
+ if(timerStartedAt){timerElapsed+=Math.floor((Date.now()-timerStartedAt)/1000);timerStartedAt=0;clearInterval(timerHandle);timerHandle=null;$("source-timer-toggle").textContent="Tiếp tục";saveTimer();}
+ else{timerStartedAt=Date.now();$("source-timer-toggle").textContent="Tạm dừng";timerHandle=setInterval(updateTimerText,1000);}
+});
+window.sourceSaveAnswers=function(){saveTimer();$("source-answer-feedback").textContent="Đã lưu câu trả lời và thời gian làm trên thiết bị này.";};
+window.sourceFinishAttempt=function(){
+ if(!confirm("Kết thúc lượt làm và lưu các câu trả lời hiện tại?"))return;
+ if(timerStartedAt){timerElapsed+=Math.floor((Date.now()-timerStartedAt)/1000);timerStartedAt=0;}
+ if(timerHandle){clearInterval(timerHandle);timerHandle=null;}
+ var state=getState();state.elapsed=timerElapsed;state.completed=true;state.completedAt=Date.now();putState(state);
+ $("source-timer-toggle").textContent="Đã kết thúc";
+ $("source-answer-feedback").textContent="Đã kết thúc lượt làm. Đã lưu "+answerCount(CONFIG[activeExamId],state.answers)+" mục trả lời. Tài liệu chưa có đáp án chuẩn nên chưa tính điểm.";
+ $("source-quiz-timer").textContent=formatTime(timerElapsed);
+};
+window.sourceClearAnswers=function(){
+ if(!confirm("Xóa toàn bộ câu trả lời đã lưu cho bộ đề này?"))return;
+ localStorage.removeItem(answerKey(activeExamId));timerElapsed=0;timerStartedAt=0;
+ if(timerHandle){clearInterval(timerHandle);timerHandle=null;}
+ $("source-quiz-timer").textContent="00:00";$("source-timer-toggle").textContent="Bắt đầu";
+ renderAnswerSheet();
+};
+$("source-docx-input").addEventListener("change",async function(e){
+ var file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!/\.docx$/i.test(file.name)){setDocMessage("Vui lòng chọn file Word có đuôi .docx.");return;}
+ if(file.size>50*1024*1024){setDocMessage("File lớn hơn 50 MB. Hãy lưu một bản nhẹ hơn rồi thử lại.");return;}
+ try{
+  docxBlob=file;
+  await dbPut(DOC_KEY,{blob:file,name:file.name,lastModified:file.lastModified});
+  await renderDocx(file,file.name);
+ }catch(err){setDocMessage("Không lưu được file trong bộ nhớ trình duyệt. Hãy thử lại hoặc kiểm tra dung lượng lưu trữ.");}
+ e.target.value="";
+});
+window.addEventListener("pagehide",function(){saveTimer();});
+})();
+</script>
 </body></html>
