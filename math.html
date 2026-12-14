@@ -2243,12 +2243,50 @@ html[data-theme="dark"] .table .score {
 html[data-theme="dark"] .table tbody tr:hover td {
   background-color: #1b2b41 !important;
 }
+
+<style id="tn-dark-history-white-row-fix">
+/* Dark theme: remove white surfaces from history and statistics tables. */
+html[data-theme="dark"] #historyContent .tablewrap,
+html[data-theme="dark"] #historyContent table.table,
+html[data-theme="dark"] #historyContent table.table tbody,
+html[data-theme="dark"] #historyContent table.table tbody tr,
+html[data-theme="dark"] #historyContent table.table tbody td,
+html[data-theme="dark"] #statisticsContent .tablewrap,
+html[data-theme="dark"] #statisticsContent table.table,
+html[data-theme="dark"] #statisticsContent table.table tbody,
+html[data-theme="dark"] #statisticsContent table.table tbody tr,
+html[data-theme="dark"] #statisticsContent table.table tbody td {
+  background: #111e30 !important;
+  background-color: #111e30 !important;
+  color: #e4edf8 !important;
+}
+html[data-theme="dark"] #historyContent table.table thead th,
+html[data-theme="dark"] #statisticsContent table.table thead th {
+  background: #1c2c42 !important;
+  background-color: #1c2c42 !important;
+  color: #cbd9e9 !important;
+  border-color: #34485f !important;
+}
+html[data-theme="dark"] #historyContent table.table tbody td b,
+html[data-theme="dark"] #statisticsContent table.table tbody td b {
+  color: #f4f7fc !important;
+}
+html[data-theme="dark"] #historyContent table.table tbody td.score,
+html[data-theme="dark"] #statisticsContent table.table tbody td.score {
+  color: #77e2d3 !important;
+}
+html[data-theme="dark"] #historyContent table.table tbody tr:hover td,
+html[data-theme="dark"] #statisticsContent table.table tbody tr:hover td {
+  background: #1b2b41 !important;
+  background-color: #1b2b41 !important;
+}
+</style>
 </style>
 </head>
 <body>
 <header class="topbar">
  <div class="brand"><img class="logo logo-image" src="./assets/thinnhanh-logo.svg?v=3" alt=""><div>ThiNhanh<small>HỌC TỐT · THI TỐT</small></div></div>
- <div class="topright"><button class="tn-theme-toggle" type="button" data-theme-toggle aria-label="Chuyển sang chế độ tối" aria-pressed="false" title="Chuyển sang chế độ tối"><span class="tn-theme-icon" aria-hidden="true">🌙</span><span class="tn-theme-label">Chế độ tối</span></button><a class="btn outline menu-link" href="./index.html">← Chọn môn</a><span class="pill">30 ĐỀ · 50 PHÚT/ĐỀ · THANG 10</span><div class="avatar">TN</div></div>
+ <div class="topright"><button class="tn-theme-toggle" type="button" data-theme-toggle aria-label="Chuyển sang chế độ tối" aria-pressed="false" title="Chuyển sang chế độ tối"><span class="tn-theme-icon" aria-hidden="true">🌙</span><span class="tn-theme-label">Chế độ tối</span></button><a class="btn outline menu-link" href="./index.html">← Chọn môn</a><span class="pill">10 ĐỀ · 50 PHÚT/ĐỀ · THANG 10</span><div class="avatar">TN</div></div>
 </header>
 <div class="layout">
 <aside class="sidebar">
