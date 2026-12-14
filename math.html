@@ -2624,15 +2624,18 @@ function renderSourceLesson(){
  $('source-lesson-desc').textContent=lesson.id==='b1'
   ?'Mở file Word gốc, xem nguyên câu hỏi và nhập câu trả lời trực tiếp trên ThiNhanh.'
   :'Danh mục bộ đề theo mã in trong sách. Không chỉnh sửa nội dung nguồn.';
- $('source-exam-cards').innerHTML=lesson.exams.map(exam=>{
+ const wrap=$('source-exam-cards');
+ wrap.innerHTML=lesson.exams.map(exam=>{
   const playable=lesson.id==='b1'&&['410002','410003','410004'].includes(exam.id);
   const badge=playable?'Có phiếu trả lời trực tuyến':exam.status==='missing'?'Chưa có phần câu hỏi':exam.status==='partial'?'PDF chỉ có một phần':'Chưa có không gian làm bài';
   const sub=playable?'Hiển thị file Word gốc và trả lời ngay bên cạnh':'Mã đề '+exam.id+' trong tài liệu gốc';
   const action=playable
-   ?'<button class="btn primary small" type="button" onclick="openSourceQuiz(\\''+exam.id+'\\')">Làm trực tiếp trên web →</button>'
-   :'<button class="btn outline small" type="button" onclick="openSourceDetail(\\''+exam.id+'\\')">Thông tin tài liệu →</button>';
+   ?'<button class="btn primary small" type="button" data-open-source="'+exam.id+'">Làm trực tiếp trên web →</button>'
+   :'<button class="btn outline small" type="button" data-source-detail="'+exam.id+'">Thông tin tài liệu →</button>';
   return '<article class="source-card"><span class="source-kicker">SÁCH ID · '+esc(exam.id)+'</span><h3>'+esc(exam.title)+'</h3><p>'+sub+'</p><div class="source-footer"><span class="source-badge">'+badge+'</span>'+action+'</div></article>';
  }).join('');
+ wrap.querySelectorAll('[data-open-source]').forEach(function(button){button.addEventListener('click',function(){window.openSourceQuiz(button.getAttribute('data-open-source'));});});
+ wrap.querySelectorAll('[data-source-detail]').forEach(function(button){button.addEventListener('click',function(){window.openSourceDetail(button.getAttribute('data-source-detail'));});});
 }
 window.startSourceExam=function(id){startExam(id);};
 window.openSourceDetail=function(id){
