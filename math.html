@@ -2430,7 +2430,7 @@ function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');
 function levelClass(s){return s==='Dễ'?'easy':s==='Khá'?'mid':s==='Khó'?'hard':'super'}
 function iconFor(e){return e.difficulty==='Dễ'?'🌱':e.difficulty==='Khá'?'📘':e.difficulty==='Khó'?'🔥':'🧠'}
 
-const CHAPTER_GROUPS = [{"id":"chapter2","kicker":"CHƯƠNG 2","title":"Vectơ và hệ tọa độ trong không gian","desc":"10 đề tổng hợp về vectơ, tọa độ Oxyz và hình học không gian; đủ 4 mức độ.","ids":["c2-01","c2-02","c2-03","c2-04","c2-05","c2-06","c2-07","c2-08","c2-09","c2-10"]}];
+const CHAPTER_GROUPS = [{"id":"chapter1","kicker":"CHƯƠNG 1","title":"Ứng dụng đạo hàm","desc":"Mục ôn tập ứng dụng đạo hàm và khảo sát hàm số. Chưa có bộ đề trực tuyến được thêm vào.","ids":[]},{"id":"chapter2","kicker":"CHƯƠNG 2","title":"Vectơ và hệ tọa độ trong không gian","desc":"10 đề tổng hợp về vectơ, tọa độ Oxyz và hình học không gian; đủ 4 mức độ.","ids":["c2-01","c2-02","c2-03","c2-04","c2-05","c2-06","c2-07","c2-08","c2-09","c2-10"]}];
 
 function getChapterGroup(examId){return CHAPTER_GROUPS.find(group=>group.ids.includes(examId))||CHAPTER_GROUPS[CHAPTER_GROUPS.length-1]}
 function renderChapterCards(){
@@ -2444,7 +2444,7 @@ function renderChapterCards(){
  if(wrap){
   wrap.innerHTML=CHAPTER_GROUPS.map(g=>{
    const count=BANK.filter(e=>g.ids.includes(e.id)).length;
-   const countLabel=count+' đề hiện có · Chọn để xem';
+   const countLabel=count?count+' đề hiện có · Chọn để xem':'Chưa có đề trực tuyến';
    return '<button type="button" class="chapter-card" data-chapter="'+g.id+'"><span class="chapter-kicker">'+g.kicker+'</span><strong>'+g.title+'</strong><p>'+g.desc+'</p><span class="chapter-count">'+countLabel+'</span></button>';
   }).join('');
   wrap.querySelectorAll('[data-chapter]').forEach(button=>button.addEventListener('click',()=>{
@@ -2477,7 +2477,7 @@ function renderBrowse(){
  $('browseDescription').textContent=group?group.desc:'Chọn cấp độ hoặc tìm theo từ khóa để lọc đề.';
  filterCards();
 }
-function filterCards(){let query=$('searchInput').value.toLowerCase(),level=$('difficultyFilter').value,sort=$('sortFilter').value,chapter=$('chapterFilter')?$('chapterFilter').value:'';if(!chapter){$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1">📚<b>Chọn một chương trước nhé</b>Chọn chương ở trang Chương học để mở đề.</div>';return}let arr=BANK.filter(e=>(!level||e.difficulty===level)&&(!chapter||getChapterGroup(e.id).id===chapter)&&(!query||(e.title+' '+e.desc+' '+e.difficulty).toLowerCase().includes(query)));if(sort==='az')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));else if(sort==='questions')arr.sort((a,b)=>{let rank={'Siêu khó':4,'Khó':3,'Khá':2,'Dễ':1};return rank[b.difficulty]-rank[a.difficulty]});$('all-cards').innerHTML=arr.map(card).join('')||'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>'}
+function filterCards(){let query=$('searchInput').value.toLowerCase(),level=$('difficultyFilter').value,sort=$('sortFilter').value,chapter=$('chapterFilter')?$('chapterFilter').value:'';if(!chapter){$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1">📚<b>Chọn một chương trước nhé</b>Chọn chương ở trang Chương học để mở đề.</div>';return}let arr=BANK.filter(e=>(!level||e.difficulty===level)&&(!chapter||getChapterGroup(e.id).id===chapter)&&(!query||(e.title+' '+e.desc+' '+e.difficulty).toLowerCase().includes(query)));if(sort==='az')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));else if(sort==='questions')arr.sort((a,b)=>{let rank={'Siêu khó':4,'Khó':3,'Khá':2,'Dễ':1};return rank[b.difficulty]-rank[a.difficulty]});$('all-cards').innerHTML=arr.map(card).join('')||(CHAPTER_GROUPS.find(g=>g.id===chapter)?.ids.length===0?'<div class="empty" style="grid-column:1/-1">📘<b>Chương 1 đã được tạo mục</b>Hiện chưa có bộ đề trực tuyến trong chương này.</div>':'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>')}
 ['searchInput'].forEach(id=>$(id).addEventListener('input',filterCards));['difficultyFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',filterCards));$('chapterFilter').addEventListener('change',renderBrowse);
 function cleanMathText(s){return String(s??'').replace(/x\s*[−-]\s*\(\s*[−-]\s*(\d+)\s*\)/g,(_,n)=>'x+'+n).replace(/x\s*[−-]\s*\(\s*0\s*\)/g,'x').replace(/\+\s*-/g,'−').replace(/·/g,' × ').replace(/\s*×\s*/g,' × ')}
 function cleanSymbolText(value){return cleanMathText(value)}
