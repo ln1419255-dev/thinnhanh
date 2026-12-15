@@ -2504,15 +2504,56 @@ function cleanSymbolText(value){
   in:'∈',notin:'∉',to:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',
   sin:'sin',cos:'cos',tan:'tan',cot:'cot',ln:'ln',log:'log',
   alpha:'α',beta:'β',gamma:'γ',theta:'θ',mu:'μ',sigma:'σ',
-  vert:'|',lvert:'|',rvert:'|',mid:'|',quad:' ',qquad:' ',
-  thinspace:' '
+  vert:'|',lvert:'|',rvert:'|',mid:'|',quad:' ',qquad:' ',thinspace:' '
  };
  const sets={Z:'ℤ',R:'ℝ',Q:'ℚ',N:'ℕ',C:'ℂ'};
  function normalize(source){
   let out='';
   for(let i=0;i<source.length;){
    const ch=source[i];
-   if(ch==='
+   if(ch==='$'){i++;continue;}
+   if(source.charCodeAt(i)===92){
+    if(i+1<source.length&&['{','}','_','^','|','%'].includes(source[i+1])){
+     out+=source[i+1];i+=2;continue;
+    }
+    let j=i+1;
+    while(j<source.length&&/[A-Za-z]/.test(source[j]))j++;
+    if(j===i+1){i++;continue;}
+    const command=source.slice(i+1,j);
+    if(command==='frac'||command==='dfrac'||command==='tfrac'){
+     const first=readLatexGroup(source,j);
+     const second=first&&readLatexGroup(source,first.end);
+     if(first&&second){out+='('+normalize(first.value)+')/('+normalize(second.value)+')';i=second.end;continue;}
+    }
+    if(command==='sqrt'){
+     const g=readLatexGroup(source,j);
+     if(g){out+='√('+normalize(g.value)+')';i=g.end;continue;}
+    }
+    if(command==='mathbb'||command==='text'||command==='mathrm'||command==='operatorname'){
+     const g=readLatexGroup(source,j);
+     if(g){
+      const v=normalize(g.value).trim();
+      out+=command==='mathbb'?(sets[v]||v):v;i=g.end;continue;
+     }
+    }
+    if(command==='left'||command==='right'||command==='displaystyle'||command==='textstyle'||command==='limits'){
+     i=j;continue;
+    }
+    if(Object.prototype.hasOwnProperty.call(symbols,command)){out+=symbols[command];i=j;continue;}
+    out+=command;i=j;continue;
+   }
+   if((ch==='^'||ch==='_')&&source[i+1]==='{'){
+    const g=readLatexGroup(source,i+1);
+    if(g){out+=ch+'('+normalize(g.value)+')';i=g.end;continue;}
+   }
+   if(ch==='{'){out+='(';i++;continue;}
+   if(ch==='}'){out+=')';i++;continue;}
+   out+=ch;i++;
+  }
+  return out;
+ }
+ return cleanMathText(normalize(String(value??'')));
+}
 function mathGroupStart(text,closeIndex){
   const close=text[closeIndex], pair={')':'(',']':'[','}':'{'}, open=pair[close];
   if(!open)return -1;
