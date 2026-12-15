@@ -2455,7 +2455,7 @@ function renderChapterCards(){
    const select=$('chapterFilter');
    if(select)select.value=selected;
    $('searchInput').value='';
-   $('difficultyFilter').value='';
+   const levelFilter=$('difficultyFilter');if(levelFilter)levelFilter.value='';
    $('sortFilter').value='level';
    go('browse');
   }));
@@ -2877,6 +2877,7 @@ async function loadChapter1ExamData(){
   if(!BANK.some(item=>item.id===exam.id))BANK.push(exam);
   const group=CHAPTER_GROUPS.find(item=>item.id==='chapter1');
   if(group&&!group.ids.includes(exam.id))group.ids.push(exam.id);
+  const countPill=document.querySelector('.topbar .pill');if(countPill)countPill.textContent=`${BANK.length} ĐỀ · 50 PHÚT/ĐỀ · THANG 10`;
  }catch(error){console.error('Không tải được đề Chương 1:',error);}
 }
 loadChapter1ExamData().finally(()=>{renderHome();renderBrowse();});
