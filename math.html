@@ -2482,7 +2482,7 @@ function renderBrowse(){
  filterCards();
 }
 function filterCards(){let query=$('searchInput').value.toLowerCase(),level=$('difficultyFilter')?.value||'',sort=$('sortFilter').value,chapter=$('chapterFilter')?$('chapterFilter').value:'';if(!chapter){$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1">📚<b>Chọn một chương trước nhé</b>Chọn chương ở trang Chương học để mở đề.</div>';return}let arr=BANK.filter(e=>(!level||e.difficulty===level)&&(!chapter||getChapterGroup(e.id).id===chapter)&&(!query||(e.title+' '+e.desc+' '+e.difficulty).toLowerCase().includes(query)));if(sort==='az')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));else if(sort==='questions')arr.sort((a,b)=>{let rank={'Siêu khó':4,'Khó':3,'Khá':2,'Dễ':1};return rank[b.difficulty]-rank[a.difficulty]});$('all-cards').innerHTML=arr.map(card).join('')||(CHAPTER_GROUPS.find(g=>g.id===chapter)?.ids.length===0?'<div class="empty" style="grid-column:1/-1">📘<b>Chương 1 đã được tạo mục</b>Hiện chưa có bộ đề trực tuyến trong chương này.</div>':'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>')}
-['searchInput'].forEach(id=>$(id).addEventListener('input',filterCards));['difficultyFilter','sortFilter'].forEach(id=>$(id).addEventListener('change',filterCards));$('chapterFilter').addEventListener('change',renderBrowse);
+['searchInput','chapterFilter','sortFilter','difficultyFilter'].forEach(id=>{const el=$(id);if(el)el.addEventListener(id==='searchInput'?'input':'change',id==='chapterFilter'?renderBrowse:filterCards);});
 function cleanMathText(s){return String(s??'').replace(/x\s*[−-]\s*\(\s*[−-]\s*(\d+)\s*\)/g,(_,n)=>'x+'+n).replace(/x\s*[−-]\s*\(\s*0\s*\)/g,'x').replace(/\+\s*-/g,'−').replace(/·/g,' × ').replace(/\s*×\s*/g,' × ')}
 function cleanSymbolText(value){return cleanMathText(value)}
 function mathGroupStart(text,closeIndex){
@@ -2799,7 +2799,7 @@ function scoreExam(e,ans){let mcPoints=0,tfPoints=0,shortPoints=0,detail=[];
 }
 function missingCount(){let missing=0;activeExam.questions.forEach((q,i)=>{const a=answers[i];if(q.type==='tf'){q.statements.forEach((_,j)=>{if(!Array.isArray(a)||!(a[j]===true||a[j]===false))missing++})}else if(q.type==='short'){if(a===null||String(a).trim()==='')missing++}else if(a===null)missing++});return missing}
 $('submitExam').onclick=()=>requestFinishExam(false);
-function finishExam(auto){if(!activeExam)return;clearInterval(timerTick);const e=activeExam,result=scoreExam(e,answers);const item={id:'hist-'+Date.now(),candidateName:currentCandidateName,subject:SUBJECT_NAME,examId:e.id,title:e.title,difficulty:e.difficulty,date:Date.now(),auto,answers:JSON.parse(JSON.stringify(answers)),totalScore:result.totalScore,mcPoints:result.mcPoints,tfPoints:result.tfPoints,shortPoints:result.shortPoints,detail:result.detail,questions:e.questions,uncertainQuestions:Array.from(uncertainQuestions).sort((a,b)=>a-b),meme:chooseScoreMeme(result.totalScore)};historyItems.unshift(item);saveHistory();sendScoreToSheets(item);activeExam=null;renderResult(item);currentView='result';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-result'));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
+function finishExam(auto){if(!activeExam)return;clearInterval(timerTick);const e=activeExam,result=scoreExam(e,answers);const item={id:'hist-'+Date.now(),candidateName:currentCandidateName,subject:SUBJECT_NAME,examId:e.id,title:e.title,difficulty:e.difficulty,date:Date.now(),auto,answers:JSON.parse(JSON.stringify(answers)),totalScore:result.totalScore,mcPoints:result.mcPoints,tfPoints:result.tfPoints,shortPoints:result.shortPoints,detail:result.detail,questions:e.questions,uncertainQuestions:Array.from(uncertainQuestions).sort((a,b)=>a-b),meme:chooseScoreMeme(result.totalScore)};historyItems.unshift(item);saveHistory();sendScoreToSheets(item);activeExam=null;window.__tnCurrentResultId=item.id;renderResult(item);currentView='result';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-result'));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.remove('active'));window.scrollTo(0,0)}
 function displayAnswer(q,a){if(q.type==='mc')return a===null||a===undefined?'Chưa trả lời':String.fromCharCode(65+a)+'. '+q.options[a];if(q.type==='short')return a===null||String(a).trim()===''?'Chưa trả lời':String(a);return Array.isArray(a)?a.map((v,i)=>`${'abcd'[i]}) ${v===null?'Chưa chọn':v?'Đúng':'Sai'}`).join(' · '):'Chưa trả lời'}
 const SCORE_MEME_POOLS = {"high":[{"image":"https://www.vjol.info/wp-content/uploads/2025/12/meme-10-diem.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/meme-10d.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/meme-muoi-diem.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/anh-10-diem-meme.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/10-diem-meme-gif.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/10-diem-meme-ba-gia.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/10-diem-khong-co-nhung-meme.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/10-diem-thanh-lich-0-diem-tinh-tao.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/10-diem-binh-tinh-trong-long-bao-to.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"},{"image":"https://www.vjol.info/wp-content/uploads/2025/12/10-diem-cho-do-tinh-bo-khi-bi-boc.jpg","source":"VJOL","sourceUrl":"https://www.vjol.info/meme-10-diem"}],"good":[{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-1.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-2.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-5.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-6.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-8.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-14.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-15.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-16.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-17.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-18.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"}],"pass":[{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-13.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-20.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-21.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-22.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-23.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-24.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-30.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-31.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-33.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-34.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"}],"low":[{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-9.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-11.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-12.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-25.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-27.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-28.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-29.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-32.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://cdn-media.sforum.vn/storage/app/media/giangnguyen/meme%20ch%C3%BAc%20thi%20t%E1%BB%91t/meme-chuc-thi-tot-35.jpg","source":"Sforum","sourceUrl":"https://cellphones.com.vn/sforum/meme-chuc-thi-tot"},{"image":"https://photo.znews.vn/w660/Uploaded/bpivptvx/2019_07_14/1.jpg","source":"Znews","sourceUrl":"https://znews.vn/biet-diem-thi-xong-lam-gi-duoi-goc-nhin-hai-huoc-cua-dan-mang-post966784.html"}]};
 const SCORE_MEME_QUOTES = {"high":["Điểm này mà khiêm tốn thì hơi phí 😎","Không phải ăn may, là có học bài nha 📚","Phòng thi hôm nay là sân khấu của tui ✨","Đề khó? Chắc khó với người khác thôi 😌","Điểm cao đâu tự nhiên mà có!","Flex nhẹ một cái rồi về 😏","Bản lĩnh được đổi bằng từng trang vở 🏆","Thành quả của những đêm ôn bài đây rồi!","Không cần nói nhiều, bảng điểm lên tiếng.","9+ là câu trả lời cho mọi nghi ngờ 🔥"],"good":["Ổn áp, còn một chút nữa là bùng nổ 🔥","Không hoàn hảo nhưng rất có triển vọng!","Điểm này tự thưởng trà sữa được rồi 🧋","Biết bài, có chiến thuật, có tương lai!","Qua đề bằng thực lực, không bằng niềm tin 😎","Lần sau nhích thêm chút nữa là đẹp!","Điểm số nói rằng: đang đi đúng hướng 📈","Chưa phải đỉnh, nhưng đáng tự hào!","Không cần max điểm, miễn là tiến bộ.","Vững vàng nha, còn cửa bứt phá!"],"pass":["Đi qua cơn bão rồi, nghỉ lấy sức 😮‍💨","Qua môn thôi cũng là một chiến thắng!","Điểm danh dự đang mỉm cười với bạn 😅","Không cao nhưng còn nguyên cơ hội comeback.","Chúc mừng, bạn đã vượt qua cửa ải!","Một bước nhỏ, một lần học thêm!","Lần sau mình tiến lên nấc nữa nhé 💪","Hồi hộp chút thôi, vẫn hạ cánh an toàn!","Thở đi, điểm đã ra rồi 😭➡️😮‍💨","Đạt mục tiêu tối thiểu, giờ hướng tới cao hơn!"],"low":["Điểm số hôm nay không định nghĩa bạn 💙","Buồn chút thôi, rồi mình gỡ lại 💪","Đề này thắng một ván, không thắng cả mùa.","Một lần sai là dữ liệu để tiến bộ 📈","Đóng tab buồn, mở sách ôn nào!","Không sao, comeback mới là phần hay 😤","Điểm dưới 5, ý chí không được dưới 5!","Học từ câu sai, chiến đề kế tiếp!","Thua keo này, mình ôn keo khác!","Hôm nay là điểm bắt đầu, không phải kết thúc."]};
@@ -2886,7 +2886,8 @@ async function loadChapter1ExamData(){
   const countPill=document.querySelector('.topbar .pill');if(countPill)countPill.textContent=`${BANK.length} ĐỀ · 50 PHÚT/ĐỀ · THANG 10`;
  }catch(error){console.error('Không tải được đề Chương 1:',error);}
 }
-loadChapter1ExamData().finally(()=>{renderHome();renderBrowse();});
+window.__tnMathDataReady=false;
+loadChapter1ExamData().finally(()=>{try{renderHome();renderBrowse();}finally{window.__tnMathDataReady=true;}});
 
 /* ThiNhanh: tự lưu bài đang làm để khôi phục sau khi tải lại trang. */
 (function(){
@@ -2909,8 +2910,11 @@ loadChapter1ExamData().finally(()=>{renderHome();renderBrowse();});
  try{
   const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
   if(d&&d.examId&&Array.isArray(d.answers)){
-   const e=BANK.find(x=>x.id===d.examId);
-   if(e&&Date.now()-(d.savedAt||0)<86400000){
+   const e=BANK.find(x=>x.id===d.examId)||d.exam;
+   if(e&&Array.isArray(e.questions)&&Date.now()-(d.savedAt||0)<86400000){
+    if(!BANK.some(x=>x.id===e.id))BANK.push(e);
+    const savedGroup=CHAPTER_GROUPS.find(g=>g.ids.includes(e.id));
+    if(savedGroup&&!savedGroup.ids.includes(e.id))savedGroup.ids.push(e.id);
     activeExam=e;answers=d.answers;while(answers.length<e.questions.length)answers.push(emptyAnswer(e.questions[answers.length]));answers=answers.slice(0,e.questions.length);
     activeQ=Math.max(0,Math.min(e.questions.length-1,Number(d.activeQ)||0));seconds=Math.max(1,Math.min(e.minutes*60,Number(d.seconds)||1));currentCandidateName=d.candidateName||'';uncertainQuestions=new Set(Array.isArray(d.uncertain)?d.uncertain:[]);currentView='take';
     document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-take'));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.remove('active'));
@@ -3056,52 +3060,95 @@ loadChapter1ExamData().finally(()=>{renderHome();renderBrowse();});
 (function(){
  "use strict";
  var file=(location.pathname.split("/").pop()||"index.html").toLowerCase();
- var KEY="tn_screen_state_v1_"+file;
+ var KEY="tn_screen_state_v2_"+file;
  var isIndex=file==="index.html"||file==="";
- function activeView(){
-  var el=document.querySelector(".view.active");
-  return el?el.id:"";
+ var restoring=false;
+ var saveTimer=0;
+ try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
+ function activeView(){var el=document.querySelector(".view.active");return el?el.id:"";}
+ function readControls(state){
+  ["searchInput","chapterFilter","sortFilter","difficultyFilter"].forEach(function(id){
+   var el=document.getElementById(id);if(el)state.controls[id]=el.value;
+  });
  }
  function store(){
+  if(restoring)return;
   try{
    var view=activeView();
-   var state={viewId:view,scrollY:window.scrollY||window.pageYOffset||0,hash:location.hash||"",savedAt:Date.now()};
+   var state={viewId:view,scrollY:window.scrollY||window.pageYOffset||0,scrollX:window.scrollX||window.pageXOffset||0,hash:location.hash||"",savedAt:Date.now(),controls:{}};
    var nav=document.querySelector(".navbtn.active[data-view]");
    if(nav)state.navView=nav.getAttribute("data-view");
-   if(isIndex){
-    var activeLink=document.querySelector(".tn-side-nav a.active");
-    if(activeLink)state.activeSection=activeLink.getAttribute("href");
-   }
+   readControls(state);
+   if(view==="view-result")state.resultId=window.__tnCurrentResultId||(historyItems&&historyItems[0]&&historyItems[0].id)||"";
+   if(isIndex){var activeLink=document.querySelector(".tn-side-nav a.active");if(activeLink)state.activeSection=activeLink.getAttribute("href");}
    localStorage.setItem(KEY,JSON.stringify(state));
   }catch(e){}
+ }
+ function renderSavedView(st){
+  if(!st.viewId||st.viewId==="view-take")return;
+  var target=document.getElementById(st.viewId);
+  if(!target||!target.classList.contains("view"))return;
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v===target);});
+  var name=st.viewId.replace(/^view-/,"");
+  if(typeof currentView!=="undefined")currentView=name;
+  document.querySelectorAll(".navbtn[data-view]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===(st.navView||name));});
+  if(name==="home"&&typeof renderHome==="function")renderHome();
+  else if(name==="chapters"&&typeof renderChapterCards==="function")renderChapterCards();
+  else if(name==="browse"&&typeof renderBrowse==="function")renderBrowse();
+  else if(name==="history"&&typeof renderHistory==="function")renderHistory();
+  else if(name==="statistics"&&typeof renderStatistics==="function")renderStatistics();
+  else if(name==="result"){
+   var item=(typeof historyItems!=="undefined"&&historyItems||[]).find(function(h){return h.id===st.resultId;});
+   if(!item&&typeof historyItems!=="undefined")item=historyItems[0];
+   if(item&&typeof renderResult==="function"){window.__tnCurrentResultId=item.id;renderResult(item);}
+  }
+ }
+ function applyControls(st){
+  var values=st.controls||{};
+  Object.keys(values).forEach(function(id){var el=document.getElementById(id);if(el&&values[id]!==undefined)el.value=values[id];});
+  if(st.viewId==="view-browse"&&typeof renderBrowse==="function")renderBrowse();
+  else if(st.viewId==="view-history"&&typeof renderHistory==="function")renderHistory();
+  else if(st.viewId==="view-statistics"&&typeof renderStatistics==="function")renderStatistics();
  }
  function restore(){
   try{
    var raw=localStorage.getItem(KEY),st=raw?JSON.parse(raw):null;
-   if(!st)return;
-   if(!isIndex&&st.viewId&&st.viewId!=="view-take"&&st.viewId!=="view-result"){
-    var target=document.getElementById(st.viewId);
-    if(target&&target.classList.contains("view")){
-     document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v===target);});
-     if(typeof currentView!=="undefined")currentView=st.viewId.replace(/^view-/,"");
-     document.querySelectorAll(".navbtn[data-view]").forEach(function(b){
-      b.classList.toggle("active",b.getAttribute("data-view")===st.navView||b.getAttribute("data-view")===st.viewId.replace(/^view-/,""));
-     });
-    }
+   if(!st||st.viewId==="view-take")return;
+   var tries=0;
+   function attempt(){
+    if(restoring)return;
+    var select=document.getElementById("chapterFilter");
+    var dataPending=window.__tnMathDataReady===false;
+    var optionsPending=select&&select.options.length<=1;
+    if((dataPending||optionsPending)&&tries<80){tries++;setTimeout(attempt,100);return;}
+    restoring=true;
+    try{
+     renderSavedView(st);applyControls(st);
+     var x=Math.max(0,Number(st.scrollX)||0),y=Math.max(0,Number(st.scrollY)||0),passes=0;
+     function putBack(){
+      window.scrollTo(x,y);passes++;
+      if(passes<6)setTimeout(putBack,140);
+      else setTimeout(function(){restoring=false;store();},250);
+     }
+     requestAnimationFrame(putBack);
+    }catch(e){restoring=false;}
    }
-   var y=Math.max(0,Number(st.scrollY)||0);
-   requestAnimationFrame(function(){window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y);},180);});
+   attempt();
   }catch(e){}
  }
- document.addEventListener("click",function(){setTimeout(store,100);},true);
- document.addEventListener("input",function(){setTimeout(store,80);},true);
- document.addEventListener("change",function(){setTimeout(store,80);},true);
- window.addEventListener("scroll",function(){if(window.__tnScreenSaveTimer)return;window.__tnScreenSaveTimer=setTimeout(function(){window.__tnScreenSaveTimer=0;store();},180);},{passive:true});
- window.addEventListener("hashchange",function(){setTimeout(store,100);});
+ function scheduleStore(delay){if(restoring)return;clearTimeout(saveTimer);saveTimer=setTimeout(store,delay||100);}
+ document.addEventListener("click",function(){scheduleStore(120);},true);
+ document.addEventListener("input",function(){scheduleStore(100);},true);
+ document.addEventListener("change",function(){scheduleStore(100);},true);
+ window.addEventListener("scroll",function(){
+  if(restoring||window.__tnScreenSaveTimer)return;
+  window.__tnScreenSaveTimer=setTimeout(function(){window.__tnScreenSaveTimer=0;store();},180);
+ },{passive:true});
+ window.addEventListener("hashchange",function(){scheduleStore(100);});
  window.addEventListener("pagehide",store);
  window.addEventListener("beforeunload",store);
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")store();});
  restore();
- setTimeout(store,700);
 })();
 </script>
 
