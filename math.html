@@ -2311,13 +2311,28 @@ html[data-theme="dark"] #statisticsContent table.table tbody tr:hover td {
  
 
  <div class="stats"><div class="stat"><div class="stat-icon">▤</div><div><strong id="stat-exams">10</strong><span>Bộ đề trong thư viện</span></div></div><div class="stat"><div class="stat-icon">✓</div><div><strong id="stat-attempts">0</strong><span>Lượt đã hoàn thành</span></div></div><div class="stat"><div class="stat-icon">↗</div><div><strong id="stat-average">—</strong><span>Điểm trung bình</span></div></div></div>
- <div class="info-box"><b>Ngân hàng đề:</b> Chương 1 có Bài 1 với 3 bộ đề gốc; Chương 2 có 10 đề luyện tập trực tuyến.</div>
+ <div class="info-box"><b>Thư viện bài học:</b> Chương 1 hiện có mục Bài 1. Các bộ đề của Chương 2 vẫn được giữ nguyên.</div>
  <div class="footnote">ThiNhanh · Bản luyện thi cá nhân · Lịch sử được lưu trong trình duyệt hiện tại.</div>
 </section>
 <section class="view" id="view-chapters">
- <div class="pagehead"><div><div class="eyebrow">THƯ VIỆN TOÁN 12</div><h1>Chọn chương học</h1><p>Chọn Chương 1 để mở Bài 1, hoặc Chương 2 để xem 10 đề trực tuyến.</p></div></div>
+ <div class="pagehead"><div><div class="eyebrow">THƯ VIỆN TOÁN 12</div><h1>Chọn chương học</h1><p>Chọn Chương 1 để xem danh mục bài học, hoặc Chương 2 để xem các đề trực tuyến.</p></div></div>
  <div class="chapter-grid" id="chapter-cards"></div>
  <div class="footnote">Chọn một chương để xem các đề được xếp trong chương đó. Bạn có thể quay lại đây để đổi chương bất cứ lúc nào.</div>
+</section>
+<section class="view" id="view-lessons">
+ <div class="pagehead">
+  <div><div class="eyebrow">CHƯƠNG 1 · ỨNG DỤNG ĐẠO HÀM</div><h1>Danh mục bài học</h1><p>Chọn bài cần học trong Chương 1.</p></div>
+  <button class="btn outline" type="button" onclick="go('chapters')">← Chọn chương</button>
+ </div>
+ <div class="chapter-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+  <article class="chapter-card" style="cursor:default">
+   <span class="chapter-kicker">BÀI 1</span>
+   <strong>Ôn tập công thức tính và ý nghĩa của đạo hàm</strong>
+   <p>Mục Bài 1 trong Chương 1 · Ứng dụng đạo hàm.</p>
+   <span class="chapter-count">Đã thêm vào danh mục Chương 1</span>
+  </article>
+ </div>
+ <div class="footnote">Danh mục bài học sẽ được mở rộng khi bổ sung các bài tiếp theo.</div>
 </section>
 <section class="view" id="view-browse">
  <div class="pagehead"><div><div class="eyebrow">THƯ VIỆN BÀI THI</div><h1 id="browseTitle">Đề thi theo chương</h1><p id="browseDescription">Chọn một chương để xem đề thi.</p></div></div>
@@ -2430,7 +2445,7 @@ function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');
 function levelClass(s){return s==='Dễ'?'easy':s==='Khá'?'mid':s==='Khó'?'hard':'super'}
 function iconFor(e){return e.difficulty==='Dễ'?'🌱':e.difficulty==='Khá'?'📘':e.difficulty==='Khó'?'🔥':'🧠'}
 
-const CHAPTER_GROUPS = [{"id":"chapter1","kicker":"CHƯƠNG 1","title":"Ứng dụng đạo hàm","desc":"Đã bổ sung Bài 1 · Ôn tập công thức tính và ý nghĩa của đạo hàm, gồm 3 bộ đề gốc làm trực tiếp trên web.","ids":[]},{"id":"chapter2","kicker":"CHƯƠNG 2","title":"Vectơ và hệ tọa độ trong không gian","desc":"10 đề tổng hợp về vectơ, tọa độ Oxyz và hình học không gian; đủ 4 mức độ.","ids":["c2-01","c2-02","c2-03","c2-04","c2-05","c2-06","c2-07","c2-08","c2-09","c2-10"]}];
+const CHAPTER_GROUPS = [{"id":"chapter1","kicker":"CHƯƠNG 1","title":"Ứng dụng đạo hàm","desc":"Có mục Bài 1 · Ôn tập công thức tính và ý nghĩa của đạo hàm.","ids":[]},{"id":"chapter2","kicker":"CHƯƠNG 2","title":"Vectơ và hệ tọa độ trong không gian","desc":"10 đề tổng hợp về vectơ, tọa độ Oxyz và hình học không gian; đủ 4 mức độ.","ids":["c2-01","c2-02","c2-03","c2-04","c2-05","c2-06","c2-07","c2-08","c2-09","c2-10"]}];
 
 function getChapterGroup(examId){return CHAPTER_GROUPS.find(group=>group.ids.includes(examId))||CHAPTER_GROUPS[CHAPTER_GROUPS.length-1]}
 function renderChapterCards(){
@@ -2444,12 +2459,12 @@ function renderChapterCards(){
  if(wrap){
   wrap.innerHTML=CHAPTER_GROUPS.map(g=>{
    const count=BANK.filter(e=>g.ids.includes(e.id)).length;
-   const countLabel=g.id==='chapter1'?'1 bài học · 3 bộ đề gốc · Chọn để xem':count?count+' đề hiện có · Chọn để xem':'Chưa có đề trực tuyến';
+   const countLabel=g.id==='chapter1'?'1 bài học · Chọn để xem':count?count+' đề hiện có · Chọn để xem':'Chưa có đề trực tuyến';
    return '<button type="button" class="chapter-card" data-chapter="'+g.id+'"><span class="chapter-kicker">'+g.kicker+'</span><strong>'+g.title+'</strong><p>'+g.desc+'</p><span class="chapter-count">'+countLabel+'</span></button>';
   }).join('');
   wrap.querySelectorAll('[data-chapter]').forEach(button=>button.addEventListener('click',()=>{
    const selected=button.getAttribute('data-chapter');
-   if(selected==='chapter1'){window.location.href='./math-bai1.html';return;}
+   if(selected==='chapter1'){go('lessons');return;}
    const select=$('chapterFilter');
    if(select)select.value=selected;
    $('searchInput').value='';
@@ -2460,7 +2475,7 @@ function renderChapterCards(){
  }
 }
 function card(e){return `<article class="examcard"><div class="cardtop"><div class="subject-icon">${iconFor(e)}</div><span class="tag">50 PHÚT</span></div><div class="level ${levelClass(e.difficulty)}">● ${esc(e.difficulty.toUpperCase())}</div><h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p><div class="cardmeta"><span>▤ 18 trắc nghiệm</span><span>◉ 4 đúng/sai</span><span>⌨ 6 ngắn</span></div><div class="cardbottom"><span class="author">Thang điểm 10</span><button class="btn primary small" onclick="startExam('${e.id}')">Làm bài →</button></div></article>`}
-function go(view){if(currentView==='take'&&view!=='take'&&activeExam&&!confirm('Bạn đang làm bài. Thoát sẽ hủy bài hiện tại. Tiếp tục?'))return;clearInterval(timerTick);currentView=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='home')renderHome();if(view==='chapters')renderChapterCards();if(view==='browse')renderBrowse();if(view==='history')renderHistory();if(view==='statistics')renderStatistics();window.scrollTo({top:0,behavior:'smooth'})}
+function go(view){if(currentView==='take'&&view!=='take'&&activeExam&&!confirm('Bạn đang làm bài. Thoát sẽ hủy bài hiện tại. Tiếp tục?'))return;clearInterval(timerTick);currentView=view;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));document.querySelectorAll('.navbtn[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='home')renderHome();if(view==='chapters')renderChapterCards();if(view==='lessons'){}if(view==='browse')renderBrowse();if(view==='history')renderHistory();if(view==='statistics')renderStatistics();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
 function renderHome(){ $('stat-exams').textContent=BANK.length;$('stat-attempts').textContent=historyItems.length;$('stat-average').textContent=historyItems.length?(historyItems.reduce((s,h)=>s+h.totalScore,0)/historyItems.length).toFixed(1)+'/10':'—';renderChapterCards()}
