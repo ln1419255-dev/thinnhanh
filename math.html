@@ -2430,7 +2430,7 @@ function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');
 function levelClass(s){return s==='Dễ'?'easy':s==='Khá'?'mid':s==='Khó'?'hard':'super'}
 function iconFor(e){return e.difficulty==='Dễ'?'🌱':e.difficulty==='Khá'?'📘':e.difficulty==='Khó'?'🔥':'🧠'}
 
-const CHAPTER_GROUPS = [{"id":"chapter1","kicker":"CHƯƠNG 1","title":"Ứng dụng đạo hàm","desc":"Mục ôn tập ứng dụng đạo hàm và khảo sát hàm số. Chưa có bộ đề trực tuyến được thêm vào.","ids":[]},{"id":"chapter2","kicker":"CHƯƠNG 2","title":"Vectơ và hệ tọa độ trong không gian","desc":"10 đề tổng hợp về vectơ, tọa độ Oxyz và hình học không gian; đủ 4 mức độ.","ids":["c2-01","c2-02","c2-03","c2-04","c2-05","c2-06","c2-07","c2-08","c2-09","c2-10"]}];
+const CHAPTER_GROUPS = [{"id":"chapter1","kicker":"CHƯƠNG 1","title":"Ứng dụng đạo hàm","desc":"Đã bổ sung Bài 1 · Ôn tập công thức tính và ý nghĩa của đạo hàm, gồm 3 bộ đề gốc làm trực tiếp trên web.","ids":[]},{"id":"chapter2","kicker":"CHƯƠNG 2","title":"Vectơ và hệ tọa độ trong không gian","desc":"10 đề tổng hợp về vectơ, tọa độ Oxyz và hình học không gian; đủ 4 mức độ.","ids":["c2-01","c2-02","c2-03","c2-04","c2-05","c2-06","c2-07","c2-08","c2-09","c2-10"]}];
 
 function getChapterGroup(examId){return CHAPTER_GROUPS.find(group=>group.ids.includes(examId))||CHAPTER_GROUPS[CHAPTER_GROUPS.length-1]}
 function renderChapterCards(){
@@ -2444,11 +2444,12 @@ function renderChapterCards(){
  if(wrap){
   wrap.innerHTML=CHAPTER_GROUPS.map(g=>{
    const count=BANK.filter(e=>g.ids.includes(e.id)).length;
-   const countLabel=count?count+' đề hiện có · Chọn để xem':'Chưa có đề trực tuyến';
+   const countLabel=g.id==='chapter1'?'1 bài học · 3 bộ đề gốc · Chọn để xem':count?count+' đề hiện có · Chọn để xem':'Chưa có đề trực tuyến';
    return '<button type="button" class="chapter-card" data-chapter="'+g.id+'"><span class="chapter-kicker">'+g.kicker+'</span><strong>'+g.title+'</strong><p>'+g.desc+'</p><span class="chapter-count">'+countLabel+'</span></button>';
   }).join('');
   wrap.querySelectorAll('[data-chapter]').forEach(button=>button.addEventListener('click',()=>{
    const selected=button.getAttribute('data-chapter');
+   if(selected==='chapter1'){window.location.href='./math-bai1.html';return;}
    const select=$('chapterFilter');
    if(select)select.value=selected;
    $('searchInput').value='';
