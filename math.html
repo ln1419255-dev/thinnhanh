@@ -3113,6 +3113,7 @@ loadChapter1ExamData().finally(()=>{try{renderHome();renderBrowse();}finally{win
  function restore(){
   try{
    var raw=localStorage.getItem(KEY),st=raw?JSON.parse(raw):null;
+   if(!st){var legacyRaw=localStorage.getItem("tn_screen_state_v1_"+file);if(legacyRaw){st=JSON.parse(legacyRaw);st.controls=st.controls||{};localStorage.setItem(KEY,JSON.stringify(st));}}
    if(!st||st.viewId==="view-take")return;
    var tries=0;
    function attempt(){
