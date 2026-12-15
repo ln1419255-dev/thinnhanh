@@ -2483,7 +2483,7 @@ function renderBrowse(){
 }
 function filterCards(){let query=$('searchInput').value.toLowerCase(),level=$('difficultyFilter')?.value||'',sort=$('sortFilter').value,chapter=$('chapterFilter')?$('chapterFilter').value:'';if(!chapter){$('all-cards').innerHTML='<div class="empty" style="grid-column:1/-1">📚<b>Chọn một chương trước nhé</b>Chọn chương ở trang Chương học để mở đề.</div>';return}let arr=BANK.filter(e=>(!level||e.difficulty===level)&&(!chapter||getChapterGroup(e.id).id===chapter)&&(!query||(e.title+' '+e.desc+' '+e.difficulty).toLowerCase().includes(query)));if(sort==='az')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));else if(sort==='questions')arr.sort((a,b)=>{let rank={'Siêu khó':4,'Khó':3,'Khá':2,'Dễ':1};return rank[b.difficulty]-rank[a.difficulty]});$('all-cards').innerHTML=arr.map(card).join('')||(CHAPTER_GROUPS.find(g=>g.id===chapter)?.ids.length===0?'<div class="empty" style="grid-column:1/-1">📘<b>Chương 1 đã được tạo mục</b>Hiện chưa có bộ đề trực tuyến trong chương này.</div>':'<div class="empty" style="grid-column:1/-1">🔎<b>Không tìm thấy đề phù hợp</b>Thử từ khóa khác nhé.</div>')}
 ['searchInput','chapterFilter','sortFilter','difficultyFilter'].forEach(id=>{const el=$(id);if(el)el.addEventListener(id==='searchInput'?'input':'change',id==='chapterFilter'?renderBrowse:filterCards);});
-function cleanMathText(s){return String(s??'').replace(/x\s*[−-]\s*\(\s*[−-]\s*(\d+)\s*\)/g,(_,n)=>'x+'+n).replace(/x\s*[−-]\s*\(\s*0\s*\)/g,'x').replace(/\+\s*-/g,'−').replace(/·/g,' × ').replace(/\s*×\s*/g,' × ')}
+function cleanMathText(s){return String(s??'').replace(/x\s*[−-]\s*\(\s*[−-]\s*(\d+)\s*\)/g,(_,n)=>'x+'+n).replace(/x\s*[−-]\s*\(\s*0\s*\)/g,'x').replace(/\+\s*-/g,'−').replace(/([A-Za-z)\]}])\.(?=[A-Za-z0-9(√])/g,'$1 × ').replace(/·/g,' × ').replace(/\s*×\s*/g,' × ')}
 function readLatexGroup(source,start){
  let p=start;while(p<source.length&&/\s/.test(source[p]))p++;
  if(source[p]!=='{')return null;
@@ -2539,7 +2539,7 @@ function cleanSymbolText(value){
     if(command==='left'||command==='right'||command==='displaystyle'||command==='textstyle'||command==='limits'){
      i=j;continue;
     }
-    if(Object.prototype.hasOwnProperty.call(symbols,command)){out+=symbols[command];i=j;continue;}
+    if(Object.prototype.hasOwnProperty.call(symbols,command)){if(['sin','cos','tan','cot','ln','log'].includes(command)&&/[A-Za-z0-9)\]}]$/.test(out))out+=' ';out+=symbols[command];i=j;continue;}
     out+=command;i=j;continue;
    }
    if((ch==='^'||ch==='_')&&source[i+1]==='{'){
