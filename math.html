@@ -2455,7 +2455,7 @@ html[data-theme="dark"] .source-question-placeholder{color:#e3c58f!important}
   <aside class="source-answer-pane">
    <div class="source-answer-head"><div><span class="eyebrow">PHIẾU TRẢ LỜI</span><h2 id="source-answer-title">Bộ đề 410002</h2><p id="source-answer-description"></p></div><div class="source-progress-ring" id="source-answer-count">0/32</div></div>
    <div class="source-answer-progress"><span id="source-answer-progress-fill"></span></div>
-   <div class="source-answer-instructions">Chọn đáp án ở đây trong khi xem đúng câu hỏi ở khung tài liệu. Câu hỏi và công thức không bị chép lại hay chỉnh sửa.</div>
+   <div class="source-answer-instructions">Sau khi nạp file Word, từng lời dẫn và công thức gốc sẽ hiện ngay trong thẻ câu hỏi này. Chọn đáp án ở bên dưới; nút “Xem câu trong tài liệu” sẽ đưa bạn tới đúng vị trí trong file.</div>
    <div id="source-answer-list" class="source-answer-list"></div>
    <div class="source-answer-actions">
     <button class="btn outline" type="button" onclick="sourceSaveAnswers()">Lưu bài</button>
@@ -2635,13 +2635,14 @@ function renderSourceLesson(){
  $('source-lesson-kicker').textContent='CHƯƠNG 1 · BÀI '+(SOURCE_LESSONS.indexOf(lesson)+1);
  $('source-lesson-title').textContent=lesson.title;
  $('source-lesson-desc').textContent=lesson.id==='b1'
-  ?'Mở file Word gốc, xem nguyên câu hỏi và nhập câu trả lời trực tiếp trên ThiNhanh.'
+  ?'Bài 1 có 3 mã đề trong tài liệu gốc. Nạp file Word một lần; lời dẫn và công thức sẽ hiện cạnh phiếu trả lời trên ThiNhanh.'
   :'Danh mục bộ đề theo mã in trong sách. Không chỉnh sửa nội dung nguồn.';
  const wrap=$('source-exam-cards');
  wrap.innerHTML=lesson.exams.map(exam=>{
   const playable=lesson.id==='b1'&&['410002','410003','410004'].includes(exam.id);
   const badge=playable?'Có phiếu trả lời trực tuyến':exam.status==='missing'?'Chưa có phần câu hỏi':exam.status==='partial'?'PDF chỉ có một phần':'Chưa có không gian làm bài';
-  const sub=playable?'Hiển thị file Word gốc và trả lời ngay bên cạnh':'Mã đề '+exam.id+' trong tài liệu gốc';
+  const counts={'410002':'25 trắc nghiệm · 2 nhóm đúng/sai · 5 trả lời ngắn','410003':'16 trắc nghiệm · 3 nhóm đúng/sai · 6 trả lời ngắn','410004':'19 trắc nghiệm · 3 nhóm đúng/sai · 4 trả lời ngắn'};
+  const sub=playable?counts[exam.id]+' · Nội dung giữ theo file Word bạn tải vào':'Mã đề '+exam.id+' trong tài liệu gốc';
   const action=playable
    ?'<button class="btn primary small" type="button" data-open-source="'+exam.id+'">Làm trực tiếp trên web →</button>'
    :'<button class="btn outline small" type="button" data-source-detail="'+exam.id+'">Thông tin tài liệu →</button>';
